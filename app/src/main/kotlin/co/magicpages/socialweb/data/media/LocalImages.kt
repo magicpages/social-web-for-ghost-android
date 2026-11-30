@@ -3,6 +3,8 @@ package co.magicpages.socialweb.data.media
 import android.content.ContentResolver
 import android.content.Context
 import android.net.Uri
+import android.graphics.Bitmap
+import android.graphics.ImageDecoder
 import android.provider.OpenableColumns
 import android.webkit.MimeTypeMap
 import androidx.core.content.FileProvider
@@ -19,7 +21,10 @@ import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlin.math.sqrt
 
 /** An image read from a `content://` Uri, ready to upload. */
 class LocalImage(val bytes: ByteArray, val mimeType: String, val fileName: String)
@@ -46,7 +51,7 @@ class LocalImages @Inject constructor(@ApplicationContext private val context: C
      * only as long as the receiving activity, and a note can outlive it.
      */
     suspend fun stage(uri: String, maxBytes: Long): Staged {
-        val image = when (val result = load(uri, maxBytes)) {
+        val image = when (val result = loadFitted(uri, maxBytes)) {
             is Result.Loaded -> result.image
             Result.TooLarge -> return Staged.Rejected(ImageRejection.TooLarge)
             Result.UnsupportedType -> return Staged.Rejected(ImageRejection.UnsupportedType)
@@ -107,7 +112,7 @@ class LocalImages @Inject constructor(@ApplicationContext private val context: C
         try {
             val parsed = uri.toUri()
             val resolver = context.contentResolver
-            val mimeType = (if (parsed.scheme == ContentResolver.SCHEME_FILE) stagedType(parsed) else resolver.getType(parsed))?.lowercase()
+            val mimeType = typeOf(parsed)
             if (mimeType == null || mimeType !in SUPPORTED_TYPES) return@withContext Result.UnsupportedType
 
             var name: String? = null
@@ -144,6 +149,69 @@ class LocalImages @Inject constructor(@ApplicationContext private val context: C
         }
     }
 
+    /**
+     * Loads [uri] like [load], but a photo over [maxBytes] (a phone camera's full-size shot, say) comes
+     * back scaled down to [MAX_PIXELS] and saved as JPEG, smaller still if it doesn't fit yet. A GIF
+     * stays too large, as re-encoding it would stop it moving.
+     */
+    suspend fun loadFitted(uri: String, maxBytes: Long): Result {
+        val loaded = load(uri, maxBytes)
+        if (loaded != Result.TooLarge) return loaded
+        // One at a time: a decoded photo takes about 33 MB, and a note can carry four.
+        return shrinking.withLock { shrink(uri, maxBytes) }
+    }
+
+    private val shrinking = Mutex()
+
+    private suspend fun shrink(uri: String, maxBytes: Long): Result = withContext(Dispatchers.IO) {
+        try {
+            val parsed = uri.toUri()
+            if (typeOf(parsed) == "image/gif") return@withContext Result.TooLarge
+            val name = displayName(parsed)?.substringBeforeLast('.')?.takeIf { it.isNotBlank() } ?: "image"
+            // Read straight from the Uri, so the full-size file is never held in memory.
+            val source = if (parsed.scheme == ContentResolver.SCHEME_FILE) {
+                ImageDecoder.createSource(File(parsed.path ?: return@withContext Result.Unreadable))
+            } else {
+                ImageDecoder.createSource(context.contentResolver, parsed)
+            }
+            var maxPixels = MAX_PIXELS
+            repeat(SHRINK_STEPS) {
+                val bitmap = ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+                    // Software, as a hardware bitmap can't be compressed without a copy.
+                    decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                    val (width, height) = fittedSize(info.size.width, info.size.height, maxPixels)
+                    decoder.setTargetSize(width, height)
+                }
+                try {
+                    for (quality in JPEG_QUALITIES) {
+                        val out = ByteArrayOutputStream()
+                        if (!bitmap.compress(Bitmap.CompressFormat.JPEG, quality, out)) return@withContext Result.Unreadable
+                        if (out.size() <= maxBytes) return@withContext Result.Loaded(LocalImage(out.toByteArray(), "image/jpeg", "$name.jpg"))
+                    }
+                } finally {
+                    bitmap.recycle()
+                }
+                maxPixels /= 2
+            }
+            Result.TooLarge
+        } catch (_: IOException) {
+            Result.Unreadable
+        } catch (_: SecurityException) {
+            Result.Unreadable
+        } catch (_: OutOfMemoryError) {
+            Result.TooLarge
+        }
+    }
+
+    /** The type of [uri], as far as the app may read it; null for a `file:` Uri outside the staging folder. */
+    private fun typeOf(uri: Uri): String? =
+        (if (uri.scheme == ContentResolver.SCHEME_FILE) stagedType(uri) else context.contentResolver.getType(uri))?.lowercase()
+
+    private fun displayName(uri: Uri): String? =
+        context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
+            if (cursor.moveToFirst()) cursor.getStringOrNull(OpenableColumns.DISPLAY_NAME) else null
+        }
+
     private fun android.database.Cursor.getStringOrNull(column: String): String? {
         val index = getColumnIndex(column)
         return if (index >= 0 && !isNull(index)) getString(index) else null
@@ -160,6 +228,11 @@ class LocalImages @Inject constructor(@ApplicationContext private val context: C
         const val CAPTURE_DIR = "camera-captures"
         const val STAGING_MAX_AGE_MS = 24L * 60 * 60 * 1000
 
+        /** 3840 by 2160: what Mastodon scales a picture down to, so remote servers keep it as sent. */
+        const val MAX_PIXELS = 3840L * 2160
+        const val SHRINK_STEPS = 3
+        val JPEG_QUALITIES = intArrayOf(90, 80, 70)
+
         /** What the service accepts, with the extension staged copies are saved under. */
         val FILE_EXTENSIONS = mapOf(
             "image/jpeg" to "jpg",
@@ -172,6 +245,14 @@ class LocalImages @Inject constructor(@ApplicationContext private val context: C
         val SUPPORTED_TYPES = FILE_EXTENSIONS.keys
         val TYPES_BY_EXTENSION = FILE_EXTENSIONS.entries.associate { it.value to it.key }
     }
+}
+
+/** [width] by [height] scaled down, keeping its shape, to at most [maxPixels]; unchanged when it already fits. */
+fun fittedSize(width: Int, height: Int, maxPixels: Long): Pair<Int, Int> {
+    val pixels = width.toLong() * height
+    if (pixels <= maxPixels) return width to height
+    val scale = sqrt(maxPixels.toDouble() / pixels)
+    return (width * scale).toInt().coerceAtLeast(1) to (height * scale).toInt().coerceAtLeast(1)
 }
 
 /** Lets composables, which can't be injected, reach [LocalImages]. */

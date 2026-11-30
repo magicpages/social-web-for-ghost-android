@@ -50,7 +50,7 @@ class ImageUploads @Inject constructor(private val client: ActivityPubClient, pr
 
     /** Uploads [image] and returns it as a post's attachment. Throws [ImageRejectedException]. */
     suspend fun upload(site: GhostSite, credential: Credential, image: PickedImage): NoteImage {
-        val file = when (val loaded = images.load(image.uri, ActivityPubClient.MAX_IMAGE_BYTES)) {
+        val file = when (val loaded = images.loadFitted(image.uri, ActivityPubClient.MAX_IMAGE_BYTES)) {
             is LocalImages.Result.Loaded -> loaded.image
             LocalImages.Result.TooLarge -> throw ImageRejectedException(ImageRejection.TooLarge)
             LocalImages.Result.UnsupportedType -> throw ImageRejectedException(ImageRejection.UnsupportedType)
