@@ -14,6 +14,8 @@ import co.magicpages.socialweb.data.activitypub.Post
 import co.magicpages.socialweb.data.activitypub.PostsPage
 import co.magicpages.socialweb.data.activitypub.Profile
 import co.magicpages.socialweb.data.activitypub.ReplyChain
+import co.magicpages.socialweb.data.activitypub.ReplyParent
+import co.magicpages.socialweb.data.activitypub.ReplyParentAuthor
 import co.magicpages.socialweb.data.activitypub.SuggestedAccount
 import co.magicpages.socialweb.data.activitypub.SuggestedAccountsPage
 import co.magicpages.socialweb.data.activitypub.Topic
@@ -192,10 +194,10 @@ class DemoApi @Inject constructor(@ApplicationContext private val context: Conte
                     "discover" -> discover(parts.getOrNull(2).orEmpty())?.let { ok(PostsPage.serializer(), PostsPage(it)) } ?: notFound()
                     else -> notFound()
                 }
-                "posts" -> if (second == "me" && parts.getOrNull(2) == "liked") {
-                    ok(PostsPage.serializer(), PostsPage(posts.keys.filter { posts.getValue(it).likedByMe }.sortedBy(::age).mapNotNull(::view)))
-                } else {
-                    ok(PostsPage.serializer(), PostsPage(postsBy(second)))
+                "posts" -> when (parts.getOrNull(2)) {
+                    "liked" -> ok(PostsPage.serializer(), PostsPage(posts.keys.filter { posts.getValue(it).likedByMe }.sortedBy(::age).mapNotNull(::view)))
+                    "replies" -> ok(PostsPage.serializer(), PostsPage(repliesBy(second)))
+                    else -> ok(PostsPage.serializer(), PostsPage(postsBy(second)))
                 }
                 "notifications" -> if (second == "unread") {
                     answerJson(buildJsonObject { put("count", unread) })
@@ -290,6 +292,20 @@ class DemoApi @Inject constructor(@ApplicationContext private val context: Conte
             .filter { it !in parents && posts.getValue(it).author.handle == wanted }
             .sortedBy(::age)
             .mapNotNull(::view)
+    }
+
+    /** [handle]'s replies, each with what it answers, as the service's replies list has them. */
+    private fun repliesBy(handle: String): List<Post> {
+        val wanted = if (handle == "me") DemoContent.me.handle else handle
+        return parents.keys
+            .filter { posts[it]?.author?.handle == wanted }
+            .sortedBy(::age)
+            .mapNotNull { id ->
+                val parentId = parents.getValue(id)
+                val parent = posts[parentId]
+                val author = parent?.author?.let { ReplyParentAuthor(it.handle, it.name, it.url) }
+                view(id)?.copy(inReplyTo = ReplyParent(parentId, parent?.type, author))
+            }
     }
 
     private fun update(id: String, change: (Post) -> Post) {

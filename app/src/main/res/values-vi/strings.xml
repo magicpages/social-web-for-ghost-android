@@ -145,6 +145,8 @@
     </plurals>
     <string name="post_reposters_show">Hiện những người đã đăng lại</string>
     <string name="post_replying_to">Đang trả lời %1$s</string>
+    <string name="post_continuing_thread">Tiếp tục một chuỗi</string>
+    <string name="post_replying_to_post">Đang trả lời một bài viết</string>
     <string name="post_deleted">Bài đăng này đã bị xóa.</string>
     <string name="post_sensitive">Nội dung nhạy cảm</string>
     <string name="post_show">Hiện</string>

@@ -150,6 +150,8 @@
     </plurals>
     <string name="post_reposters_show">Yeniden paylaşanları göster</string>
     <string name="post_replying_to">Yanıtlanan: %1$s</string>
+    <string name="post_continuing_thread">Bir zinciri sürdürüyor</string>
+    <string name="post_replying_to_post">Bir gönderiye yanıt</string>
     <string name="post_deleted">Bu gönderi silindi.</string>
     <string name="post_sensitive">Hassas içerik</string>
     <string name="post_show">Göster</string>

@@ -168,6 +168,8 @@
     </plurals>
     <string name="post_reposters_show">Show who reposted</string>
     <string name="post_replying_to">Replying to %1$s</string>
+    <string name="post_continuing_thread">Continuing a thread</string>
+    <string name="post_replying_to_post">Replying to a post</string>
     <string name="post_deleted">This post was deleted.</string>
     <string name="post_sensitive">Sensitive content</string>
     <string name="post_show">Show</string>

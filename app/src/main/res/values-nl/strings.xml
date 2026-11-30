@@ -150,6 +150,8 @@
     </plurals>
     <string name="post_reposters_show">Tonen wie gerepost heeft</string>
     <string name="post_replying_to">Reactie op %1$s</string>
+    <string name="post_continuing_thread">Vervolg op een draad</string>
+    <string name="post_replying_to_post">Reactie op een bericht</string>
     <string name="post_deleted">Dit bericht is verwijderd.</string>
     <string name="post_sensitive">Gevoelige inhoud</string>
     <string name="post_show">Tonen</string>

@@ -150,6 +150,8 @@
     </plurals>
     <string name="post_reposters_show">Vis hvem som delte videre</string>
     <string name="post_replying_to">Svarer til %1$s</string>
+    <string name="post_continuing_thread">Fortsetter en tråd</string>
+    <string name="post_replying_to_post">Svarer på et innlegg</string>
     <string name="post_deleted">Dette innlegget ble slettet.</string>
     <string name="post_sensitive">Sensitivt innhold</string>
     <string name="post_show">Vis</string>

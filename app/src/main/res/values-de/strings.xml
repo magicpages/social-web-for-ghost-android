@@ -150,6 +150,8 @@
     </plurals>
     <string name="post_reposters_show">Anzeigen, wer repostet hat</string>
     <string name="post_replying_to">Antwort an %1$s</string>
+    <string name="post_continuing_thread">Setzt einen Thread fort</string>
+    <string name="post_replying_to_post">Antwort auf einen Beitrag</string>
     <string name="post_deleted">Dieser Beitrag wurde gelöscht.</string>
     <string name="post_sensitive">Sensibler Inhalt</string>
     <string name="post_show">Anzeigen</string>

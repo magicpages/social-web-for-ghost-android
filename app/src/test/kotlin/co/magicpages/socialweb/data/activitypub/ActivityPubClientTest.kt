@@ -390,6 +390,38 @@ class ActivityPubClientTest {
     }
 
     @Test
+    fun `an account's replies come with what each answers, as far as the service knows`() = runTest {
+        val ap = client { request ->
+            if (request.isIdentities) {
+                respond("""{"identities":[{"token":"jwt"}]}""", HttpStatusCode.OK)
+            } else {
+                respond(
+                    """{"posts":[
+                    {"id":"https://a.example/notes/2","author":{"id":"https://a.example/users/ann","handle":"@ann@a.example"},
+                     "inReplyTo":{"id":"https://b.example/notes/1","type":0,
+                      "author":{"name":"Bob","handle":"@bob@b.example","url":"https://b.example/@bob"}}},
+                    {"id":"https://a.example/notes/3","author":{"id":"https://a.example/users/ann","handle":"@ann@a.example"},
+                     "inReplyTo":{"id":"https://c.example/notes/9","type":null,"author":null}}
+                    ],"next":"cursor-3"}""",
+                    HttpStatusCode.OK,
+                )
+            }
+        }
+
+        val page = ap.repliesBy(site, credential, "@ann@a.example", next = "cursor-2")
+
+        val call = requests.last()
+        assertEquals("/.ghost/activitypub/v1/posts/@ann@a.example/replies", call.url.encodedPath)
+        assertEquals("cursor-2", call.url.parameters["next"])
+        assertEquals(
+            ReplyParent("https://b.example/notes/1", Post.TYPE_NOTE, ReplyParentAuthor("@bob@b.example", "Bob", "https://b.example/@bob")),
+            page.posts[0].inReplyTo,
+        )
+        assertEquals(ReplyParent("https://c.example/notes/9"), page.posts[1].inReplyTo)
+        assertEquals("cursor-3", page.next)
+    }
+
+    @Test
     fun `a status newer than the app leaves the Bluesky handle readable`() = runTest {
         val ap = client { request ->
             if (request.isIdentities) {

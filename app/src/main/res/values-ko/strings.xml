@@ -145,6 +145,8 @@
     </plurals>
     <string name="post_reposters_show">리포스트한 사람 보기</string>
     <string name="post_replying_to">%1$s님에게 답글</string>
+    <string name="post_continuing_thread">스레드 이어가기</string>
+    <string name="post_replying_to_post">게시물에 답글</string>
     <string name="post_deleted">삭제된 게시물이에요.</string>
     <string name="post_sensitive">민감한 콘텐츠</string>
     <string name="post_show">보기</string>

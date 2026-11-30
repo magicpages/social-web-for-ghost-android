@@ -145,6 +145,8 @@
     </plurals>
     <string name="post_reposters_show">リポストした人を表示</string>
     <string name="post_replying_to">%1$s への返信</string>
+    <string name="post_continuing_thread">スレッドの続き</string>
+    <string name="post_replying_to_post">投稿への返信</string>
     <string name="post_deleted">この投稿は削除されました。</string>
     <string name="post_sensitive">センシティブなコンテンツ</string>
     <string name="post_show">表示</string>

@@ -160,6 +160,8 @@
     </plurals>
     <string name="post_reposters_show">Показати, хто зробив репост</string>
     <string name="post_replying_to">У відповідь користувачу %1$s</string>
+    <string name="post_continuing_thread">Продовження гілки</string>
+    <string name="post_replying_to_post">У відповідь на допис</string>
     <string name="post_deleted">Цей допис видалено.</string>
     <string name="post_sensitive">Чутливий вміст</string>
     <string name="post_show">Показати</string>

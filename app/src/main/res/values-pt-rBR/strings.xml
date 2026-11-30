@@ -155,6 +155,8 @@
     </plurals>
     <string name="post_reposters_show">Mostrar quem repostou</string>
     <string name="post_replying_to">Respondendo a %1$s</string>
+    <string name="post_continuing_thread">Continuando uma conversa</string>
+    <string name="post_replying_to_post">Respondendo a uma publicação</string>
     <string name="post_deleted">Este post foi excluído.</string>
     <string name="post_sensitive">Conteúdo sensível</string>
     <string name="post_show">Mostrar</string>
