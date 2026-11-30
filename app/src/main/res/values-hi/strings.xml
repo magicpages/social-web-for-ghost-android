@@ -150,6 +150,8 @@
     </plurals>
     <string name="post_reposters_show">देखें किसने रीपोस्ट किया</string>
     <string name="post_replying_to">%1$s को जवाब</string>
+    <string name="post_continuing_thread">थ्रेड जारी</string>
+    <string name="post_replying_to_post">एक पोस्ट को जवाब</string>
     <string name="post_deleted">यह पोस्ट हटा दी गई थी।</string>
     <string name="post_sensitive">संवेदनशील सामग्री</string>
     <string name="post_show">दिखाएँ</string>

@@ -167,9 +167,7 @@ fun PostRow(
             val contextModifier = Modifier.padding(start = RowAvatarSize + AvatarGap - ContextIconWidth)
             when {
                 item.reposters.isNotEmpty() -> Box(contextModifier) { RepostContext(item.reposters, callbacks.openProfile) }
-                item.replyingTo != null -> Box(contextModifier) {
-                    PostContext(AppIcons.Reply, R.string.post_replying_to, item.replyingTo, callbacks)
-                }
+                item.replyingTo != null -> Box(contextModifier) { ReplyContextLine(item.replyingTo, callbacks) }
             }
         }
         Row(
@@ -280,25 +278,33 @@ private fun DeletedNotice() {
     )
 }
 
-/** A line above the author saying how the post got here, e.g. who reposted it; opens that profile. */
+/**
+ * A line above the author saying what the reply answers. Naming someone opens their profile; the
+ * other lines have nothing more to open than the row itself, which opens the thread.
+ */
 @Composable
-private fun PostContext(icon: ImageVector, label: Int, author: Author, callbacks: PostCallbacks) {
+private fun ReplyContextLine(context: ReplyContext, callbacks: PostCallbacks) {
+    val author = (context as? ReplyContext.To)?.author
     Row(
         Modifier
             .clip(MaterialTheme.shapes.small)
-            .clickable(role = Role.Button) { callbacks.openProfile(author) },
+            .then(if (author != null) Modifier.clickable(role = Role.Button) { callbacks.openProfile(author) } else Modifier),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Icon(
-            icon,
+            AppIcons.Reply,
             contentDescription = null,
             modifier = Modifier.size(16.dp),
             tint = MaterialTheme.colorScheme.secondary,
         )
         EmojiText(
-            stringResource(label, author.displayName),
-            emojiSourceId = author.emojiSourceId,
+            when (context) {
+                is ReplyContext.To -> stringResource(R.string.post_replying_to, context.author.displayName)
+                ReplyContext.OwnThread -> stringResource(R.string.post_continuing_thread)
+                ReplyContext.UnknownPost -> stringResource(R.string.post_replying_to_post)
+            },
+            emojiSourceId = author?.emojiSourceId,
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.secondary,
             maxLines = 1,

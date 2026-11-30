@@ -150,6 +150,8 @@
     </plurals>
     <string name="post_reposters_show">Visa vem som delade vidare</string>
     <string name="post_replying_to">Svarar %1$s</string>
+    <string name="post_continuing_thread">Fortsätter en tråd</string>
+    <string name="post_replying_to_post">Svarar på ett inlägg</string>
     <string name="post_deleted">Det här inlägget har tagits bort.</string>
     <string name="post_sensitive">Känsligt innehåll</string>
     <string name="post_show">Visa</string>

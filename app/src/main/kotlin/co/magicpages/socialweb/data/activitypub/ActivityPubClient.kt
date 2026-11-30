@@ -142,6 +142,13 @@ class ActivityPubClient @Inject constructor(
     suspend fun postsBy(site: GhostSite, credential: Credential, handle: String, next: String? = null): PostsPage =
         decode(send(site, credential, HttpMethod.Get, "posts/${handle.encodeURLPathPart()}", params = arrayOf("next" to next)))
 
+    /**
+     * Replies by [handle] (or `me`), newest first, each with what it answers. Services from before
+     * November 2026 don't have the route and answer 404.
+     */
+    suspend fun repliesBy(site: GhostSite, credential: Credential, handle: String, next: String? = null): PostsPage =
+        decode(send(site, credential, HttpMethod.Get, "posts/${handle.encodeURLPathPart()}/replies", params = arrayOf("next" to next)))
+
     /** Posts the site's own account liked. */
     suspend fun likedPosts(site: GhostSite, credential: Credential, next: String? = null): PostsPage =
         decode(send(site, credential, HttpMethod.Get, "posts/me/liked", params = arrayOf("next" to next)))

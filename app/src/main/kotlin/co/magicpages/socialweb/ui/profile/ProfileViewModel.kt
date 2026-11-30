@@ -152,9 +152,12 @@ class ProfileViewModel @AssistedInject constructor(
         RepliesPagingSource(
             remote = remote,
             activityPub = activityPub,
+            interactions = interactions,
             linked = linked,
             account = { accounts.account.first() ?: throw GhostException.Unauthorized(null) },
+            handle = { target },
             actorId = { _state.filterIsInstance<ProfileUiState.Loaded>().first().content.profile.apId },
+            authoritative = handle == "me",
         )
     }.flow.cachedIn(viewModelScope)
 
@@ -453,7 +456,7 @@ class ProfileViewModel @AssistedInject constructor(
                 value?.takeIf { it.isNotBlank() }?.let { label to parsePostHtml(it) }
             },
             isMe = isMe,
-            tabs = profileTabs(isMe, apId) + recommendationsTab(ghostSiteUrl(apId)),
+            tabs = profileTabs(isMe) + recommendationsTab(ghostSiteUrl(apId)),
         )
     }
 }
@@ -467,12 +470,6 @@ private fun FeedItem.isHiddenOnProfile(hidden: Hidden, owner: String): Boolean =
     post.id in hidden.posts ||
         (!post.authoredByMe && !post.author.handle.equals(owner, ignoreCase = true) && hidden.hides(post.author))
 
-/**
- * Likes are only listed for the site's own account. Replies come from the account's outbox on its
- * own server, which Ghost sites keep to posts, so only accounts elsewhere get that tab.
- */
-internal fun profileTabs(isMe: Boolean, apId: String): List<ProfileTab> = when {
-    isMe -> listOf(ProfileTab.Posts, ProfileTab.Likes)
-    apId.startsWith("https://") && "/.ghost/activitypub/" !in apId -> listOf(ProfileTab.Posts, ProfileTab.Replies)
-    else -> listOf(ProfileTab.Posts)
-}
+/** Likes are only listed for the site's own account. The tabs run in Ghost Admin's order. */
+private fun profileTabs(isMe: Boolean): List<ProfileTab> =
+    if (isMe) listOf(ProfileTab.Posts, ProfileTab.Replies, ProfileTab.Likes) else listOf(ProfileTab.Posts, ProfileTab.Replies)

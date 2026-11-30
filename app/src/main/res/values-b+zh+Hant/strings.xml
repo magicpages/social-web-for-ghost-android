@@ -145,6 +145,8 @@
     </plurals>
     <string name="post_reposters_show">顯示轉發的人</string>
     <string name="post_replying_to">回覆 %1$s</string>
+    <string name="post_continuing_thread">延續串文</string>
+    <string name="post_replying_to_post">回覆一則貼文</string>
     <string name="post_deleted">此貼文已遭刪除。</string>
     <string name="post_sensitive">敏感內容</string>
     <string name="post_show">顯示</string>

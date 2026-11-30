@@ -160,6 +160,8 @@
     </plurals>
     <string name="post_reposters_show">Pokaż, kto udostępnił ponownie</string>
     <string name="post_replying_to">Odpowiedź dla %1$s</string>
+    <string name="post_continuing_thread">Kontynuacja wątku</string>
+    <string name="post_replying_to_post">Odpowiedź na wpis</string>
     <string name="post_deleted">Ten wpis został usunięty.</string>
     <string name="post_sensitive">Treść wrażliwa</string>
     <string name="post_show">Pokaż</string>

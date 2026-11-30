@@ -176,6 +176,8 @@ data class Post(
     val repostCount: Int = 0,
     val repostedByMe: Boolean = false,
     val repostedBy: Author? = null,
+    /** What the post answers; only an account's replies list sends it. */
+    val inReplyTo: ReplyParent? = null,
     /** Extra data on the site's own Ghost articles (their writers); only the single-post route sends it. */
     val metadata: PostMetadata? = null,
 ) {
@@ -231,6 +233,23 @@ private const val WordsPerMinute = 275
 @Serializable
 data class PostMetadata(
     @Serializable(with = GhostAuthorListSerializer::class) val ghostAuthors: List<GhostAuthor> = emptyList(),
+)
+
+/** The post a reply answers, as an account's replies list describes it. */
+@Serializable
+data class ReplyParent(
+    val id: String,
+    /** Null when the service doesn't know, as for a post on another server. */
+    val type: Int? = null,
+    /** Null when the service doesn't know who wrote it. */
+    val author: ReplyParentAuthor? = null,
+)
+
+@Serializable
+data class ReplyParentAuthor(
+    val handle: String,
+    val name: String = "",
+    @Serializable(with = LinkUrlSerializer::class) val url: String? = null,
 )
 
 /** A staff user who wrote an article of the site; the post's `author` is the site's account. */

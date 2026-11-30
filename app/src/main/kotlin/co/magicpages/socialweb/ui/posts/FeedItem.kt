@@ -23,8 +23,8 @@ data class FeedItem(
     val publishedAtMillis: Long?,
     /** The post this one quotes; its "RE: <link>" line is left out of [content]. */
     val quoteUrl: String? = null,
-    /** Whom the post answers, for lists that show replies away from their thread. */
-    val replyingTo: Author? = null,
+    /** What the post answers, for lists that show replies away from their thread. */
+    val replyingTo: ReplyContext? = null,
     /** Everyone who reposted the post into this list, newest first; the first is [Post.repostedBy]. */
     val reposters: List<Author> = emptyList(),
     /** The page the text links to first, for a link card; null when the post has nothing to preview. */
@@ -54,6 +54,33 @@ data class FeedItem(
         val profilePage = if (isGhostActivityPubUrl(post.url)) fediPubUrl(author.handle) else author.url
         add(listOfNotNull(byline, profilePage?.takeIf { it.isNotBlank() }).joinToString("\n"))
     }.joinToString("\n\n")
+}
+
+/** What a reply answers, for lists that show replies away from their thread. */
+@Immutable
+sealed interface ReplyContext {
+    /** A post by [author]. */
+    data class To(val author: Author) : ReplyContext
+
+    /** The replier's own post, so the reply continues their thread. */
+    data object OwnThread : ReplyContext
+
+    /** A post whose author isn't known. */
+    data object UnknownPost : ReplyContext
+}
+
+/** What a reply by [replier] answers, from the [parent] post's author when that's known. */
+internal fun replyContext(replier: Author, parent: Author?): ReplyContext = when {
+    parent == null -> ReplyContext.UnknownPost
+    parent.handle.equals(replier.handle, ignoreCase = true) -> ReplyContext.OwnThread
+    else -> ReplyContext.To(parent)
+}
+
+/** What a post from an account's replies list answers; null when the service didn't say. */
+internal fun Post.replyContext(): ReplyContext? {
+    val parent = inReplyTo ?: return null
+    val parentAuthor = parent.author?.let { Author(id = it.url ?: it.handle, handle = it.handle, name = it.name, url = it.url) }
+    return replyContext(author, parentAuthor)
 }
 
 /** Call off the main thread. */
