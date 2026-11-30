@@ -12,15 +12,17 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** What a new note starts with when it is about something: the words to begin with and a quote card or an image to attach. */
+/** What a new note starts with when it is about something: the words to begin with and a quote card or images to attach. */
 class NoteSeed(
     val text: String,
     /** Makes the card's content. Runs off the main thread, as it may parse HTML. */
     val card: (() -> QuoteCardSpec)?,
-    /** A `file:` Uri of a shared image to attach instead of a card. */
-    val image: String? = null,
+    /** `file:` Uris of shared images to attach instead of a card. */
+    val images: List<String> = emptyList(),
     /** Why a shared image was turned away; the note opens showing it. */
     val imageRejection: ImageRejection? = null,
+    /** Whether the share held more images than a note takes, so the rest weren't even copied. */
+    val imagesLeftOut: Boolean = false,
 )
 
 /**
@@ -31,20 +33,21 @@ fun postSeed(post: Post): NoteSeed =
     NoteSeed(text = linkBelowEmptyLines(post.url), card = { postQuote(post) })
 
 /**
- * A shared page: its link, and a card of the selected words when the share carried some. A shared
- * image takes the card's place, so the selected words go into the text instead.
+ * A shared page: its link, and a card of the selected words when the share carried some. Shared
+ * images take the card's place, so the selected words go into the text instead.
  */
 fun SharedContent.toSeed(): NoteSeed {
     val content = this
     val words = quote
-    if (imageUri != null) {
+    if (imageUris.isNotEmpty()) {
         val text = if (url != null) listOfNotNull(words, url).joinToString("\n\n") else plainText.orEmpty()
-        return NoteSeed(text = text, card = null, image = imageUri)
+        return NoteSeed(text = text, card = null, images = imageUris, imageRejection = imageRejection, imagesLeftOut = imagesLeftOut)
     }
     return NoteSeed(
         text = url?.let(::linkBelowEmptyLines) ?: plainText.orEmpty(),
         card = words?.let { { textQuote(content, it) } },
         imageRejection = imageRejection,
+        imagesLeftOut = imagesLeftOut,
     )
 }
 

@@ -9,7 +9,7 @@ Ghost 6 forbinder dit websted med det åbne sociale web (ActivityPub): folk på 
 • Oversæt noter og artikler til dit sprog på din enhed.
 • Find og følg personer og publikationer på alle fediverse-servere.
 • Alle dine Ghost-websteder i én app. Skift mellem dem med et tryk.
-• Del et link, markeret tekst eller et foto fra en hvilken som helst app for at starte en note (ét billede, med alternativ tekst).
+• Del et link, markeret tekst eller et foto fra en hvilken som helst app for at starte en note.
 • Animerede GIF’er og andre animerede billeder afspilles direkte i tidslinjen.
 • Linkeksempelkort i noter og mens du skriver.
 • På tablets, foldbare enheder og i liggende format åbner en tråd eller profil ved siden af tidslinjen.

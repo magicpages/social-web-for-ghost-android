@@ -93,10 +93,23 @@ class ActivityPubClient @Inject constructor(
     }
 
     /** Publishes a note from plain text; the service adds paragraphs, links and mentions. */
-    suspend fun createNote(site: GhostSite, credential: Credential, content: String, image: NoteImage? = null): Post =
+    suspend fun createNote(site: GhostSite, credential: Credential, content: String, images: List<NoteImage> = emptyList()): Post =
         decode<CreatedNote>(
-            send(site, credential, HttpMethod.Post, "actions/note", body = jsonBody(NoteBody.serializer(), NoteBody(content, image))),
+            send(site, credential, HttpMethod.Post, "actions/note", body = jsonBody(NoteBody.serializer(), noteBody(content, images))),
         ).post
+
+    /**
+     * Whether the service takes up to [MAX_IMAGES] images on a note or reply. Older services drop the
+     * list without a word and post the note bare, so the app asks first. The replies route came out a
+     * few hours after the list did, on 2026-11-30, so a service that has it takes the list too.
+     */
+    suspend fun takesSeveralImages(site: GhostSite, credential: Credential): Boolean = try {
+        send(site, credential, HttpMethod.Get, "posts/me/replies")
+        true
+    } catch (e: SocialWebException) {
+        if (e.status != 404) throw e
+        false
+    }
 
     /** The site's own fediverse account. Fails when the social web is off for the site. */
     suspend fun currentAccount(site: GhostSite, credential: Credential): Account {
@@ -204,16 +217,16 @@ class ActivityPubClient @Inject constructor(
     }
 
     /**
-     * Replies with plain text and, optionally, an uploaded [image]; the service escapes the text,
+     * Replies with plain text and, optionally, uploaded [images]; the service escapes the text,
      * adds paragraphs and links, and mentions the author.
      */
-    suspend fun reply(site: GhostSite, credential: Credential, postId: String, content: String, image: NoteImage? = null) {
+    suspend fun reply(site: GhostSite, credential: Credential, postId: String, content: String, images: List<NoteImage> = emptyList()) {
         send(
             site,
             credential,
             HttpMethod.Post,
             "actions/reply/${postId.encodeURLParameter()}",
-            body = jsonBody(ReplyBody.serializer(), ReplyBody(content, image)),
+            body = jsonBody(NoteBody.serializer(), noteBody(content, images)),
         )
     }
 
@@ -436,11 +449,15 @@ class ActivityPubClient @Inject constructor(
     @Serializable
     private data class ErrorBody(val message: String? = null, val error: String? = null, val code: String? = null)
 
+    /**
+     * One image goes as `image`, which every service takes. Only two or more go as `images`, which a
+     * service refuses alongside `image`.
+     */
     @Serializable
-    private data class ReplyBody(val content: String, val image: NoteImage? = null)
+    private data class NoteBody(val content: String, val image: NoteImage? = null, val images: List<NoteImage>? = null)
 
-    @Serializable
-    private data class NoteBody(val content: String, val image: NoteImage? = null)
+    private fun noteBody(content: String, images: List<NoteImage>) =
+        NoteBody(content, image = images.singleOrNull(), images = images.takeIf { it.size > 1 })
 
     @Serializable
     private data class CreatedNote(val post: Post)
@@ -477,6 +494,9 @@ class ActivityPubClient @Inject constructor(
 
     companion object {
         const val MAX_IMAGE_BYTES = 5L * 1024 * 1024
+
+        /** Images a note or reply takes, as on Mastodon. */
+        const val MAX_IMAGES = 4
     }
 }
 

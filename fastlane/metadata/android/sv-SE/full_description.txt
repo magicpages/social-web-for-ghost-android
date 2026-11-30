@@ -9,7 +9,7 @@ Ghost 6 kopplar din webbplats till den öppna sociala webben (ActivityPub): män
 • Översätt anteckningar och artiklar till ditt språk, på din enhet.
 • Hitta och följ personer och publikationer på vilken fediversum-server som helst.
 • Alla dina Ghost-webbplatser i en app. Växla mellan dem med ett tryck.
-• Dela en länk, markerad text eller ett foto från vilken app som helst för att börja en anteckning (en bild, med alternativtext).
+• Dela en länk, markerad text eller ett foto från vilken app som helst för att börja en anteckning.
 • Animerade GIF:ar och andra animerade bilder spelas direkt i tidslinjen.
 • Länkförhandsvisningar i anteckningar och medan du skriver.
 • På surfplattor, vikbara enheter och i liggande läge öppnas en tråd eller profil bredvid tidslinjen.

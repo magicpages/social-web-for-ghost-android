@@ -226,6 +226,8 @@
     <string name="composer_keep_editing">Pokračovat v úpravách</string>
     <string name="note_image_too_large">Obrázek je větší než 5 MB.</string>
     <string name="note_image_unsupported">Tento typ obrázku není podporován.</string>
+    <string name="note_images_limit">Vejdou se nejvýše čtyři obrázky. Zbytek jsme vynechali.</string>
+    <string name="note_images_limit_one">Dokud se služba sociálního webu vašeho webu neaktualizuje, vejde se jen jeden obrázek. Zbytek jsme vynechali.</string>
 
     <string name="notifications_empty">Zatím žádná oznámení. Zobrazí se tady lajky, odpovědi, opětovná sdílení, zmínky a noví sledující.</string>
     <string name="notification_liked">Uživateli %1$s se líbí váš příspěvek</string>

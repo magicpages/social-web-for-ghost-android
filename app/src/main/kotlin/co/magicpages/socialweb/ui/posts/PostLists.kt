@@ -12,6 +12,7 @@ import co.magicpages.socialweb.data.activitypub.PostsPage
 import co.magicpages.socialweb.data.activitypub.SocialWebException
 import co.magicpages.socialweb.data.fediverse.PublicServerException
 import co.magicpages.socialweb.data.ghost.GhostException
+import co.magicpages.socialweb.ui.feed.withAdded
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -66,19 +67,22 @@ class PostsPagingSource(
 data class ReplyUiState(
     val target: FeedItem,
     val text: String = "",
-    /** The picked image's `content://` Uri. */
-    val image: String? = null,
-    val altText: String = "",
+    /** The picked images, as `content://` Uris with their descriptions. */
+    val images: List<PickedImage> = emptyList(),
+    /** How many images the site's service takes; one until it has said. */
+    val imageLimit: Int = 1,
     val sending: Boolean = false,
     val failure: ReplyFailure? = null,
 ) {
     val canSend: Boolean get() = text.isNotBlank()
-    val hasDraft: Boolean get() = text.isNotBlank() || image != null
+    val hasDraft: Boolean get() = text.isNotBlank() || images.isNotEmpty()
 }
 
 enum class ReplyFailure(val message: Int) {
     ImageTooLarge(R.string.note_image_too_large),
     ImageUnsupported(R.string.note_image_unsupported),
+    TooManyImages(R.string.note_images_limit),
+    OneImageOnly(R.string.note_images_limit_one),
     Failed(R.string.reply_failed),
 }
 
@@ -95,15 +99,33 @@ class ReplyComposer(private val scope: CoroutineScope, private val interactions:
     fun start(item: FeedItem) {
         if (item.post.isDeleted) return
         _state.value = ReplyUiState(item)
+        scope.launch {
+            val limit = interactions.imageLimit()
+            _state.update { if (it?.target === item) it.copy(imageLimit = limit) else it }
+        }
     }
 
     fun onTextChange(text: String) = _state.update { it?.copy(text = text, failure = null) }
 
-    fun pickImage(uri: String) = _state.update { it?.copy(image = uri, altText = "", failure = null) }
+    /** Adds picked images, each described by [altText] (a GIF comes with its own). */
+    fun addImages(uris: List<String>, altText: String = "") = _state.update { state ->
+        state ?: return@update null
+        val (images, cut) = withAdded(state.images, uris.map { PickedImage(it, altText) }, state.imageLimit)
+        val failure = when {
+            !cut -> null
+            state.imageLimit <= 1 -> ReplyFailure.OneImageOnly
+            else -> ReplyFailure.TooManyImages
+        }
+        state.copy(images = images, failure = failure)
+    }
 
-    fun removeImage() = _state.update { it?.copy(image = null, altText = "", failure = null) }
+    fun removeImage(index: Int) = _state.update { state ->
+        state?.copy(images = state.images.filterIndexed { i, _ -> i != index }, failure = null)
+    }
 
-    fun onAltTextChange(altText: String) = _state.update { it?.copy(altText = altText) }
+    fun onAltTextChange(index: Int, altText: String) = _state.update { state ->
+        state?.copy(images = state.images.mapIndexed { i, image -> if (i == index) image.copy(altText = altText) else image })
+    }
 
     fun dismiss() = _state.update { if (it?.sending == true) it else null }
 
@@ -113,7 +135,7 @@ class ReplyComposer(private val scope: CoroutineScope, private val interactions:
         _state.value = current.copy(sending = true, failure = null)
         scope.launch {
             val failure = try {
-                interactions.reply(current.target.post, current.text, current.image?.let { PickedImage(it, current.altText) })
+                interactions.reply(current.target.post, current.text, current.images)
                 null
             } catch (e: ImageRejectedException) {
                 when (e.reason) {

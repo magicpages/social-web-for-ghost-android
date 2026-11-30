@@ -214,6 +214,8 @@
     <string name="composer_keep_editing">Düzenlemeye Devam Et</string>
     <string name="note_image_too_large">Görsel 5 MB\'tan büyük.</string>
     <string name="note_image_unsupported">Bu görsel türü desteklenmiyor.</string>
+    <string name="note_images_limit">En fazla dört görsel eklenebilir. Geri kalanlar eklenmedi.</string>
+    <string name="note_images_limit_one">Sitenin sosyal web hizmeti güncellenene kadar yalnızca bir görsel eklenebilir. Geri kalanlar eklenmedi.</string>
 
     <string name="notifications_empty">Henüz bildirim yok. Beğeniler, yanıtlar, yeniden paylaşımlar, bahsetmeler ve yeni takipçiler burada görünür.</string>
     <string name="notification_liked">%1$s gönderinizi beğendi</string>

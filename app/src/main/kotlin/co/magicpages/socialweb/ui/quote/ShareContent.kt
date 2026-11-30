@@ -4,8 +4,8 @@ import co.magicpages.socialweb.data.activitypub.ImageRejection
 import java.io.ByteArrayOutputStream
 
 /**
- * What a share (`ACTION_SEND`) holds, split for the note composer: the page it links to, the words
- * the sender selected on it, and the page's title; or one image, with or without such text.
+ * What a share (`ACTION_SEND`, `ACTION_SEND_MULTIPLE`) holds, split for the note composer: the page it
+ * links to, the words the sender selected on it, and the page's title; or images, with or without such text.
  */
 data class SharedContent(
     /** The page's address without a text-fragment directive; null when the share has no link. */
@@ -16,10 +16,12 @@ data class SharedContent(
     val title: String?,
     /** A share with no link: text to start the note with, as it is. */
     val plainText: String?,
-    /** A shared image, already copied into the app's cache; null when the share has none or it was turned away. */
-    val imageUri: String? = null,
-    /** Why the shared image can't go on the note; shown in the composer. */
+    /** Shared images, already copied into the app's cache; empty when the share has none or all were turned away. */
+    val imageUris: List<String> = emptyList(),
+    /** Why a shared image can't go on the note; shown in the composer. */
     val imageRejection: ImageRejection? = null,
+    /** Whether the share held more images than a note takes. */
+    val imagesLeftOut: Boolean = false,
 ) {
     /** The page's domain without `www.`, as quote cards credit it. */
     val host: String? get() = url?.let(::hostOf)

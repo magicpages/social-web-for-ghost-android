@@ -214,6 +214,8 @@
     <string name="composer_keep_editing">Jatka muokkausta</string>
     <string name="note_image_too_large">Kuva on suurempi kuin 5 Mt.</string>
     <string name="note_image_unsupported">Tätä kuvatyyppiä ei tueta.</string>
+    <string name="note_images_limit">Mukaan mahtuu enintään neljä kuvaa. Loput jätettiin pois.</string>
+    <string name="note_images_limit_one">Mukaan mahtuu vain yksi kuva, kunnes sivustosi sosiaalisen verkon palvelu päivitetään. Loput jätettiin pois.</string>
 
     <string name="notifications_empty">Ei vielä ilmoituksia. Tykkäykset, vastaukset, uudelleenjaot, maininnat ja uudet seuraajat näkyvät tässä.</string>
     <string name="notification_liked">%1$s tykkäsi julkaisustasi</string>

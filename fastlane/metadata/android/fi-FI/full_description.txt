@@ -9,7 +9,7 @@ Ghost 6 yhdistää sivustosi avoimeen sosiaaliseen verkkoon (ActivityPub): ihmis
 • Käännä muistiinpanot ja artikkelit omalle kielellesi laitteellasi.
 • Löydä ja seuraa ihmisiä ja julkaisuja miltä tahansa fediversumin palvelimelta.
 • Kaikki Ghost-sivustosi yhdessä sovelluksessa. Vaihda niiden välillä yhdellä napautuksella.
-• Jaa linkki, valittu teksti tai valokuva mistä tahansa sovelluksesta aloittaaksesi muistiinpanon (yksi kuva, vaihtoehtoisella tekstillä).
+• Jaa linkki, valittu teksti tai valokuva mistä tahansa sovelluksesta aloittaaksesi muistiinpanon.
 • Animoidut GIFit ja muut animoidut kuvat toistuvat suoraan aikajanalla.
 • Linkkien esikatselukortit muistiinpanoissa ja kirjoittaessasi.
 • Tableteilla, taittuvilla laitteilla ja vaakatilassa ketju tai profiili aukeaa aikajanan viereen.

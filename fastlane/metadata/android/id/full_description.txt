@@ -9,7 +9,7 @@ Ghost 6 menghubungkan situs Anda ke web sosial terbuka (ActivityPub): orang-oran
 • Terjemahkan catatan dan artikel ke bahasa Anda, langsung di perangkat.
 • Temukan dan ikuti orang serta publikasi di server fediverse mana pun.
 • Semua situs Ghost Anda dalam satu aplikasi. Beralih di antaranya dengan satu ketukan.
-• Bagikan tautan, teks yang dipilih, atau foto dari aplikasi mana pun untuk memulai catatan (satu gambar, dengan teks alternatif).
+• Bagikan tautan, teks yang dipilih, atau foto dari aplikasi mana pun untuk memulai catatan.
 • GIF animasi dan gambar animasi lainnya diputar langsung di lini masa.
 • Kartu pratinjau tautan di catatan dan saat Anda menulis.
 • Di tablet, perangkat lipat, dan mode lanskap, utas atau profil terbuka di samping lini masa.

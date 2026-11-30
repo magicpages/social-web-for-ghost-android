@@ -38,7 +38,7 @@ import co.magicpages.socialweb.data.activitypub.Post
 import co.magicpages.socialweb.ui.components.AddGifButton
 import co.magicpages.socialweb.ui.components.AddImageButton
 import co.magicpages.socialweb.ui.components.AltTextDialog
-import co.magicpages.socialweb.ui.components.AttachedImage
+import co.magicpages.socialweb.ui.components.AttachedImages
 import co.magicpages.socialweb.ui.components.Avatar
 import co.magicpages.socialweb.ui.components.ComposerBottomBar
 import co.magicpages.socialweb.ui.components.ComposerDialog
@@ -48,6 +48,7 @@ import co.magicpages.socialweb.ui.components.ComposerLinkPreview
 import co.magicpages.socialweb.ui.components.LocalOwnProfile
 import co.magicpages.socialweb.ui.components.PickedImagePreview
 import co.magicpages.socialweb.ui.components.TakePhotoButton
+import co.magicpages.socialweb.ui.components.imageSlotsLeft
 import co.magicpages.socialweb.ui.components.rememberComposerText
 import co.magicpages.socialweb.ui.quote.LocalQuotePassage
 import co.magicpages.socialweb.ui.quote.LocalQuotePost
@@ -68,7 +69,7 @@ fun NoteEditorHost(composer: NoteComposer) {
             state = it,
             onTextChange = composer::onTextChange,
             onAltTextChange = composer::onAltTextChange,
-            onPickImage = composer::pickImage,
+            onAddImages = composer::addImages,
             onRemoveImage = composer::removeImage,
             onSend = composer::send,
             onDiscard = composer::dismiss,
@@ -115,21 +116,24 @@ fun NoteComposerScope(composer: NoteComposer, shares: SharedContentRequests, con
 
 /**
  * Writing a new note. The writer's avatar sits beside a borderless field, like a post in the feed;
- * the image button rides on a toolbar above the keyboard.
+ * the image buttons ride on a toolbar above the keyboard.
  */
 @Composable
 fun NoteEditor(
     state: NoteUiState,
     onTextChange: (String) -> Unit,
-    onAltTextChange: (String) -> Unit,
-    onPickImage: (String) -> Unit,
-    onRemoveImage: () -> Unit,
+    onAltTextChange: (index: Int, text: String) -> Unit,
+    onAddImages: (uris: List<String>, altText: String) -> Unit,
+    onRemoveImage: (index: Int) -> Unit,
     onSend: () -> Unit,
     onDiscard: () -> Unit,
 ) {
-    var editAlt by rememberSaveable { mutableStateOf(false) }
+    // Which image's description is being written, if any.
+    var editAlt by rememberSaveable { mutableStateOf<Int?>(null) }
     val author = LocalOwnProfile.current
     val text = rememberComposerText(state.text)
+    val slotsLeft = imageSlotsLeft(state.attachments.size, state.imageLimit)
+    val canAdd = !state.sending && slotsLeft > 0
 
     ComposerDialog(
         title = stringResource(R.string.note_new),
@@ -142,12 +146,9 @@ fun NoteEditor(
         onDiscard = onDiscard,
         bottomBar = {
             ComposerBottomBar(text, thread = emptyList(), onPick = onTextChange) {
-                AddImageButton(enabled = !state.sending, onPick = onPickImage)
-                TakePhotoButton(enabled = !state.sending, onPick = onPickImage)
-                AddGifButton(enabled = !state.sending) { uri, description ->
-                    onPickImage(uri)
-                    onAltTextChange(description)
-                }
+                AddImageButton(slotsLeft, enabled = !state.sending) { onAddImages(it, "") }
+                TakePhotoButton(enabled = canAdd) { onAddImages(listOf(it), "") }
+                AddGifButton(enabled = canAdd) { uri, description -> onAddImages(listOf(uri), description) }
             }
         },
     ) { padding ->
@@ -163,46 +164,50 @@ fun NoteEditor(
                 Avatar(author?.avatarUrl, author?.name.orEmpty(), 40.dp, Modifier.padding(top = 8.dp))
                 Column(Modifier.weight(1f)) {
                     ComposerField(text, state.text, onTextChange, stringResource(R.string.note_hint), enabled = !state.sending)
-                    ComposerLinkPreview(state.text, hidden = state.attachment != null, Modifier.padding(start = 16.dp, top = 8.dp))
-                    state.attachment?.let { attachment ->
-                        AttachedImage(
-                            hasAlt = state.altText.isNotBlank().takeIf { attachment != NoteAttachment.Rendering },
-                            enabled = !state.sending,
-                            onEditAlt = { editAlt = true },
-                            onRemove = onRemoveImage,
-                            modifier = Modifier.padding(start = 16.dp, top = 8.dp),
-                        ) { NoteAttachmentImage(attachment) }
-                    }
+                    ComposerLinkPreview(state.text, hidden = state.attachments.isNotEmpty(), Modifier.padding(start = 16.dp, top = 8.dp))
+                    AttachedImages(
+                        count = state.attachments.size,
+                        hasAlt = { index ->
+                            val attachment = state.attachments[index]
+                            attachment.altText.isNotBlank().takeIf { attachment != NoteAttachment.Rendering }
+                        },
+                        enabled = !state.sending,
+                        onEditAlt = { editAlt = it },
+                        onRemove = onRemoveImage,
+                        modifier = Modifier.padding(start = 16.dp, top = 8.dp),
+                    ) { index, square -> NoteAttachmentImage(state.attachments[index], square) }
                 }
             }
         }
     }
-    if (editAlt && state.attachment != null && state.attachment != NoteAttachment.Rendering) {
-        AltTextDialog(state.altText, onAltTextChange, onDone = { editAlt = false })
+    val index = editAlt
+    val editing = index?.let { state.attachments.getOrNull(it) }
+    if (index != null && editing != null && editing != NoteAttachment.Rendering) {
+        AltTextDialog(editing.altText, { onAltTextChange(index, it) }, onDone = { editAlt = null })
     }
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun NoteAttachmentImage(attachment: NoteAttachment) {
+private fun NoteAttachmentImage(attachment: NoteAttachment, square: Boolean) {
+    val frame = if (square) Modifier.fillMaxWidth().aspectRatio(1f) else Modifier.fillMaxWidth()
     when (attachment) {
-        is NoteAttachment.Picked -> PickedImagePreview(attachment.uri)
+        is NoteAttachment.Picked -> PickedImagePreview(attachment.uri, square)
         // The alt text, set through the frame's button, is what describes it. Shown whole, at its own
-        // shape: the card is the quote, so cropping it would hide who said it.
+        // shape even in a square: the card is the quote, so cropping it would hide who said it.
         is NoteAttachment.Rendered -> {
             val bitmap = remember(attachment) { attachment.card.bitmap.asImageBitmap() }
-            Image(
-                bitmap = bitmap,
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxWidth().aspectRatio(bitmap.width.toFloat() / bitmap.height),
-            )
+            Box(frame.background(MaterialTheme.colorScheme.surfaceContainerHighest), contentAlignment = Alignment.Center) {
+                Image(
+                    bitmap = bitmap,
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxWidth().aspectRatio(bitmap.width.toFloat() / bitmap.height),
+                )
+            }
         }
         NoteAttachment.Rendering -> Box(
-            Modifier
-                .fillMaxWidth()
-                .height(160.dp)
-                .background(MaterialTheme.colorScheme.surfaceContainerHighest),
+            (if (square) frame else frame.height(160.dp)).background(MaterialTheme.colorScheme.surfaceContainerHighest),
             contentAlignment = Alignment.Center,
         ) {
             val drawing = stringResource(R.string.quote_card_drawing)
@@ -216,5 +221,7 @@ private val NoteFailure.message: Int
         NoteFailure.TooLarge -> R.string.note_image_too_large
         NoteFailure.UnsupportedType -> R.string.note_image_unsupported
         NoteFailure.CardFailed -> R.string.quote_card_failed
+        NoteFailure.TooManyImages -> R.string.note_images_limit
+        NoteFailure.OneImageOnly -> R.string.note_images_limit_one
         NoteFailure.Failed -> R.string.note_failed
     }

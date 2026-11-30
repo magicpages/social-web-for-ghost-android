@@ -9,7 +9,7 @@ Ghost 6 verbindet deine Seite mit dem offenen Social Web (ActivityPub): Menschen
 • Notizen und Artikel direkt auf dem Gerät in deine Sprache übersetzen.
 • Personen und Publikationen auf jedem Fediverse-Server finden und ihnen folgen.
 • Alle deine Ghost-Seiten in einer App. Mit einem Tippen wechseln.
-• Einen Link, markierten Text oder ein Foto aus jeder App teilen, um eine neue Notiz zu beginnen (ein Bild, mit Alternativtext).
+• Einen Link, markierten Text oder ein Foto aus jeder App teilen, um eine neue Notiz zu beginnen.
 • Animierte GIFs und andere animierte Bilder laufen direkt in der Timeline.
 • Link-Vorschaukarten in Notizen und beim Schreiben.
 • Auf Tablets, Foldables und im Querformat öffnet sich ein Thread oder Profil neben der Timeline.

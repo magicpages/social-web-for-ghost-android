@@ -214,6 +214,8 @@
     <string name="composer_keep_editing">Weiter bearbeiten</string>
     <string name="note_image_too_large">Das Bild ist größer als 5 MB.</string>
     <string name="note_image_unsupported">Dieser Bildtyp wird nicht unterstützt.</string>
+    <string name="note_images_limit">Bis zu vier Bilder passen. Der Rest wurde weggelassen.</string>
+    <string name="note_images_limit_one">Bis der Social-Web-Dienst deiner Website aktualisiert ist, passt nur ein Bild. Der Rest wurde weggelassen.</string>
 
     <string name="notifications_empty">Noch keine Mitteilungen. „Gefällt mir“-Angaben, Antworten, Reposts, Erwähnungen und neue Follower erscheinen hier.</string>
     <string name="notification_liked">%1$s gefällt dein Beitrag</string>

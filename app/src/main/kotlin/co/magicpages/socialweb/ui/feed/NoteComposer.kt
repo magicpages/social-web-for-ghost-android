@@ -20,6 +20,9 @@ import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,42 +34,60 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-enum class NoteFailure { TooLarge, UnsupportedType, CardFailed, Failed }
+enum class NoteFailure { TooLarge, UnsupportedType, CardFailed, TooManyImages, OneImageOnly, Failed }
 
-/** The picture on a note. */
+/** A picture on a note, with what describes it for people who can't see it. */
 sealed interface NoteAttachment {
+    val altText: String
+
     /** An image the writer picked: a `content://` Uri, read only when the note is sent. */
-    data class Picked(val uri: String) : NoteAttachment
+    data class Picked(val uri: String, override val altText: String = "") : NoteAttachment
 
     /** A quote card that is still being drawn. */
-    data object Rendering : NoteAttachment
+    data object Rendering : NoteAttachment {
+        override val altText = ""
+    }
 
     /** A quote card, drawn and ready to upload. */
-    class Rendered(val card: RenderedCard) : NoteAttachment
+    class Rendered(val card: RenderedCard, override val altText: String = card.altText) : NoteAttachment
 }
 
 data class NoteUiState(
     val text: String = "",
     /** What the note started with, so an untouched prefilled note can be closed without asking. */
     val seedText: String = "",
-    val attachment: NoteAttachment? = null,
-    val altText: String = "",
+    val attachments: List<NoteAttachment> = emptyList(),
+    /** How many images the site's service takes; one until it has said. */
+    val imageLimit: Int = 1,
     val sending: Boolean = false,
     val failure: NoteFailure? = null,
 ) {
     /** Whether closing would throw away something the writer made: words, a picked image, or a card's reworded description. */
     val hasDraft: Boolean
         get() = text.trim() != seedText.trim() ||
-            attachment is NoteAttachment.Picked ||
-            (attachment is NoteAttachment.Rendered && altText.trim() != attachment.card.altText.trim())
+            attachments.any { it is NoteAttachment.Picked || (it is NoteAttachment.Rendered && it.altText.trim() != it.card.altText.trim()) }
 
     val canSend: Boolean
-        get() = text.isNotBlank() && attachment != NoteAttachment.Rendering
+        get() = text.isNotBlank() && NoteAttachment.Rendering !in attachments
 }
 
 /**
- * State behind [NoteEditor]: composing a new note, optionally with one image. The image is picked
- * from the gallery, or it is a quote card drawn for a post or a shared page. One instance serves
+ * [current] with [added] after it, as far as [limit] allows, and whether some of [added] didn't fit.
+ * With room for one, a new image takes the place of the old, as picking another one always did.
+ */
+internal fun <T> withAdded(current: List<T>, added: List<T>, limit: Int): Pair<List<T>, Boolean> {
+    if (added.isEmpty()) return current to false
+    if (limit <= 1) return listOf(added.first()) to (added.size > 1)
+    val room = (limit - current.size).coerceAtLeast(0)
+    return current + added.take(room) to (added.size > room)
+}
+
+/** What to tell the writer when images didn't fit under [limit]. */
+private fun leftOut(limit: Int) = if (limit <= 1) NoteFailure.OneImageOnly else NoteFailure.TooManyImages
+
+/**
+ * State behind [NoteEditor]: composing a new note, optionally with images. They are picked from the
+ * gallery or shared, or one is a quote card drawn for a post or a shared page. One instance serves
  * the whole app, so a note can start from any screen and from a share.
  */
 @Singleton
@@ -101,43 +122,79 @@ class NoteComposer @Inject constructor(
         }
     }
 
+    private suspend fun imageLimit(): Int = accounts.account.first()?.let { uploads.limit(it) } ?: 1
+
     fun start() {
         _state.update { it ?: NoteUiState() }
+        scope.launch {
+            val limit = imageLimit()
+            _state.update { it?.copy(imageLimit = limit) }
+        }
     }
 
     /**
-     * Opens a note about [seed]: its text, and its quote card drawn in [palette] or its image. A note
+     * Opens a note about [seed]: its text, and its quote card drawn in [palette] or its images. A note
      * the writer already began keeps their words; the seed's text goes below them, and the card or
-     * image is attached unless there is a picture already. Ignored while a note is being sent.
+     * images are attached unless there are pictures already. Ignored while a note is being sent.
+     * Opens once the service has said how many images it takes, so a share isn't cut down twice.
      */
     fun startWith(seed: NoteSeed, palette: QuoteCardPalette) {
-        val current = _state.value
-        if (current?.sending == true) return
-        val image = seed.image?.let(NoteAttachment::Picked)
-        val failure = seed.imageRejection?.toFailure()
-        if (current == null || !current.hasDraft) {
-            drawing?.cancel()
-            _state.value = NoteUiState(text = seed.text, seedText = seed.text, attachment = image, failure = failure)
-            seed.card?.let { draw(it, palette) }
-        } else {
-            val text = listOf(current.text.trimEnd(), seed.text.trim()).filter { it.isNotEmpty() }.joinToString("\n\n")
-            _state.value = current.copy(text = text, attachment = current.attachment ?: image, failure = failure)
-            if (current.attachment == null) seed.card?.let { draw(it, palette) }
+        scope.launch {
+            val limit = imageLimit()
+            val current = _state.value
+            if (current?.sending == true) return@launch
+            val (images, cut) = withAdded(emptyList(), seed.images.map { NoteAttachment.Picked(it) }, limit)
+            val failure = seed.imageRejection?.toFailure() ?: if (cut || seed.imagesLeftOut) leftOut(limit) else null
+            if (current == null || !current.hasDraft) {
+                drawing?.cancel()
+                _state.value = NoteUiState(
+                    text = seed.text, seedText = seed.text, attachments = images, imageLimit = limit, failure = failure,
+                )
+                seed.card?.let { draw(it, palette) }
+            } else {
+                val text = listOf(current.text.trimEnd(), seed.text.trim()).filter { it.isNotEmpty() }.joinToString("\n\n")
+                val empty = current.attachments.isEmpty()
+                _state.value = current.copy(
+                    text = text,
+                    attachments = if (empty) images else current.attachments,
+                    imageLimit = limit,
+                    failure = if (empty) failure else seed.imageRejection?.toFailure(),
+                )
+                if (empty) seed.card?.let { draw(it, palette) }
+            }
         }
     }
 
     fun onTextChange(text: String) = _state.update { it?.copy(text = text, failure = null) }
 
-    fun onAltTextChange(text: String) = _state.update { it?.copy(altText = text) }
-
-    fun pickImage(uri: String) {
-        drawing?.cancel()
-        _state.update { it?.copy(attachment = NoteAttachment.Picked(uri), altText = "", failure = null) }
+    fun onAltTextChange(index: Int, text: String) = _state.update { state ->
+        state?.copy(
+            attachments = state.attachments.mapIndexed { i, attachment ->
+                if (i != index) {
+                    attachment
+                } else {
+                    when (attachment) {
+                        is NoteAttachment.Picked -> attachment.copy(altText = text)
+                        is NoteAttachment.Rendered -> NoteAttachment.Rendered(attachment.card, text)
+                        NoteAttachment.Rendering -> attachment
+                    }
+                }
+            },
+        )
     }
 
-    fun removeImage() {
-        drawing?.cancel()
-        _state.update { it?.copy(attachment = null, altText = "", failure = null) }
+    /** Adds picked images, each described by [altText] (a GIF comes with its own). */
+    fun addImages(uris: List<String>, altText: String = "") {
+        val current = _state.value ?: return
+        val (attachments, cut) = withAdded(current.attachments, uris.map { NoteAttachment.Picked(it, altText) }, current.imageLimit)
+        if (NoteAttachment.Rendering !in attachments) drawing?.cancel()
+        _state.value = current.copy(attachments = attachments, failure = if (cut) leftOut(current.imageLimit) else null)
+    }
+
+    fun removeImage(index: Int) {
+        val current = _state.value ?: return
+        if (current.attachments.getOrNull(index) == NoteAttachment.Rendering) drawing?.cancel()
+        _state.value = current.copy(attachments = current.attachments.filterIndexed { i, _ -> i != index }, failure = null)
     }
 
     /** Closes the sheet and drops the draft; ignored while a note is being sent. */
@@ -148,7 +205,7 @@ class NoteComposer @Inject constructor(
     }
 
     private fun draw(card: () -> QuoteCardSpec, palette: QuoteCardPalette) {
-        _state.update { it?.copy(attachment = NoteAttachment.Rendering, altText = "") }
+        _state.update { it?.copy(attachments = it.attachments + NoteAttachment.Rendering) }
         drawing?.cancel()
         drawing = scope.launch {
             // Building the spec may parse HTML; the renderer then moves itself off the main thread too.
@@ -156,9 +213,11 @@ class NoteComposer @Inject constructor(
             val rendered = cards.render(spec, palette, ActivityPubClient.MAX_IMAGE_BYTES)
             _state.update { current ->
                 when {
-                    current == null || current.attachment != NoteAttachment.Rendering -> current
-                    rendered == null -> current.copy(attachment = null, failure = NoteFailure.CardFailed)
-                    else -> current.copy(attachment = NoteAttachment.Rendered(rendered), altText = rendered.altText)
+                    current == null || NoteAttachment.Rendering !in current.attachments -> current
+                    rendered == null -> current.copy(attachments = current.attachments - NoteAttachment.Rendering, failure = NoteFailure.CardFailed)
+                    else -> current.copy(
+                        attachments = current.attachments.map { if (it == NoteAttachment.Rendering) NoteAttachment.Rendered(rendered) else it },
+                    )
                 }
             }
         }
@@ -181,20 +240,28 @@ class NoteComposer @Inject constructor(
 
     private suspend fun publish(note: NoteUiState): NoteFailure? {
         val account = accounts.account.first() ?: return NoteFailure.Failed
+        if (NoteAttachment.Rendering in note.attachments) return NoteFailure.Failed
         return try {
-            val image = when (val attachment = note.attachment) {
-                null -> null
-                NoteAttachment.Rendering -> return NoteFailure.Failed
-                is NoteAttachment.Rendered -> {
-                    val card = attachment.card
-                    NoteImage(
-                        uploads.upload(account.site, account.credential, card.bytes, card.fileName, card.mimeType),
-                        note.altText.trim().ifBlank { null },
-                    )
-                }
-                is NoteAttachment.Picked -> uploads.upload(account.site, account.credential, PickedImage(attachment.uri, note.altText))
+            // Side by side, in the order the writer put them.
+            val images = coroutineScope {
+                note.attachments.map { attachment ->
+                    async {
+                        when (attachment) {
+                            is NoteAttachment.Rendered -> {
+                                val card = attachment.card
+                                NoteImage(
+                                    uploads.upload(account.site, account.credential, card.bytes, card.fileName, card.mimeType),
+                                    attachment.altText.trim().ifBlank { null },
+                                )
+                            }
+                            is NoteAttachment.Picked ->
+                                uploads.upload(account.site, account.credential, PickedImage(attachment.uri, attachment.altText))
+                            NoteAttachment.Rendering -> error("Checked above")
+                        }
+                    }
+                }.awaitAll()
             }
-            client.createNote(account.site, account.credential, note.text.trim(), image)
+            client.createNote(account.site, account.credential, note.text.trim(), images)
             null
         } catch (e: ImageRejectedException) {
             e.reason.toFailure()

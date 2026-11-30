@@ -208,6 +208,8 @@
     <string name="composer_keep_editing">계속 편집</string>
     <string name="note_image_too_large">이미지가 5MB보다 커요.</string>
     <string name="note_image_unsupported">지원하지 않는 이미지 형식이에요.</string>
+    <string name="note_images_limit">이미지는 최대 4장까지 넣을 수 있어요. 나머지는 빠졌어요.</string>
+    <string name="note_images_limit_one">사이트의 소셜 웹 서비스가 업데이트될 때까지는 이미지를 1장만 넣을 수 있어요. 나머지는 빠졌어요.</string>
 
     <string name="notifications_empty">아직 알림이 없어요. 좋아요, 답글, 리포스트, 멘션, 새 팔로워가 여기에 표시돼요.</string>
     <string name="notification_liked">%1$s님이 내 게시물을 좋아해요</string>

@@ -208,6 +208,8 @@
     <string name="composer_keep_editing">继续编辑</string>
     <string name="note_image_too_large">图片大小超过 5 MB。</string>
     <string name="note_image_unsupported">不支持此图片类型。</string>
+    <string name="note_images_limit">最多可放四张图片，其余的未添加。</string>
+    <string name="note_images_limit_one">在你网站的社交网络服务更新之前，只能放一张图片，其余的未添加。</string>
 
     <string name="notifications_empty">还没有通知。赞、回复、转发、提及和新关注者会显示在这里。</string>
     <string name="notification_liked">%1$s 赞了你的帖子</string>

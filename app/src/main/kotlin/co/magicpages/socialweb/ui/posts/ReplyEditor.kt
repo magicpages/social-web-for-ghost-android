@@ -28,7 +28,7 @@ import co.magicpages.socialweb.R
 import co.magicpages.socialweb.ui.components.AddGifButton
 import co.magicpages.socialweb.ui.components.AddImageButton
 import co.magicpages.socialweb.ui.components.AltTextDialog
-import co.magicpages.socialweb.ui.components.AttachedImage
+import co.magicpages.socialweb.ui.components.AttachedImages
 import co.magicpages.socialweb.ui.components.Avatar
 import co.magicpages.socialweb.ui.components.ComposerBottomBar
 import co.magicpages.socialweb.ui.components.ComposerDialog
@@ -38,6 +38,7 @@ import co.magicpages.socialweb.ui.components.HandleText
 import co.magicpages.socialweb.ui.components.LocalOwnProfile
 import co.magicpages.socialweb.ui.components.PickedImagePreview
 import co.magicpages.socialweb.ui.components.TakePhotoButton
+import co.magicpages.socialweb.ui.components.imageSlotsLeft
 import co.magicpages.socialweb.ui.components.rememberComposerText
 import co.magicpages.socialweb.ui.translation.LocalPostTranslations
 import co.magicpages.socialweb.ui.translation.PostTranslations
@@ -52,7 +53,7 @@ fun ReplyEditorHost(composer: ReplyComposer) {
             state = it,
             onTextChange = composer::onTextChange,
             onAltTextChange = composer::onAltTextChange,
-            onPickImage = composer::pickImage,
+            onAddImages = composer::addImages,
             onRemoveImage = composer::removeImage,
             onSend = composer::send,
             onDiscard = composer::dismiss,
@@ -63,19 +64,22 @@ fun ReplyEditorHost(composer: ReplyComposer) {
 /**
  * Writing a reply, in the same full-screen composer as a new note. The post being answered sits
  * on top, joined by the thread line to the writer's avatar and the field, as the reply will look
- * in the thread; an image can go with it.
+ * in the thread; images can go with it.
  */
 @Composable
 fun ReplyEditor(
     state: ReplyUiState,
     onTextChange: (String) -> Unit,
-    onAltTextChange: (String) -> Unit,
-    onPickImage: (String) -> Unit,
-    onRemoveImage: () -> Unit,
+    onAltTextChange: (index: Int, text: String) -> Unit,
+    onAddImages: (uris: List<String>, altText: String) -> Unit,
+    onRemoveImage: (index: Int) -> Unit,
     onSend: () -> Unit,
     onDiscard: () -> Unit,
 ) {
-    var editAlt by rememberSaveable { mutableStateOf(false) }
+    // Which image's description is being written, if any.
+    var editAlt by rememberSaveable { mutableStateOf<Int?>(null) }
+    val slotsLeft = imageSlotsLeft(state.images.size, state.imageLimit)
+    val canAdd = !state.sending && slotsLeft > 0
     val writer = LocalOwnProfile.current
     val target = state.target.post
     val thread = remember(target) { listOf(target.author) }
@@ -91,12 +95,9 @@ fun ReplyEditor(
         onDiscard = onDiscard,
         bottomBar = {
             ComposerBottomBar(text, thread, onPick = onTextChange) {
-                AddImageButton(enabled = !state.sending, onPick = onPickImage)
-                TakePhotoButton(enabled = !state.sending, onPick = onPickImage)
-                AddGifButton(enabled = !state.sending) { uri, description ->
-                    onPickImage(uri)
-                    onAltTextChange(description)
-                }
+                AddImageButton(slotsLeft, enabled = !state.sending) { onAddImages(it, "") }
+                TakePhotoButton(enabled = canAdd) { onAddImages(listOf(it), "") }
+                AddGifButton(enabled = canAdd) { uri, description -> onAddImages(listOf(uri), description) }
             }
         },
     ) { padding ->
@@ -165,20 +166,21 @@ fun ReplyEditor(
                         placeholder = stringResource(R.string.reply_to, target.author.displayName),
                         enabled = !state.sending,
                     )
-                    state.image?.let { uri ->
-                        AttachedImage(
-                            hasAlt = state.altText.isNotBlank(),
-                            enabled = !state.sending,
-                            onEditAlt = { editAlt = true },
-                            onRemove = onRemoveImage,
-                            modifier = Modifier.padding(start = 16.dp, top = 8.dp),
-                        ) { PickedImagePreview(uri) }
-                    }
+                    AttachedImages(
+                        count = state.images.size,
+                        hasAlt = { state.images[it].altText.isNotBlank() },
+                        enabled = !state.sending,
+                        onEditAlt = { editAlt = it },
+                        onRemove = onRemoveImage,
+                        modifier = Modifier.padding(start = 16.dp, top = 8.dp),
+                    ) { index, square -> PickedImagePreview(state.images[index].uri, square) }
                 }
             }
         }
     }
-    if (editAlt && state.image != null) {
-        AltTextDialog(state.altText, onAltTextChange, onDone = { editAlt = false })
+    val index = editAlt
+    val editing = index?.let { state.images.getOrNull(it) }
+    if (index != null && editing != null) {
+        AltTextDialog(editing.altText, { onAltTextChange(index, it) }, onDone = { editAlt = null })
     }
 }

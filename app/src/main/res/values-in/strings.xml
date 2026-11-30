@@ -208,6 +208,8 @@
     <string name="composer_keep_editing">Lanjutkan mengedit</string>
     <string name="note_image_too_large">Ukuran gambar lebih dari 5 MB.</string>
     <string name="note_image_unsupported">Jenis gambar ini tidak didukung.</string>
+    <string name="note_images_limit">Maksimal empat gambar. Sisanya tidak ditambahkan.</string>
+    <string name="note_images_limit_one">Hanya satu gambar yang muat sampai layanan web sosial situs Anda diperbarui. Sisanya tidak ditambahkan.</string>
 
     <string name="notifications_empty">Belum ada notifikasi. Suka, balasan, posting ulang, sebutan, dan pengikut baru akan muncul di sini.</string>
     <string name="notification_liked">%1$s menyukai postingan Anda</string>

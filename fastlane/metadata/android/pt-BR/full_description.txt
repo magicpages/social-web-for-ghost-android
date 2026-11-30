@@ -9,7 +9,7 @@ O Ghost 6 conecta seu site à web social aberta (ActivityPub): pessoas no Mastod
 • Traduza notas e artigos para o seu idioma, no próprio aparelho.
 • Encontre e siga pessoas e publicações em qualquer servidor do fediverso.
 • Todos os seus sites Ghost em um só app. Alterne entre eles com um toque.
-• Compartilhe um link, um texto selecionado ou uma foto de qualquer app para começar uma nota (uma imagem, com texto alternativo).
+• Compartilhe um link, um texto selecionado ou uma foto de qualquer app para começar uma nota.
 • GIFs animados e outras imagens animadas rodam direto na linha do tempo.
 • Cartões de prévia de links nas notas e enquanto você escreve.
 • Em tablets, dobráveis e na horizontal, uma conversa ou perfil abre ao lado da linha do tempo.

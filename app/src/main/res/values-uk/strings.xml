@@ -226,6 +226,8 @@
     <string name="composer_keep_editing">Продовжити редагування</string>
     <string name="note_image_too_large">Зображення більше за 5 МБ.</string>
     <string name="note_image_unsupported">Цей тип зображень не підтримується.</string>
+    <string name="note_images_limit">Поміститься не більше чотирьох зображень. Решту не додано.</string>
+    <string name="note_images_limit_one">Поки сервіс соціальної мережі вашого сайту не оновлено, поміститься лише одне зображення. Решту не додано.</string>
 
     <string name="notifications_empty">Сповіщень ще немає. Тут з’являтимуться вподобання, відповіді, репости, згадки та нові підписники.</string>
     <string name="notification_liked">%1$s вподобав(-ла) ваш допис</string>

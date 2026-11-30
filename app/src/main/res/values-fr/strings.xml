@@ -220,6 +220,8 @@
     <string name="composer_keep_editing">Continuer la rédaction</string>
     <string name="note_image_too_large">L\'image dépasse 5 Mo.</string>
     <string name="note_image_unsupported">Ce type d\'image n\'est pas pris en charge.</string>
+    <string name="note_images_limit">Quatre images au maximum. Les autres n\'ont pas été ajoutées.</string>
+    <string name="note_images_limit_one">Une seule image tant que le service de web social de votre site n\'est pas mis à jour. Les autres n\'ont pas été ajoutées.</string>
 
     <string name="notifications_empty">Aucune notification pour l\'instant. Les mentions J\'aime, réponses, republications, mentions et nouveaux abonnés apparaissent ici.</string>
     <string name="notification_liked">%1$s a aimé votre publication</string>

@@ -208,6 +208,8 @@
     <string name="composer_keep_editing">Tiếp tục chỉnh sửa</string>
     <string name="note_image_too_large">Ảnh lớn hơn 5 MB.</string>
     <string name="note_image_unsupported">Không hỗ trợ loại ảnh này.</string>
+    <string name="note_images_limit">Chỉ thêm được tối đa bốn ảnh. Số còn lại đã bị bỏ qua.</string>
+    <string name="note_images_limit_one">Chỉ thêm được một ảnh cho đến khi dịch vụ mạng xã hội của trang bạn được cập nhật. Số còn lại đã bị bỏ qua.</string>
 
     <string name="notifications_empty">Chưa có thông báo nào. Lượt thích, câu trả lời, lượt đăng lại, lượt nhắc đến và người theo dõi mới sẽ hiện ở đây.</string>
     <string name="notification_liked">%1$s đã thích bài đăng của bạn</string>

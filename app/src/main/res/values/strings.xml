@@ -269,6 +269,8 @@
     <string name="composer_keep_editing">Keep editing</string>
     <string name="note_image_too_large">Image is larger than 5 MB.</string>
     <string name="note_image_unsupported">This image type isn\'t supported.</string>
+    <string name="note_images_limit">Up to four images fit. The rest were left out.</string>
+    <string name="note_images_limit_one">Only one image fits until your site\'s social web service is updated. The rest were left out.</string>
     <plurals name="composer_characters_left">
         <item quantity="one">%1$d character left</item>
         <item quantity="other">%1$d characters left</item>

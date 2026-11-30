@@ -214,6 +214,8 @@
     <string name="composer_keep_editing">Doorgaan met bewerken</string>
     <string name="note_image_too_large">De afbeelding is groter dan 5 MB.</string>
     <string name="note_image_unsupported">Dit afbeeldingstype wordt niet ondersteund.</string>
+    <string name="note_images_limit">Er passen maximaal vier afbeeldingen bij. De rest is weggelaten.</string>
+    <string name="note_images_limit_one">Er past maar één afbeelding bij tot de social-webdienst van je site is bijgewerkt. De rest is weggelaten.</string>
 
     <string name="notifications_empty">Nog geen meldingen. Likes, reacties, reposts, vermeldingen en nieuwe volgers verschijnen hier.</string>
     <string name="notification_liked">%1$s vond je bericht leuk</string>

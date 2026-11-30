@@ -9,7 +9,7 @@ Ghost 6, sitenizi açık sosyal webe (ActivityPub) bağlar: Mastodon, WordPress,
 • Notları ve yazıları cihazınızda kendi dilinize çevirin.
 • Herhangi bir fediverse sunucusundaki kişileri ve yayınları bulun, takip edin.
 • Tüm Ghost siteleriniz tek uygulamada. Aralarında tek dokunuşla geçin.
-• Not başlatmak için herhangi bir uygulamadan bağlantı, seçili metin ya da fotoğraf paylaşın (tek görsel, alternatif metinle).
+• Not başlatmak için herhangi bir uygulamadan bağlantı, seçili metin ya da fotoğraf paylaşın.
 • Animasyonlu GIF’ler ve diğer hareketli görseller doğrudan akışta oynatılır.
 • Notlarda ve yazarken bağlantı önizleme kartları.
 • Tabletlerde, katlanabilir cihazlarda ve yatay modda bir konu ya da profil akışın yanında açılır.
