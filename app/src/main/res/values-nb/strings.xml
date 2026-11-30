@@ -214,6 +214,8 @@
     <string name="composer_keep_editing">Fortsett å redigere</string>
     <string name="note_image_too_large">Bildet er større enn 5 MB.</string>
     <string name="note_image_unsupported">Denne bildetypen støttes ikke.</string>
+    <string name="note_images_limit">Det er plass til opptil fire bilder. Resten ble utelatt.</string>
+    <string name="note_images_limit_one">Det er bare plass til ett bilde til nettstedets sosiale nett-tjeneste blir oppdatert. Resten ble utelatt.</string>
 
     <string name="notifications_empty">Ingen varsler ennå. Likes, svar, delinger, omtaler og nye følgere vises her.</string>
     <string name="notification_liked">%1$s likte innlegget ditt</string>

@@ -220,6 +220,8 @@
     <string name="composer_keep_editing">Continuar editando</string>
     <string name="note_image_too_large">A imagem é maior que 5 MB.</string>
     <string name="note_image_unsupported">Este tipo de imagem não é compatível.</string>
+    <string name="note_images_limit">Cabem até quatro imagens. As restantes ficaram de fora.</string>
+    <string name="note_images_limit_one">Só cabe uma imagem até o serviço de web social do seu site ser atualizado. As restantes ficaram de fora.</string>
 
     <string name="notifications_empty">Ainda não há notificações. Curtidas, respostas, reposts, menções e novos seguidores aparecem aqui.</string>
     <string name="notification_liked">%1$s curtiu seu post</string>

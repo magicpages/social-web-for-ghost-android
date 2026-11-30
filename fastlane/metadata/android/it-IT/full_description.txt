@@ -9,7 +9,7 @@ Ghost 6 collega il tuo sito al social web aperto (ActivityPub): le persone su Ma
 • Traduci note e articoli nella tua lingua, direttamente sul dispositivo.
 • Trova e segui persone e pubblicazioni su qualsiasi server del fediverso.
 • Tutti i tuoi siti Ghost in un’unica app. Passa dall’uno all’altro con un tocco.
-• Condividi un link, un testo selezionato o una foto da qualsiasi app per iniziare una nota (un’immagine, con testo alternativo).
+• Condividi un link, un testo selezionato o una foto da qualsiasi app per iniziare una nota.
 • Le GIF animate e altre immagini animate si riproducono direttamente nella timeline.
 • Schede di anteprima dei link nelle note e mentre scrivi.
 • Su tablet, pieghevoli e in orizzontale, una discussione o un profilo si apre accanto alla timeline.

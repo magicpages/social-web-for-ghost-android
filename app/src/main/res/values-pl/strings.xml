@@ -226,6 +226,8 @@
     <string name="composer_keep_editing">Kontynuuj edycję</string>
     <string name="note_image_too_large">Obraz jest większy niż 5 MB.</string>
     <string name="note_image_unsupported">Ten typ obrazu nie jest obsługiwany.</string>
+    <string name="note_images_limit">Zmieszczą się maksymalnie cztery obrazy. Pozostałe pominięto.</string>
+    <string name="note_images_limit_one">Zmieści się tylko jeden obraz, dopóki usługa sieci społecznościowej Twojej witryny nie zostanie zaktualizowana. Pozostałe pominięto.</string>
 
     <string name="notifications_empty">Brak powiadomień. Polubienia, odpowiedzi, udostępnienia, wzmianki i nowi obserwujący pojawią się tutaj.</string>
     <string name="notification_liked">%1$s lubi Twój wpis</string>

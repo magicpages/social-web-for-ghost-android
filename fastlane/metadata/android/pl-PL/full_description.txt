@@ -9,7 +9,7 @@ Ghost 6 łączy Twoją stronę z otwartą siecią społecznościową (ActivityPu
 • Tłumacz notatki i artykuły na swój język, na urządzeniu.
 • Znajdź i obserwuj osoby oraz publikacje na dowolnym serwerze fediwersum.
 • Wszystkie Twoje strony Ghost w jednej aplikacji. Przełączaj się między nimi jednym dotknięciem.
-• Udostępnij link, zaznaczony tekst lub zdjęcie z dowolnej aplikacji, aby zacząć notatkę (jeden obraz, z tekstem alternatywnym).
+• Udostępnij link, zaznaczony tekst lub zdjęcie z dowolnej aplikacji, aby zacząć notatkę.
 • Animowane GIF-y i inne animowane obrazy odtwarzają się prosto na osi czasu.
 • Karty podglądu linków w notatkach i podczas pisania.
 • Na tabletach, urządzeniach składanych i w poziomie wątek lub profil otwiera się obok osi czasu.

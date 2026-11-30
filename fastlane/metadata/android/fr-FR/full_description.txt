@@ -9,7 +9,7 @@ Ghost 6 relie votre site au web social ouvert (ActivityPub) : les personnes sur 
 • Traduisez notes et articles dans votre langue, directement sur votre appareil.
 • Trouvez et suivez des personnes et des publications sur n’importe quel serveur du fediverse.
 • Tous vos sites Ghost dans une seule appli. Passez de l’un à l’autre d’une touche.
-• Partagez un lien, un texte sélectionné ou une photo depuis n’importe quelle appli pour commencer une note (une image, avec texte alternatif).
+• Partagez un lien, un texte sélectionné ou une photo depuis n’importe quelle appli pour commencer une note.
 • Les GIF animés et autres images animées se lisent directement dans le fil.
 • Cartes d’aperçu des liens dans les notes et pendant la rédaction.
 • Sur tablette, appareil pliable et en paysage, un fil ou un profil s’ouvre à côté du fil d’actualité.

@@ -94,14 +94,17 @@ class PostInteractions @Inject constructor(
         }
     }
 
+    /** How many images a reply from the active account can carry; see [ImageUploads.limit]. */
+    suspend fun imageLimit(): Int = accounts.account.first()?.let { uploads.limit(it) } ?: 1
+
     /**
      * Throws [GhostException] or [SocialWebException] when the reply isn't posted, and
-     * [ImageRejectedException] when its [image] can't go with it.
+     * [ImageRejectedException] when one of its [images] can't go with it.
      */
-    suspend fun reply(post: Post, text: String, image: PickedImage?) {
+    suspend fun reply(post: Post, text: String, images: List<PickedImage>) {
         val account = accounts.account.first() ?: throw GhostException.Unauthorized(null)
         // Uploaded with the same account that replies, even if another becomes active meanwhile.
-        val attached = image?.let { uploads.upload(account.site, account.credential, it) }
+        val attached = uploads.uploadAll(account.site, account.credential, images)
         client.reply(account.site, account.credential, post.id, text.trim(), attached)
         // Answering a reply takes it off the notifications tab's waiting list.
         handledReplies.markHandled(account.id, post.id)

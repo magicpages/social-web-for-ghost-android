@@ -9,7 +9,7 @@ Ghost 6 propojuje váš web s otevřeným sociálním webem (ActivityPub): lidé
 • Překládejte poznámky a články do svého jazyka přímo v zařízení.
 • Najděte a sledujte lidi a publikace na libovolném serveru fediversa.
 • Všechny vaše weby Ghost v jedné aplikaci. Přepínejte mezi nimi jedním klepnutím.
-• Sdílejte odkaz, vybraný text nebo fotku z libovolné aplikace a začněte poznámku (jeden obrázek, s alternativním textem).
+• Sdílejte odkaz, vybraný text nebo fotku z libovolné aplikace a začněte poznámku.
 • Animované GIFy a další animované obrázky se přehrávají přímo na časové ose.
 • Karty s náhledem odkazů v poznámkách i při psaní.
 • Na tabletech, skládacích zařízeních a na šířku se vlákno nebo profil otevře vedle časové osy.

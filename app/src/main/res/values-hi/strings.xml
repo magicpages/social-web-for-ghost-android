@@ -214,6 +214,8 @@
     <string name="composer_keep_editing">संपादन जारी रखें</string>
     <string name="note_image_too_large">इमेज 5 MB से बड़ी है।</string>
     <string name="note_image_unsupported">यह इमेज प्रकार समर्थित नहीं है।</string>
+    <string name="note_images_limit">ज़्यादा से ज़्यादा चार इमेज जोड़ी जा सकती हैं। बाकी छोड़ दी गईं।</string>
+    <string name="note_images_limit_one">जब तक आपकी साइट की सोशल वेब सेवा अपडेट नहीं होती, सिर्फ़ एक इमेज जोड़ी जा सकती है। बाकी छोड़ दी गईं।</string>
 
     <string name="notifications_empty">अभी कोई सूचना नहीं है। पसंद, जवाब, रीपोस्ट, उल्लेख और नए फ़ॉलोअर यहाँ दिखेंगे।</string>
     <string name="notification_liked">%1$s ने आपकी पोस्ट पसंद की</string>

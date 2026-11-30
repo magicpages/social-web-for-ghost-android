@@ -238,6 +238,8 @@
     <string name="composer_keep_editing">متابعة التحرير</string>
     <string name="note_image_too_large">حجم الصورة أكبر من 5 ميغابايت.</string>
     <string name="note_image_unsupported">نوع هذه الصورة غير مدعوم.</string>
+    <string name="note_images_limit">يتسع لأربع صور كحد أقصى. لم تُضف البقية.</string>
+    <string name="note_images_limit_one">تتسع لصورة واحدة فقط حتى تُحدَّث خدمة الويب الاجتماعي لموقعك. لم تُضف البقية.</string>
 
     <string name="notifications_empty">لا توجد إشعارات بعد. ستظهر هنا الإعجابات والردود وإعادات النشر والإشارات والمتابعون الجدد.</string>
     <string name="notification_liked">أُعجب %1$s بمنشورك</string>

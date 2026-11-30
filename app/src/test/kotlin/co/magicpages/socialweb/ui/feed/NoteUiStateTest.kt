@@ -1,5 +1,6 @@
 package co.magicpages.socialweb.ui.feed
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -28,6 +29,21 @@ class NoteUiStateTest {
 
     @Test
     fun `a note waits for its quote card to be drawn before it is sent`() {
-        assertFalse(NoteUiState(text = "Hello", attachment = NoteAttachment.Rendering).canSend)
+        val picked = NoteAttachment.Picked("content://media/1")
+
+        assertFalse(NoteUiState(text = "Hello", attachments = listOf(picked, NoteAttachment.Rendering)).canSend)
+    }
+
+    @Test
+    fun `images go after the ones there, and those past the limit are left out`() {
+        assertEquals(listOf("a", "b", "c") to false, withAdded(listOf("a"), listOf("b", "c"), limit = 4))
+        assertEquals(listOf("a", "b", "c", "d") to true, withAdded(listOf("a", "b"), listOf("c", "d", "e"), limit = 4))
+        assertEquals(listOf("a", "b", "c", "d") to true, withAdded(listOf("a", "b", "c", "d"), listOf("e"), limit = 4))
+    }
+
+    @Test
+    fun `with room for one image, a new one takes the old one's place`() {
+        assertEquals(listOf("b") to false, withAdded(listOf("a"), listOf("b"), limit = 1))
+        assertEquals(listOf("b") to true, withAdded(emptyList(), listOf("b", "c"), limit = 1))
     }
 }

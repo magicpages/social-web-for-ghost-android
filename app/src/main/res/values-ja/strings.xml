@@ -208,6 +208,8 @@
     <string name="composer_keep_editing">編集を続ける</string>
     <string name="note_image_too_large">画像が 5 MB を超えています。</string>
     <string name="note_image_unsupported">この種類の画像には対応していません。</string>
+    <string name="note_images_limit">画像は4枚まで追加できます。残りは追加されませんでした。</string>
+    <string name="note_images_limit_one">サイトのソーシャルウェブサービスが更新されるまでは、画像は1枚だけです。残りは追加されませんでした。</string>
 
     <string name="notifications_empty">通知はまだありません。いいね、返信、リポスト、メンション、新しいフォロワーがここに表示されます。</string>
     <string name="notification_liked">%1$s さんがあなたの投稿にいいねしました</string>

@@ -214,6 +214,8 @@
     <string name="composer_keep_editing">Fortsätt redigera</string>
     <string name="note_image_too_large">Bilden är större än 5 MB.</string>
     <string name="note_image_unsupported">Den här bildtypen stöds inte.</string>
+    <string name="note_images_limit">Det får plats upp till fyra bilder. Resten lämnades utanför.</string>
+    <string name="note_images_limit_one">Det får bara plats en bild tills webbplatsens sociala webbtjänst har uppdaterats. Resten lämnades utanför.</string>
 
     <string name="notifications_empty">Inga aviseringar än. Gillningar, svar, vidaredelningar, omnämnanden och nya följare visas här.</string>
     <string name="notification_liked">%1$s gillade ditt inlägg</string>

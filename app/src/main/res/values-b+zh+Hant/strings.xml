@@ -208,6 +208,8 @@
     <string name="composer_keep_editing">繼續編輯</string>
     <string name="note_image_too_large">圖片大小超過 5 MB。</string>
     <string name="note_image_unsupported">不支援此圖片類型。</string>
+    <string name="note_images_limit">最多可放四張圖片，其餘的未加入。</string>
+    <string name="note_images_limit_one">在你網站的社群網路服務更新之前，只能放一張圖片，其餘的未加入。</string>
 
     <string name="notifications_empty">還沒有通知。讚、回覆、轉發、提及和新的追蹤者會顯示在這裡。</string>
     <string name="notification_liked">%1$s 對你的貼文按讚</string>

@@ -335,7 +335,7 @@ class DemoApi @Inject constructor(@ApplicationContext private val context: Conte
 
     private fun createNote(request: Request): Answer {
         val body = request.jsonBody()
-        val post = publish(body.text("content"), body.image())
+        val post = publish(body.text("content"), body.images())
         newNotes.add(0, post.id)
         return answerJson(buildJsonObject { put("post", json.encodeToJsonElement(Post.serializer(), post)) })
     }
@@ -344,7 +344,7 @@ class DemoApi @Inject constructor(@ApplicationContext private val context: Conte
         val parent = posts[parentId] ?: return notFound()
         val body = request.jsonBody()
         val mention = DemoContent.byHandle[parent.author.handle]?.takeIf { it !== DemoContent.me }?.mention()
-        val post = publish(body.text("content"), body.image(), mention)
+        val post = publish(body.text("content"), body.images(), mention)
         children.getOrPut(parentId) { ArrayList() }.add(post.id)
         parents[post.id] = parentId
         update(parentId) { it.copy(replyCount = it.replyCount + 1) }
@@ -352,14 +352,14 @@ class DemoApi @Inject constructor(@ApplicationContext private val context: Conte
     }
 
     /** Stores a note or reply from the signed-in site; the service turns plain text into HTML paragraphs and links. */
-    private fun publish(text: String, image: Attachment?, mention: String? = null): Post {
+    private fun publish(text: String, images: List<Attachment>, mention: String? = null): Post {
         val id = "https://${DemoContent.me.domain}/.ghost/activitypub/note/demo-${nextPost++}"
         val html = text.trim().split(Regex("\n\\s*\n")).filter { it.isNotBlank() }.mapIndexed { index, paragraph ->
             val linked = escape(paragraph.trim()).replace(Regex("https?://[^\\s<]+")) { """<a href="${it.value}">${it.value}</a>""" }
             "<p>${if (index == 0 && mention != null) "$mention " else ""}${linked.replace("\n", "<br>")}</p>"
         }.joinToString("")
         val post = Post(
-            id = id, content = html, url = id, attachments = listOfNotNull(image),
+            id = id, content = html, url = id, attachments = images,
             author = DemoContent.me.author(), authoredByMe = true,
         )
         posts[id] = post
@@ -375,12 +375,14 @@ class DemoApi @Inject constructor(@ApplicationContext private val context: Conte
 
     private fun JsonObject.text(key: String) = (this[key] as? JsonPrimitive)?.contentOrNull.orEmpty()
 
-    /** The `image` of a note or reply body, as the attachment the service would store for it. */
-    private fun JsonObject.image(): Attachment? {
-        val image = this["image"] as? JsonObject ?: return null
-        val url = image.text("url").takeIf { it.isNotBlank() } ?: return null
-        val mime = uploads[url.substringAfterLast('/')]?.mime ?: "image/jpeg"
-        return Attachment(type = "Image", mediaType = mime, name = image.text("altText").takeIf { it.isNotBlank() }, url = url)
+    /** The `images` (or the one `image`) of a note or reply body, as the attachments the service would store for them. */
+    private fun JsonObject.images(): List<Attachment> {
+        val sent = (this["images"] as? JsonArray)?.mapNotNull { it as? JsonObject } ?: listOfNotNull(this["image"] as? JsonObject)
+        return sent.mapNotNull { image ->
+            val url = image.text("url").takeIf { it.isNotBlank() } ?: return@mapNotNull null
+            val mime = uploads[url.substringAfterLast('/')]?.mime ?: "image/jpeg"
+            Attachment(type = "Image", mediaType = mime, name = image.text("altText").takeIf { it.isNotBlank() }, url = url)
+        }
     }
 
     // MARK: Pictures

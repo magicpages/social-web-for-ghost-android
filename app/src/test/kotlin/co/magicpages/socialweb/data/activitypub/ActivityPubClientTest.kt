@@ -19,7 +19,9 @@ import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -235,7 +237,7 @@ class ActivityPubClientTest {
             }
         }
 
-        val post = ap.createNote(site, credential, "Hello", NoteImage("https://example.com/a.jpg", "A cat"))
+        val post = ap.createNote(site, credential, "Hello", listOf(NoteImage("https://example.com/a.jpg", "A cat")))
 
         assertEquals("https://example.com/.ghost/activitypub/note/1", post.id)
         assertTrue(post.authoredByMe)
@@ -245,6 +247,51 @@ class ActivityPubClientTest {
         assertEquals(JsonPrimitive("Hello"), sent["content"])
         assertEquals(JsonPrimitive("https://example.com/a.jpg"), sent["image"]?.jsonObject?.get("url"))
         assertEquals(JsonPrimitive("A cat"), sent["image"]?.jsonObject?.get("altText"))
+        // A single image goes the way every service takes it, so older services keep it too.
+        assertFalse(sent.containsKey("images"))
+    }
+
+    @Test
+    fun `several images go as a list in their order, and as nothing else`() = runTest {
+        val ap = client { request ->
+            if (request.isIdentities) respond("""{"identities":[{"token":"jwt"}]}""", HttpStatusCode.OK)
+            else respond("""{"type":"Create"}""", HttpStatusCode.OK)
+        }
+
+        ap.reply(
+            site, credential, "https://remote.example/notes/1", "Two",
+            listOf(NoteImage("https://example.com/1.jpg", "First"), NoteImage("https://example.com/2.jpg")),
+        )
+
+        val sent = json.parseToJsonElement(String((requests.last().body as TextContent).bytes())).jsonObject
+        // A service refuses `image` next to `images`.
+        assertFalse(sent.containsKey("image"))
+        val images = sent["images"]!!.jsonArray.map { it.jsonObject }
+        assertEquals(listOf("https://example.com/1.jpg", "https://example.com/2.jpg"), images.map { it["url"]?.jsonPrimitive?.content })
+        assertEquals(JsonPrimitive("First"), images[0]["altText"])
+        assertFalse(images[1].containsKey("altText"))
+    }
+
+    @Test
+    fun `only a service with the replies route is trusted with several images`() = runTest {
+        var status = HttpStatusCode.NotFound
+        val ap = client { request ->
+            if (request.isIdentities) respond("""{"identities":[{"token":"jwt"}]}""", HttpStatusCode.OK)
+            else respond("""{"posts":[],"next":null}""", status)
+        }
+
+        assertFalse(ap.takesSeveralImages(site, credential))
+        status = HttpStatusCode.OK
+        assertTrue(ap.takesSeveralImages(site, credential))
+        assertEquals("/.ghost/activitypub/v1/posts/me/replies", requests.last().url.encodedPath)
+        // Any other failure says nothing about the service, so the caller gets to try again later.
+        status = HttpStatusCode.BadGateway
+        try {
+            ap.takesSeveralImages(site, credential)
+            fail("Expected SocialWebException")
+        } catch (e: SocialWebException) {
+            assertEquals(502, e.status)
+        }
     }
 
     private val createdNote = """{"post":{"id":"https://example.com/.ghost/activitypub/note/2","type":0,"content":"<p>Hi</p>",
@@ -271,7 +318,7 @@ class ActivityPubClientTest {
             else respond(createdNote, HttpStatusCode.OK)
         }
 
-        ap.createNote(site, credential, "Hi", NoteImage("https://example.com/quote.png"))
+        ap.createNote(site, credential, "Hi", listOf(NoteImage("https://example.com/quote.png")))
 
         val image = json.parseToJsonElement(String((requests.last().body as TextContent).bytes())).jsonObject["image"]!!.jsonObject
         assertEquals(JsonPrimitive("https://example.com/quote.png"), image["url"])

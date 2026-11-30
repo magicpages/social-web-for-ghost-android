@@ -7,7 +7,9 @@ import android.provider.MediaStore
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -56,15 +58,31 @@ import dagger.hilt.android.EntryPointAccessors
 import java.io.File
 import kotlinx.coroutines.launch
 
-/** Opens the photo picker for one image; [onPick] gets its `content://` Uri. */
+/**
+ * How many more images a draft holding [count] can take under [limit]. At a limit of one there is
+ * always room, as a new image takes the old one's place.
+ */
+fun imageSlotsLeft(count: Int, limit: Int): Int = if (limit <= 1) 1 else (limit - count).coerceAtLeast(0)
+
+/**
+ * Opens the photo picker for up to [slotsLeft] images; [onPick] gets their `content://` Uris in the
+ * order they were picked. Disabled once there is no room left.
+ */
 @Composable
-fun AddImageButton(enabled: Boolean, onPick: (String) -> Unit) {
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) onPick(uri.toString())
+fun AddImageButton(slotsLeft: Int, enabled: Boolean, onPick: (List<String>) -> Unit) {
+    val single = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) onPick(listOf(uri.toString()))
+    }
+    // The contract refuses a limit below two; with room for one, the single picker opens instead.
+    val several = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(slotsLeft.coerceAtLeast(2))) { uris ->
+        if (uris.isNotEmpty()) onPick(uris.map { it.toString() })
     }
     IconButton(
-        onClick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-        enabled = enabled,
+        onClick = {
+            val request = PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+            if (slotsLeft >= 2) several.launch(request) else single.launch(request)
+        },
+        enabled = enabled && slotsLeft > 0,
     ) {
         Icon(AppIcons.AddPhotoAlternate, contentDescription = stringResource(R.string.note_add_image))
     }
@@ -130,15 +148,49 @@ fun TakePhotoButton(enabled: Boolean, onPick: (String) -> Unit) {
     }
 }
 
-/** A picked image as it will go out: full width, up to a height. */
+/** A picked image as it will go out: full width up to a height, or cropped to a square in a grid. */
 @Composable
-fun PickedImagePreview(uri: String) {
+fun PickedImagePreview(uri: String, square: Boolean = false) {
     AsyncImage(
         model = uri,
         contentDescription = null,
-        contentScale = ContentScale.FillWidth,
-        modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp),
+        contentScale = if (square) ContentScale.Crop else ContentScale.FillWidth,
+        modifier = if (square) Modifier.fillMaxWidth().aspectRatio(1f) else Modifier.fillMaxWidth().heightIn(max = 320.dp),
     )
+}
+
+/**
+ * A draft's [count] images, each drawn by [image] with its own buttons: one at full width, two to four
+ * in a grid of squares, two to a row, in the order they will go out. [hasAlt] as for [AttachedImage].
+ */
+@Composable
+fun AttachedImages(
+    count: Int,
+    hasAlt: (Int) -> Boolean?,
+    enabled: Boolean,
+    onEditAlt: (Int) -> Unit,
+    onRemove: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    image: @Composable (index: Int, square: Boolean) -> Unit,
+) {
+    if (count == 0) return
+    if (count == 1) {
+        AttachedImage(hasAlt(0), enabled, { onEditAlt(0) }, { onRemove(0) }, modifier) { image(0, false) }
+        return
+    }
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (row in (0 until count).chunked(2)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (index in row) {
+                    AttachedImage(hasAlt(index), enabled, { onEditAlt(index) }, { onRemove(index) }, Modifier.weight(1f)) {
+                        image(index, true)
+                    }
+                }
+                // An odd one out keeps its half, so it stays the size of the others.
+                if (row.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
+    }
 }
 
 /**

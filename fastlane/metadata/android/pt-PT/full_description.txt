@@ -9,7 +9,7 @@ O Ghost 6 liga o seu site à web social aberta (ActivityPub): as pessoas no Mast
 • Traduza notas e artigos para o seu idioma, no próprio dispositivo.
 • Encontre e siga pessoas e publicações em qualquer servidor do fediverso.
 • Todos os seus sites Ghost numa só app. Alterne entre eles com um toque.
-• Partilhe uma ligação, texto selecionado ou uma foto de qualquer app para começar uma nota (uma imagem, com texto alternativo).
+• Partilhe uma ligação, texto selecionado ou uma foto de qualquer app para começar uma nota.
 • Os GIFs animados e outras imagens animadas são reproduzidos diretamente na cronologia.
 • Cartões de pré-visualização de ligações nas notas e enquanto escreve.
 • Em tablets, dobráveis e na horizontal, uma conversa ou perfil abre ao lado da cronologia.

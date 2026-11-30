@@ -181,33 +181,39 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * A share from another app: a link, words selected on a page with their link, or one image with
-     * or without such text. The image is copied at once, as the sender's grant ends with this activity.
+     * A share from another app: a link, words selected on a page with their link, or images with or
+     * without such text. The images are copied at once, as the sender's grant ends with this activity;
+     * only as many as a note takes, so a share of a whole album doesn't fill the cache.
      */
     private fun handleShare(intent: Intent?) {
-        if (intent?.action != Intent.ACTION_SEND) return
+        val action = intent?.action
+        if (action != Intent.ACTION_SEND && action != Intent.ACTION_SEND_MULTIPLE) return
         if (intent.component?.className == OpenLinkAlias) {
             handleOpenLink(intent)
             return
         }
         val text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()
         val subject = (intent.getCharSequenceExtra(Intent.EXTRA_SUBJECT) ?: intent.getCharSequenceExtra(Intent.EXTRA_TITLE))?.toString()
-        val image = if (intent.type?.startsWith("image/") == true) {
-            IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
-        } else {
-            null
+        val images = when {
+            intent.type?.startsWith("image/") != true -> emptyList()
+            action == Intent.ACTION_SEND_MULTIPLE ->
+                IntentCompat.getParcelableArrayListExtra(intent, Intent.EXTRA_STREAM, Uri::class.java).orEmpty()
+            else -> listOfNotNull(IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java))
         }
-        if (image == null) {
+        if (images.isEmpty()) {
             if (intent.type == "text/plain") SharedContent.parse(text, subject)?.let(sharedContent::submit)
             return
         }
         lifecycleScope.launch {
             val words = SharedContent.parse(text, subject) ?: SharedContent(url = null, quote = null, title = null, plainText = null)
-            val shared = when (val staged = localImages.stage(image.toString(), ActivityPubClient.MAX_IMAGE_BYTES)) {
-                is LocalImages.Staged.Ready -> words.copy(imageUri = staged.uri)
-                is LocalImages.Staged.Rejected -> words.copy(imageRejection = staged.reason)
-            }
-            sharedContent.submit(shared)
+            val staged = images.take(ActivityPubClient.MAX_IMAGES).map { localImages.stage(it.toString(), ActivityPubClient.MAX_IMAGE_BYTES) }
+            sharedContent.submit(
+                words.copy(
+                    imageUris = staged.filterIsInstance<LocalImages.Staged.Ready>().map { it.uri },
+                    imageRejection = staged.filterIsInstance<LocalImages.Staged.Rejected>().firstOrNull()?.reason,
+                    imagesLeftOut = images.size > ActivityPubClient.MAX_IMAGES,
+                ),
+            )
         }
     }
 

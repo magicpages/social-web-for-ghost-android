@@ -9,7 +9,7 @@ Ghost 6 verbindt je site met het open sociale web (ActivityPub): mensen op Masto
 • Vertaal notes en artikelen naar je eigen taal, op je apparaat.
 • Vind en volg mensen en publicaties op elke fediverse-server.
 • Al je Ghost-sites in één app. Wissel met één tik.
-• Deel een link, geselecteerde tekst of een foto vanuit elke app om een note te beginnen (één afbeelding, met alternatieve tekst).
+• Deel een link, geselecteerde tekst of een foto vanuit elke app om een note te beginnen.
 • Geanimeerde gifs en andere geanimeerde afbeeldingen spelen direct af in de tijdlijn.
 • Linkvoorbeeldkaarten in notes en tijdens het schrijven.
 • Op tablets, vouwbare toestellen en in landschap opent een gesprek of profiel naast de tijdlijn.

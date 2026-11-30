@@ -55,7 +55,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
-            <!-- Share target: one image, with or without text, opens a new note with it attached. No SEND_MULTIPLE: a note takes one image. -->
+            <!-- Share target: one image, with or without text, opens a new note with it attached. -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -65,6 +65,15 @@
                 <data android:mimeType="image/heic" />
                 <data android:mimeType="image/heif" />
                 <data android:mimeType="image/gif" />
+            </intent-filter>
+            <!--
+                Share target: several images open a new note with up to four attached. A mix of types arrives as
+                image/*; any the service doesn't take are turned away in the composer, as a single one is.
+            -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
             </intent-filter>
             <!--
                 App Links: fedi.pub profile and note pages (https://fedi.pub/@user@domain, …/<note id>/) open in the app,
