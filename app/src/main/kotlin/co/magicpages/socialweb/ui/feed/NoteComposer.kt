@@ -60,7 +60,8 @@ data class NoteUiState(
     /** How many images the site's service takes; one until it has said. */
     val imageLimit: Int = 1,
     val sending: Boolean = false,
-    val failure: NoteFailure? = null,
+    /** What went wrong, in the order it happened; a share can be both cut short and have a picture turned away. */
+    val failures: List<NoteFailure> = emptyList(),
 ) {
     /** Whether closing would throw away something the writer made: words, a picked image, or a card's reworded description. */
     val hasDraft: Boolean
@@ -122,50 +123,70 @@ class NoteComposer @Inject constructor(
         }
     }
 
-    private suspend fun imageLimit(): Int = accounts.account.first()?.let { uploads.limit(it) } ?: 1
+    /**
+     * How many images the active account's service takes, or `null` when another account became active
+     * while asking: the answer belongs to the one that was asked about.
+     */
+    private suspend fun imageLimit(): Int? {
+        val account = accounts.account.first()
+        val limit = account?.let { uploads.limit(it) } ?: 1
+        return limit.takeIf { accounts.activeId.first() == account?.id }
+    }
+
+    /**
+     * The limit for whichever account is active once the answer comes in. A seed isn't tied to an
+     * account: after a switch it opens for the new one, whose avatar the writer sees before posting.
+     */
+    private suspend fun settledImageLimit(): Int {
+        while (true) imageLimit()?.let { return it }
+    }
 
     fun start() {
         _state.update { it ?: NoteUiState() }
         scope.launch {
-            val limit = imageLimit()
+            // After a switch, the composer is closed, and opening it again asks for the new account.
+            val limit = imageLimit() ?: return@launch
             _state.update { it?.copy(imageLimit = limit) }
         }
     }
 
-    /**
-     * Opens a note about [seed]: its text, and its quote card drawn in [palette] or its images. A note
-     * the writer already began keeps their words; the seed's text goes below them, and the card or
-     * images are attached unless there are pictures already. Ignored while a note is being sent.
-     * Opens once the service has said how many images it takes, so a share isn't cut down twice.
-     */
+    /** Opens a note about [seed] like [accept], from a tap; ignored while a note is being sent. */
     fun startWith(seed: NoteSeed, palette: QuoteCardPalette) {
-        scope.launch {
-            val limit = imageLimit()
-            val current = _state.value
-            if (current?.sending == true) return@launch
-            val (images, cut) = withAdded(emptyList(), seed.images.map { NoteAttachment.Picked(it) }, limit)
-            val failure = seed.imageRejection?.toFailure() ?: if (cut || seed.imagesLeftOut) leftOut(limit) else null
-            if (current == null || !current.hasDraft) {
-                drawing?.cancel()
-                _state.value = NoteUiState(
-                    text = seed.text, seedText = seed.text, attachments = images, imageLimit = limit, failure = failure,
-                )
-                seed.card?.let { draw(it, palette) }
-            } else {
-                val text = listOf(current.text.trimEnd(), seed.text.trim()).filter { it.isNotEmpty() }.joinToString("\n\n")
-                val empty = current.attachments.isEmpty()
-                _state.value = current.copy(
-                    text = text,
-                    attachments = if (empty) images else current.attachments,
-                    imageLimit = limit,
-                    failure = if (empty) failure else seed.imageRejection?.toFailure(),
-                )
-                if (empty) seed.card?.let { draw(it, palette) }
-            }
-        }
+        scope.launch { accept(seed, palette) }
     }
 
-    fun onTextChange(text: String) = _state.update { it?.copy(text = text, failure = null) }
+    /**
+     * Opens a note about [seed]: its text, and its quote card drawn in [palette] or its images. A note
+     * the writer already began keeps their words; the seed's text goes below them, and its images join
+     * any already there, as far as the limit allows. Its card is only drawn when there are no pictures
+     * yet. Opens once the service has said how many images it takes, so a share isn't cut down twice.
+     * Returns false, leaving everything as it was, when a note is being sent; the caller can try again
+     * once it's gone.
+     */
+    suspend fun accept(seed: NoteSeed, palette: QuoteCardPalette): Boolean {
+        val limit = settledImageLimit()
+        val current = _state.value
+        if (current?.sending == true) return false
+        val draft = current?.takeIf { it.hasDraft }
+        val kept = draft?.attachments.orEmpty()
+        val shared = seed.images.map { NoteAttachment.Picked(it) }
+        // With room for one, the writer's own picture stays; withAdded would swap it for the share's.
+        val (attachments, cut) = if (kept.isNotEmpty() && limit <= 1) kept to shared.isNotEmpty() else withAdded(kept, shared, limit)
+        val failures = listOfNotNull(seed.imageRejection?.toFailure(), leftOut(limit).takeIf { cut || seed.imagesLeftOut })
+        if (draft == null) {
+            drawing?.cancel()
+            _state.value = NoteUiState(
+                text = seed.text, seedText = seed.text, attachments = attachments, imageLimit = limit, failures = failures,
+            )
+        } else {
+            val text = listOf(draft.text.trimEnd(), seed.text.trim()).filter { it.isNotEmpty() }.joinToString("\n\n")
+            _state.value = draft.copy(text = text, attachments = attachments, imageLimit = limit, failures = failures)
+        }
+        if (kept.isEmpty()) seed.card?.let { draw(it, palette) }
+        return true
+    }
+
+    fun onTextChange(text: String) = _state.update { it?.copy(text = text, failures = emptyList()) }
 
     fun onAltTextChange(index: Int, text: String) = _state.update { state ->
         state?.copy(
@@ -188,13 +209,13 @@ class NoteComposer @Inject constructor(
         val current = _state.value ?: return
         val (attachments, cut) = withAdded(current.attachments, uris.map { NoteAttachment.Picked(it, altText) }, current.imageLimit)
         if (NoteAttachment.Rendering !in attachments) drawing?.cancel()
-        _state.value = current.copy(attachments = attachments, failure = if (cut) leftOut(current.imageLimit) else null)
+        _state.value = current.copy(attachments = attachments, failures = listOfNotNull(leftOut(current.imageLimit).takeIf { cut }))
     }
 
     fun removeImage(index: Int) {
         val current = _state.value ?: return
         if (current.attachments.getOrNull(index) == NoteAttachment.Rendering) drawing?.cancel()
-        _state.value = current.copy(attachments = current.attachments.filterIndexed { i, _ -> i != index }, failure = null)
+        _state.value = current.copy(attachments = current.attachments.filterIndexed { i, _ -> i != index }, failures = emptyList())
     }
 
     /** Closes the sheet and drops the draft; ignored while a note is being sent. */
@@ -214,7 +235,7 @@ class NoteComposer @Inject constructor(
             _state.update { current ->
                 when {
                     current == null || NoteAttachment.Rendering !in current.attachments -> current
-                    rendered == null -> current.copy(attachments = current.attachments - NoteAttachment.Rendering, failure = NoteFailure.CardFailed)
+                    rendered == null -> current.copy(attachments = current.attachments - NoteAttachment.Rendering, failures = listOf(NoteFailure.CardFailed))
                     else -> current.copy(
                         attachments = current.attachments.map { if (it == NoteAttachment.Rendering) NoteAttachment.Rendered(rendered) else it },
                     )
@@ -226,14 +247,14 @@ class NoteComposer @Inject constructor(
     fun send() {
         val current = _state.value ?: return
         if (current.sending || !current.canSend) return
-        _state.value = current.copy(sending = true, failure = null)
+        _state.value = current.copy(sending = true, failures = emptyList())
         scope.launch {
             val failure = publish(current)
             if (failure == null) {
                 _state.value = null
                 _posted.emit(Unit)
             } else {
-                _state.update { it?.copy(sending = false, failure = failure) }
+                _state.update { it?.copy(sending = false, failures = listOf(failure)) }
             }
         }
     }

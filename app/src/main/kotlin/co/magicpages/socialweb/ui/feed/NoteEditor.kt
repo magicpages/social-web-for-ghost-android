@@ -92,16 +92,21 @@ fun NoteComposerScope(composer: NoteComposer, shares: SharedContentRequests, con
     }
     LaunchedEffect(composer, shares, palette) {
         shares.pending.filterNotNull().collect { shared ->
-            // A note being sent can't be changed under the sender; the share waits for it.
-            composer.state.first { it?.sending != true }
-            composer.startWith(shared.toSeed(), palette)
+            // A note being sent can't be changed under the sender; the share waits for it, and stays
+            // pending until the composer has it.
+            val seed = shared.toSeed()
+            do {
+                composer.state.first { it?.sending != true }
+            } while (!composer.accept(seed, palette))
             shares.consume(shared)
         }
     }
     LaunchedEffect(composer, shares, palette) {
         shares.pendingPost.filterNotNull().collect { post ->
-            composer.state.first { it?.sending != true }
-            composer.startWith(postSeed(post), palette)
+            val seed = postSeed(post)
+            do {
+                composer.state.first { it?.sending != true }
+            } while (!composer.accept(seed, palette))
             shares.consume(post)
         }
     }
@@ -159,7 +164,7 @@ fun NoteEditor(
                 .verticalScroll(rememberScrollState())
                 .padding(PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp)),
         ) {
-            state.failure?.let { ComposerFailure(stringResource(it.message)) }
+            if (state.failures.isNotEmpty()) ComposerFailure(state.failures.map { stringResource(it.message) }.joinToString("\n"))
             Row {
                 Avatar(author?.avatarUrl, author?.name.orEmpty(), 40.dp, Modifier.padding(top = 8.dp))
                 Column(Modifier.weight(1f)) {

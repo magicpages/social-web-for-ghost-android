@@ -151,8 +151,8 @@ class LocalImages @Inject constructor(@ApplicationContext private val context: C
 
     /**
      * Loads [uri] like [load], but a photo over [maxBytes] (a phone camera's full-size shot, say) comes
-     * back scaled down to [MAX_PIXELS] and saved as JPEG, smaller still if it doesn't fit yet. A GIF
-     * stays too large, as re-encoding it would stop it moving.
+     * back scaled down to [MAX_PIXELS] and saved as JPEG, smaller still if it doesn't fit yet. An
+     * animated GIF or WebP stays too large, as re-encoding it would stop it moving.
      */
     suspend fun loadFitted(uri: String, maxBytes: Long): Result {
         val loaded = load(uri, maxBytes)
@@ -166,7 +166,6 @@ class LocalImages @Inject constructor(@ApplicationContext private val context: C
     private suspend fun shrink(uri: String, maxBytes: Long): Result = withContext(Dispatchers.IO) {
         try {
             val parsed = uri.toUri()
-            if (typeOf(parsed) == "image/gif") return@withContext Result.TooLarge
             val name = displayName(parsed)?.substringBeforeLast('.')?.takeIf { it.isNotBlank() } ?: "image"
             // Read straight from the Uri, so the full-size file is never held in memory.
             val source = if (parsed.scheme == ContentResolver.SCHEME_FILE) {
@@ -177,6 +176,7 @@ class LocalImages @Inject constructor(@ApplicationContext private val context: C
             var maxPixels = MAX_PIXELS
             repeat(SHRINK_STEPS) {
                 val bitmap = ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+                    if (info.isAnimated) throw Animated()
                     // Software, as a hardware bitmap can't be compressed without a copy.
                     decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
                     val (width, height) = fittedSize(info.size.width, info.size.height, maxPixels)
@@ -194,6 +194,8 @@ class LocalImages @Inject constructor(@ApplicationContext private val context: C
                 maxPixels /= 2
             }
             Result.TooLarge
+        } catch (_: Animated) {
+            Result.TooLarge
         } catch (_: IOException) {
             Result.Unreadable
         } catch (_: SecurityException) {
@@ -202,6 +204,9 @@ class LocalImages @Inject constructor(@ApplicationContext private val context: C
             Result.TooLarge
         }
     }
+
+    /** Stops [shrink] at the header: only the first frame would make it into the JPEG. */
+    private class Animated : RuntimeException()
 
     /** The type of [uri], as far as the app may read it; null for a `file:` Uri outside the staging folder. */
     private fun typeOf(uri: Uri): String? =
@@ -247,12 +252,18 @@ class LocalImages @Inject constructor(@ApplicationContext private val context: C
     }
 }
 
-/** [width] by [height] scaled down, keeping its shape, to at most [maxPixels]; unchanged when it already fits. */
+/**
+ * [width] by [height] scaled down, keeping its shape, to at most [maxPixels]; unchanged when it already
+ * fits. A side can't go below one pixel, so a very thin picture gives up its shape on the long side
+ * instead of going over [maxPixels].
+ */
 fun fittedSize(width: Int, height: Int, maxPixels: Long): Pair<Int, Int> {
     val pixels = width.toLong() * height
     if (pixels <= maxPixels) return width to height
     val scale = sqrt(maxPixels.toDouble() / pixels)
-    return (width * scale).toInt().coerceAtLeast(1) to (height * scale).toInt().coerceAtLeast(1)
+    val fittedWidth = (width * scale).toLong().coerceIn(1, maxPixels)
+    val fittedHeight = (height * scale).toLong().coerceIn(1, maxPixels / fittedWidth)
+    return fittedWidth.toInt() to fittedHeight.toInt()
 }
 
 /** Lets composables, which can't be injected, reach [LocalImages]. */

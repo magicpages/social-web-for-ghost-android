@@ -20,4 +20,14 @@ class FittedSizeTest {
         assertTrue(width.toLong() * height > 3840L * 2160 * 99 / 100)
         assertEquals(6144.0 / 8192, width.toDouble() / height, 0.001)
     }
+
+    @Test
+    fun `a picture too thin to keep its shape still stays within the budget`() {
+        val budget = 3840L * 2160
+        for ((width, height) in listOf(1 to 33_177_600, 33_177_600 to 1)) {
+            val (fittedWidth, fittedHeight) = fittedSize(width, height, budget)
+            assertTrue("$width x $height", fittedWidth >= 1 && fittedHeight >= 1)
+            assertTrue("$width x $height", fittedWidth.toLong() * fittedHeight <= budget)
+        }
+    }
 }
