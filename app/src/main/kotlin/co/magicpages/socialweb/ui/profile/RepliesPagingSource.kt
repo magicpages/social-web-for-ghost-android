@@ -23,8 +23,8 @@ import kotlinx.coroutines.withContext
  * The replies an account wrote, newest first, each with what it answers. The service lists them,
  * except services from before November 2026, which answer 404. An account on another server keeps
  * its replies in its own outbox, so those come from there then, each looked up through the service,
- * which knows whether the site liked or reposted it. Ghost sites keep replies out of their outbox,
- * so the list stays empty for them.
+ * which knows whether the site liked or reposted it. Ghost sites only list replies in their outbox
+ * since December 2026, so the app skips their outbox and the list stays empty for them there.
  */
 class RepliesPagingSource(
     private val remote: RemoteObjects,
@@ -117,5 +117,9 @@ class RepliesPagingSource(
     }
 }
 
-/** Whether the account at [apId] lists its replies in its outbox: Ghost sites leave them out. */
+/**
+ * Whether the app reads replies from the outbox at [apId]. Ghost outboxes only list replies since
+ * December 2026 (TryGhost/ActivityPub#2497); an older one would cost several page reads to show
+ * nothing, so the app skips Ghost outboxes.
+ */
 internal fun hasListedOutbox(apId: String): Boolean = apId.startsWith("https://") && "/.ghost/activitypub/" !in apId
