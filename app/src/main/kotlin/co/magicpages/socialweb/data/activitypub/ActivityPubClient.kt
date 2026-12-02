@@ -2,12 +2,12 @@ package co.magicpages.socialweb.data.activitypub
 
 import co.magicpages.socialweb.data.account.Credential
 import co.magicpages.socialweb.data.account.GhostSite
+import co.magicpages.socialweb.data.ghost.FediverseProfileLink
 import co.magicpages.socialweb.data.ghost.GhostAdminClient
 import co.magicpages.socialweb.data.ghost.GhostException
 import io.ktor.client.HttpClient
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.header
-import io.ktor.client.request.parameter
 import io.ktor.client.request.request
 import io.ktor.client.request.forms.MultiPartFormDataContent
 import io.ktor.client.request.forms.formData
@@ -26,6 +26,7 @@ import io.ktor.http.encodeURLParameter
 import io.ktor.http.encodeURLPathPart
 import io.ktor.http.isSuccess
 import java.io.IOException
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.sync.Mutex
@@ -52,6 +53,7 @@ class ActivityPubClient @Inject constructor(
     private val avatars: FreshAvatars = FreshAvatars(),
 ) {
     private val tokenLock = Mutex()
+    private val resolvedHandles = ConcurrentHashMap<String, String>()
     private var cachedToken: CachedToken? = null
 
     suspend fun notesFeed(site: GhostSite, credential: Credential, next: String? = null): PostsPage =
@@ -147,20 +149,54 @@ class ActivityPubClient @Inject constructor(
         )
     }
 
-    /** [handle] is `@user@domain`, or `me` for the site's own account. */
+    /**
+     * [handle] is `@user@domain`, or `me` for the site's own account. One whose domain Ghost sent as
+     * `unknown` is looked up first ([resolved]).
+     */
     suspend fun profile(site: GhostSite, credential: Credential, handle: String): Profile =
-        decode<Profile>(send(site, credential, HttpMethod.Get, "account/${handle.encodeURLPathPart()}")).also { avatars.record(it) }
+        decode<Profile>(send(site, credential, HttpMethod.Get, "account/${resolved(site, credential, handle).encodeURLPathPart()}"))
+            .also { avatars.record(it) }
+
+    /**
+     * The account whose profile page or ActivityPub ID [page] is, or null when it isn't one.
+     *
+     * A page that names its handle (`/@user`) is that account's. Otherwise the service's search looks the
+     * address up, fetching it from its server if it hasn't seen it, and the result is checked: for a domain
+     * the service knows exactly one account on, the search gives that account whichever page was asked for.
+     * Last, the name the address ends with is tried as a handle on its server.
+     */
+    suspend fun profileAt(site: GhostSite, credential: Credential, page: String): Profile? {
+        val tried = mutableSetOf<String>()
+        suspend fun lookUp(handle: String, checked: Boolean): Profile? {
+            if (!tried.add(handle.lowercase())) return null
+            val profile = try {
+                profile(site, credential, handle)
+            } catch (_: SocialWebException) {
+                return null
+            }
+            return profile.takeIf { !checked || FediverseProfileLink.isPage(page, it) }
+        }
+        FediverseProfileLink.statedHandle(page)?.let { handle -> lookUp(handle, checked = false)?.let { return it } }
+        val found = try {
+            searchAccounts(site, credential, page)
+        } catch (_: SocialWebException) {
+            emptyList()
+        }
+        for (author in found) lookUp(author.handle, checked = true)?.let { return it }
+        for (handle in FediverseProfileLink.guessedHandles(page)) lookUp(handle, checked = true)?.let { return it }
+        return null
+    }
 
     /** Posts and reposts by [handle] (or `me`), newest first. */
     suspend fun postsBy(site: GhostSite, credential: Credential, handle: String, next: String? = null): PostsPage =
-        decode(send(site, credential, HttpMethod.Get, "posts/${handle.encodeURLPathPart()}", params = arrayOf("next" to next)))
+        decode(send(site, credential, HttpMethod.Get, "posts/${resolved(site, credential, handle).encodeURLPathPart()}", params = arrayOf("next" to next)))
 
     /**
      * Replies by [handle] (or `me`), newest first, each with what it answers. Services from before
      * November 2026 don't have the route and answer 404.
      */
     suspend fun repliesBy(site: GhostSite, credential: Credential, handle: String, next: String? = null): PostsPage =
-        decode(send(site, credential, HttpMethod.Get, "posts/${handle.encodeURLPathPart()}/replies", params = arrayOf("next" to next)))
+        decode(send(site, credential, HttpMethod.Get, "posts/${resolved(site, credential, handle).encodeURLPathPart()}/replies", params = arrayOf("next" to next)))
 
     /** Posts the site's own account liked. */
     suspend fun likedPosts(site: GhostSite, credential: Credential, next: String? = null): PostsPage =
@@ -171,7 +207,7 @@ class ActivityPubClient @Inject constructor(
      * come back as an empty page.
      */
     suspend fun follows(site: GhostSite, credential: Credential, handle: String, list: FollowList, next: String? = null): FollowsPage =
-        decode(send(site, credential, HttpMethod.Get, "account/${handle.encodeURLPathPart()}/follows/${list.path}", params = arrayOf("next" to next)))
+        decode(send(site, credential, HttpMethod.Get, "account/${resolved(site, credential, handle).encodeURLPathPart()}/follows/${list.path}", params = arrayOf("next" to next)))
 
     /**
      * Accounts the service knows whose name, username or domain starts a word with [query] (two
@@ -204,11 +240,25 @@ class ActivityPubClient @Inject constructor(
         )
 
     suspend fun follow(site: GhostSite, credential: Credential, handle: String) {
-        send(site, credential, HttpMethod.Post, "actions/follow/${handle.encodeURLPathPart()}")
+        send(site, credential, HttpMethod.Post, "actions/follow/${resolved(site, credential, handle).encodeURLPathPart()}")
     }
 
     suspend fun unfollow(site: GhostSite, credential: Credential, handle: String) {
-        send(site, credential, HttpMethod.Post, "actions/unfollow/${handle.encodeURLPathPart()}")
+        send(site, credential, HttpMethod.Post, "actions/unfollow/${resolved(site, credential, handle).encodeURLPathPart()}")
+    }
+
+    /**
+     * [handle], or the full handle of the account it stands for when Ghost sent `unknown` for its domain
+     * (see [HandleParts]). Ghost's search builds handles from the ActivityPub ID, so the account is found
+     * there. Unchanged when no single account fits. Answers are kept for as long as the app runs, per site.
+     */
+    private suspend fun resolved(site: GhostSite, credential: Credential, handle: String): String {
+        val username = HandleParts.parse(handle)?.usernameIfDomainUnknown ?: return handle
+        val key = "${site.siteUrl} $handle"
+        resolvedHandles[key]?.let { return it }
+        val match = pickResolvedHandle(username, searchAccounts(site, credential, "@$username")) ?: return handle
+        resolvedHandles[key] = match
+        return match
     }
 
     suspend fun like(site: GhostSite, credential: Credential, postId: String) {
@@ -421,7 +471,9 @@ class ActivityPubClient @Inject constructor(
             this.method = method
             bearerAuth(token)
             header(HttpHeaders.Accept, "application/activity+json")
-            for ((key, value) in params) if (value != null) parameter(key, value)
+            // Encoded as JavaScript's encodeURIComponent does, as Ghost Admin sends them: a web address searched for with a plain
+            // `://` is turned away before it reaches the ActivityPub service (403 ROLE_MISSING).
+            for ((key, value) in params) if (value != null) this.url.encodedParameters.append(key, value.encodeURLParameter())
             if (body != null) setBody(body)
         }
     } catch (e: IOException) {
