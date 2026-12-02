@@ -674,6 +674,7 @@
     <string name="hashtag_unavailable">Non è stato possibile caricare i post con questo hashtag da %1$s né da %2$s.</string>
     <string name="pinned_hashtags_title">Hashtag fissati</string>
     <string name="pinned_hashtags_footer">Riordina gli hashtag fissati in Note o toglili.</string>
+    <string name="pinned_hashtags_drag_hint">Tieni premuto un hashtag e trascinalo al suo posto.</string>
     <string name="pinned_hashtags_empty_title">Nessun hashtag fissato</string>
     <string name="pinned_hashtags_empty_note">Fissa un hashtag dalla sua schermata per vedere i suoi post in Note.</string>
     <string name="pinned_hashtags_move_up">Sposta #%1$s su</string>

@@ -646,6 +646,7 @@
     <string name="hashtag_unavailable">이 해시태그의 게시물을 %1$s에서도 %2$s에서도 불러오지 못했어요.</string>
     <string name="pinned_hashtags_title">고정한 해시태그</string>
     <string name="pinned_hashtags_footer">노트에 고정한 해시태그의 순서를 바꾸거나 고정을 해제하세요.</string>
+    <string name="pinned_hashtags_drag_hint">해시태그를 길게 누른 채 원하는 위치로 끌어 놓으세요.</string>
     <string name="pinned_hashtags_empty_title">고정한 해시태그가 없어요</string>
     <string name="pinned_hashtags_empty_note">해시태그 화면에서 고정하면 그 게시물이 노트에 표시돼요.</string>
     <string name="pinned_hashtags_move_up">#%1$s 위로 이동</string>

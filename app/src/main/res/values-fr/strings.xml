@@ -674,6 +674,7 @@
     <string name="hashtag_unavailable">Impossible de charger les publications de ce hashtag depuis %1$s ou %2$s.</string>
     <string name="pinned_hashtags_title">Hashtags épinglés</string>
     <string name="pinned_hashtags_footer">Classe les hashtags épinglés dans Notes ou désépingle-les.</string>
+    <string name="pinned_hashtags_drag_hint">Appuyez longuement sur un hashtag, puis faites-le glisser à sa place.</string>
     <string name="pinned_hashtags_empty_title">Aucun hashtag épinglé</string>
     <string name="pinned_hashtags_empty_note">Épingle un hashtag sur son écran pour voir ses publications dans Notes.</string>
     <string name="pinned_hashtags_move_up">Monter #%1$s</string>

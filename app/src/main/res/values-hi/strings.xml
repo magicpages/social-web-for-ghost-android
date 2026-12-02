@@ -660,6 +660,7 @@
     <string name="hashtag_unavailable">इस हैशटैग वाली पोस्ट %1$s या %2$s से लोड नहीं हो सकीं।</string>
     <string name="pinned_hashtags_title">पिन किए गए हैशटैग</string>
     <string name="pinned_hashtags_footer">नोट्स में पिन किए गए हैशटैग का क्रम बदलें या उन्हें अनपिन करें।</string>
+    <string name="pinned_hashtags_drag_hint">किसी हैशटैग को दबाकर रखें और उसे सही जगह पर खींचें।</string>
     <string name="pinned_hashtags_empty_title">कोई हैशटैग पिन नहीं है</string>
     <string name="pinned_hashtags_empty_note">किसी हैशटैग की स्क्रीन पर उसे पिन करें, ताकि उसकी पोस्ट नोट्स में दिखें।</string>
     <string name="pinned_hashtags_move_up">#%1$s ऊपर ले जाएँ</string>

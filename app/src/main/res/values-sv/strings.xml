@@ -660,6 +660,7 @@
     <string name="hashtag_unavailable">Inlägg med den här hashtaggen kunde inte läsas in från %1$s eller %2$s.</string>
     <string name="pinned_hashtags_title">Fästa hashtaggar</string>
     <string name="pinned_hashtags_footer">Ordna hashtaggarna som är fästa i Anteckningar, eller lossa dem.</string>
+    <string name="pinned_hashtags_drag_hint">Tryck och håll på en hashtagg och dra den på plats.</string>
     <string name="pinned_hashtags_empty_title">Inga fästa hashtaggar</string>
     <string name="pinned_hashtags_empty_note">Fäst en hashtagg på dess skärm för att se dess inlägg i Anteckningar.</string>
     <string name="pinned_hashtags_move_up">Flytta upp #%1$s</string>

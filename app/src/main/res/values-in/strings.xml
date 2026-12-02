@@ -646,6 +646,7 @@
     <string name="hashtag_unavailable">Postingan dengan tagar ini tidak dapat dimuat dari %1$s atau %2$s.</string>
     <string name="pinned_hashtags_title">Tagar yang disematkan</string>
     <string name="pinned_hashtags_footer">Urutkan tagar yang disematkan ke Catatan atau lepaskan.</string>
+    <string name="pinned_hashtags_drag_hint">Tekan dan tahan tagar, lalu seret ke tempatnya.</string>
     <string name="pinned_hashtags_empty_title">Belum ada tagar yang disematkan</string>
     <string name="pinned_hashtags_empty_note">Sematkan tagar di layarnya untuk melihat postingannya di Catatan.</string>
     <string name="pinned_hashtags_move_up">Naikkan #%1$s</string>

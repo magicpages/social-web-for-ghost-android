@@ -660,6 +660,7 @@
     <string name="hashtag_unavailable">Innlegg med denne emneknaggen kunne ikke lastes fra %1$s eller %2$s.</string>
     <string name="pinned_hashtags_title">Festede emneknagger</string>
     <string name="pinned_hashtags_footer">Sorter emneknaggene som er festet til Notater, eller løsne dem.</string>
+    <string name="pinned_hashtags_drag_hint">Trykk og hold på en emneknagg, og dra den på plass.</string>
     <string name="pinned_hashtags_empty_title">Ingen festede emneknagger</string>
     <string name="pinned_hashtags_empty_note">Fest en emneknagg på skjermen dens for å se innleggene i Notater.</string>
     <string name="pinned_hashtags_move_up">Flytt #%1$s opp</string>

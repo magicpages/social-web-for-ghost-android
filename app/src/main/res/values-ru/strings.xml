@@ -688,6 +688,7 @@
     <string name="hashtag_unavailable">Не удалось загрузить посты с этим хештегом ни с %1$s, ни с %2$s.</string>
     <string name="pinned_hashtags_title">Закреплённые хештеги</string>
     <string name="pinned_hashtags_footer">Меняй порядок хештегов, закреплённых в Заметках, или открепляй их.</string>
+    <string name="pinned_hashtags_drag_hint">Нажми на хештег и удерживай, затем перетащи его на место.</string>
     <string name="pinned_hashtags_empty_title">Нет закреплённых хештегов</string>
     <string name="pinned_hashtags_empty_note">Закрепи хештег на его экране, и его посты появятся в Заметках.</string>
     <string name="pinned_hashtags_move_up">Поднять #%1$s</string>

@@ -688,6 +688,7 @@
     <string name="hashtag_unavailable">Nie udało się wczytać wpisów z tym hashtagiem z %1$s ani z %2$s.</string>
     <string name="pinned_hashtags_title">Przypięte hashtagi</string>
     <string name="pinned_hashtags_footer">Zmień kolejność hashtagów przypiętych do Notatek albo je odepnij.</string>
+    <string name="pinned_hashtags_drag_hint">Przytrzymaj hashtag i przeciągnij go na miejsce.</string>
     <string name="pinned_hashtags_empty_title">Brak przypiętych hashtagów</string>
     <string name="pinned_hashtags_empty_note">Przypnij hashtag na jego ekranie, aby zobaczyć jego wpisy w Notatkach.</string>
     <string name="pinned_hashtags_move_up">Przesuń #%1$s w górę</string>

@@ -646,6 +646,7 @@
     <string name="hashtag_unavailable">このハッシュタグの投稿を %1$s からも %2$s からも読み込めませんでした。</string>
     <string name="pinned_hashtags_title">固定したハッシュタグ</string>
     <string name="pinned_hashtags_footer">ノートに固定したハッシュタグの順序を変えたり、固定を解除したりできます。</string>
+    <string name="pinned_hashtags_drag_hint">ハッシュタグを長押しして、好きな位置にドラッグします。</string>
     <string name="pinned_hashtags_empty_title">固定したハッシュタグはありません</string>
     <string name="pinned_hashtags_empty_note">ハッシュタグの画面で固定すると、その投稿がノートに表示されます。</string>
     <string name="pinned_hashtags_move_up">#%1$s を上へ</string>

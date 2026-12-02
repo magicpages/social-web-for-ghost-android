@@ -668,6 +668,7 @@
     <string name="hashtag_unavailable">Posts with this hashtag couldn\'t be loaded from %1$s or %2$s.</string>
     <string name="pinned_hashtags_title">Pinned hashtags</string>
     <string name="pinned_hashtags_footer">Order or unpin the hashtags pinned to Notes.</string>
+    <string name="pinned_hashtags_drag_hint">Press and hold a hashtag, then drag it into place.</string>
     <string name="pinned_hashtags_empty_title">No pinned hashtags</string>
     <string name="pinned_hashtags_empty_note">Pin a hashtag on its screen to see its posts in Notes.</string>
     <string name="pinned_hashtags_move_up">Move #%1$s up</string>

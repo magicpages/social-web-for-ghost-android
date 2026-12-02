@@ -646,6 +646,7 @@
     <string name="hashtag_unavailable">Không tải được bài viết có hashtag này từ %1$s hoặc %2$s.</string>
     <string name="pinned_hashtags_title">Hashtag đã ghim</string>
     <string name="pinned_hashtags_footer">Sắp xếp các hashtag đã ghim vào Ghi chú hoặc bỏ ghim chúng.</string>
+    <string name="pinned_hashtags_drag_hint">Nhấn giữ một hashtag rồi kéo vào vị trí.</string>
     <string name="pinned_hashtags_empty_title">Chưa ghim hashtag nào</string>
     <string name="pinned_hashtags_empty_note">Ghim một hashtag ngay trên màn hình của nó để xem bài viết của nó trong Ghi chú.</string>
     <string name="pinned_hashtags_move_up">Chuyển #%1$s lên</string>

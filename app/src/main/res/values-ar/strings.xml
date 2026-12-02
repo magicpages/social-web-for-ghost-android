@@ -716,6 +716,7 @@
     <string name="hashtag_unavailable">تعذّر تحميل منشورات هذا الوسم من %1$s أو %2$s.</string>
     <string name="pinned_hashtags_title">الوسوم المثبتة</string>
     <string name="pinned_hashtags_footer">رتّب الوسوم المثبتة في الملاحظات أو ألغِ تثبيتها.</string>
+    <string name="pinned_hashtags_drag_hint">اضغط مطولًا على وسم ثم اسحبه إلى مكانه.</string>
     <string name="pinned_hashtags_empty_title">لا وسوم مثبتة</string>
     <string name="pinned_hashtags_empty_note">ثبّت وسمًا من شاشته لترى منشوراته في الملاحظات.</string>
     <string name="pinned_hashtags_move_up">نقل #%1$s لأعلى</string>

@@ -660,6 +660,7 @@
     <string name="hashtag_unavailable">Tämän aihetunnisteen julkaisuja ei voitu ladata palvelimelta %1$s eikä %2$s.</string>
     <string name="pinned_hashtags_title">Kiinnitetyt aihetunnisteet</string>
     <string name="pinned_hashtags_footer">Järjestä Muistiinpanoihin kiinnitetyt aihetunnisteet tai irrota ne.</string>
+    <string name="pinned_hashtags_drag_hint">Paina aihetunnistetta pitkään ja vedä se paikalleen.</string>
     <string name="pinned_hashtags_empty_title">Ei kiinnitettyjä aihetunnisteita</string>
     <string name="pinned_hashtags_empty_note">Kiinnitä aihetunniste sen omalla näytöllä, niin sen julkaisut näkyvät Muistiinpanoissa.</string>
     <string name="pinned_hashtags_move_up">Siirrä #%1$s ylös</string>

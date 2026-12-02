@@ -660,6 +660,7 @@
     <string name="hashtag_unavailable">Berichten met deze hashtag konden niet worden geladen van %1$s of %2$s.</string>
     <string name="pinned_hashtags_title">Vastgezette hashtags</string>
     <string name="pinned_hashtags_footer">Orden de hashtags die aan Notities zijn vastgezet, of maak ze los.</string>
+    <string name="pinned_hashtags_drag_hint">Houd een hashtag ingedrukt en sleep hem op zijn plek.</string>
     <string name="pinned_hashtags_empty_title">Geen vastgezette hashtags</string>
     <string name="pinned_hashtags_empty_note">Zet een hashtag vast op zijn eigen scherm om zijn berichten in Notities te zien.</string>
     <string name="pinned_hashtags_move_up">#%1$s omhoog</string>

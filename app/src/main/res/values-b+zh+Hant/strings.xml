@@ -646,6 +646,7 @@
     <string name="hashtag_unavailable">無法從 %1$s 或 %2$s 載入此主題標籤下的嘟文。</string>
     <string name="pinned_hashtags_title">已釘選的主題標籤</string>
     <string name="pinned_hashtags_footer">調整釘選到筆記的主題標籤順序，或取消釘選。</string>
+    <string name="pinned_hashtags_drag_hint">長按主題標籤，然後拖曳到適當位置。</string>
     <string name="pinned_hashtags_empty_title">沒有已釘選的主題標籤</string>
     <string name="pinned_hashtags_empty_note">在主題標籤頁面釘選它，即可在筆記中查看其嘟文。</string>
     <string name="pinned_hashtags_move_up">上移 #%1$s</string>

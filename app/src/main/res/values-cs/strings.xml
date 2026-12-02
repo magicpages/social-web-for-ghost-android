@@ -688,6 +688,7 @@
     <string name="hashtag_unavailable">Příspěvky s tímto hashtagem se nepodařilo načíst z %1$s ani z %2$s.</string>
     <string name="pinned_hashtags_title">Připnuté hashtagy</string>
     <string name="pinned_hashtags_footer">Seřaď hashtagy připnuté k Poznámkám nebo je odepni.</string>
+    <string name="pinned_hashtags_drag_hint">Hashtag podrž a přetáhni na místo.</string>
     <string name="pinned_hashtags_empty_title">Žádné připnuté hashtagy</string>
     <string name="pinned_hashtags_empty_note">Připni hashtag na jeho obrazovce a uvidíš jeho příspěvky v Poznámkách.</string>
     <string name="pinned_hashtags_move_up">Posunout #%1$s nahoru</string>

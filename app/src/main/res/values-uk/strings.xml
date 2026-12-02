@@ -688,6 +688,7 @@
     <string name="hashtag_unavailable">Не вдалося завантажити дописи з цим хештегом ні з %1$s, ні з %2$s.</string>
     <string name="pinned_hashtags_title">Закріплені хештеги</string>
     <string name="pinned_hashtags_footer">Змінюй порядок хештегів, закріплених у Нотатках, або відкріплюй їх.</string>
+    <string name="pinned_hashtags_drag_hint">Натисни на хештег і утримуй, потім перетягни його на місце.</string>
     <string name="pinned_hashtags_empty_title">Немає закріплених хештегів</string>
     <string name="pinned_hashtags_empty_note">Закріпи хештег на його екрані, і його дописи з’являться в Нотатках.</string>
     <string name="pinned_hashtags_move_up">Підняти #%1$s</string>

@@ -646,6 +646,7 @@
     <string name="hashtag_unavailable">无法从 %1$s 或 %2$s 加载此话题标签下的嘟文。</string>
     <string name="pinned_hashtags_title">已固定的话题标签</string>
     <string name="pinned_hashtags_footer">调整固定到笔记的话题标签的顺序，或取消固定。</string>
+    <string name="pinned_hashtags_drag_hint">长按话题标签，然后拖动到合适位置。</string>
     <string name="pinned_hashtags_empty_title">没有已固定的话题标签</string>
     <string name="pinned_hashtags_empty_note">在话题标签页面固定它，即可在笔记中查看其嘟文。</string>
     <string name="pinned_hashtags_move_up">上移 #%1$s</string>

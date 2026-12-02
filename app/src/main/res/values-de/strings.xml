@@ -660,6 +660,7 @@
     <string name="hashtag_unavailable">Beiträge zu diesem Hashtag konnten weder von %1$s noch von %2$s geladen werden.</string>
     <string name="pinned_hashtags_title">Angeheftete Hashtags</string>
     <string name="pinned_hashtags_footer">Sortiere die an Notizen angehefteten Hashtags oder löse sie.</string>
+    <string name="pinned_hashtags_drag_hint">Halte einen Hashtag gedrückt und ziehe ihn an seinen Platz.</string>
     <string name="pinned_hashtags_empty_title">Keine angehefteten Hashtags</string>
     <string name="pinned_hashtags_empty_note">Hefte einen Hashtag auf seinem Bildschirm an, um seine Beiträge in Notizen zu sehen.</string>
     <string name="pinned_hashtags_move_up">#%1$s nach oben</string>

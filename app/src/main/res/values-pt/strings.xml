@@ -674,6 +674,7 @@
     <string name="hashtag_unavailable">Não foi possível carregar as publicações com esta hashtag de %1$s nem de %2$s.</string>
     <string name="pinned_hashtags_title">Hashtags fixadas</string>
     <string name="pinned_hashtags_footer">Ordena as hashtags fixadas nas Notas ou tira-as.</string>
+    <string name="pinned_hashtags_drag_hint">Mantém premida uma hashtag e arrasta-a para o seu lugar.</string>
     <string name="pinned_hashtags_empty_title">Sem hashtags fixadas</string>
     <string name="pinned_hashtags_empty_note">Fixa uma hashtag no respetivo ecrã para ver as suas publicações nas Notas.</string>
     <string name="pinned_hashtags_move_up">Subir #%1$s</string>
