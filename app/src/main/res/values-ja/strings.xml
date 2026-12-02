@@ -627,6 +627,17 @@
     <string name="settings_site_actions_footer">Ghost のセッションが切れたときや、パスワードを変更したときは、もう一度ログインしてください。</string>
     <string name="fediverse_not_public">%1$s はこれをメンバーにしか公開していません。</string>
     <string name="explore_hashtags">ハッシュタグ</string>
+    <string name="hashtag_pin">ハッシュタグを固定</string>
+    <string name="hashtag_unpin">ハッシュタグの固定を解除</string>
+    <string name="hashtag_fallback_note">%1$s は、このハッシュタグの投稿を共有していません。以下は %2$s の投稿です。</string>
+    <string name="hashtag_unavailable">このハッシュタグの投稿を %1$s からも %2$s からも読み込めませんでした。</string>
+    <string name="pinned_hashtags_title">固定したハッシュタグ</string>
+    <string name="pinned_hashtags_footer">ノートに固定したハッシュタグの順序を変えたり、固定を解除したりできます。</string>
+    <string name="pinned_hashtags_empty_title">固定したハッシュタグはありません</string>
+    <string name="pinned_hashtags_empty_note">ハッシュタグの画面で固定すると、その投稿がノートに表示されます。</string>
+    <string name="pinned_hashtags_move_up">#%1$s を上へ</string>
+    <string name="pinned_hashtags_move_down">#%1$s を下へ</string>
+    <string name="pinned_hashtags_unpin">#%1$s の固定を解除</string>
     <string name="explore_fediverse_trending">%1$s のトレンド</string>
     <string name="explore_fediverse_change">変更</string>
     <string name="explore_fediverse_posts_empty">%1$s では今トレンドがありません。</string>
@@ -663,7 +674,6 @@
     <string name="explore_fediverse_members_note">最近いちばん人気の投稿です。いいね、返信、フォローはこれまでどおりあなたのサイトから行われます。</string>
     <string name="explore_fediverse_members_empty">最近 %1$s で公開投稿した人はいません。</string>
     <string name="explore_fediverse_stories">みんながシェアしている記事</string>
-    <string name="explore_fediverse_tag_note">新しい投稿から順に、%1$s より</string>
     <string name="explore_fediverse_sheet_title">別のサーバーを探索</string>
     <string name="explore_fediverse_sheet_note">各サーバーには、そのサーバーの人たちがシェアしているものが表示されます。トピックや言語で選ぶか、ほかのサーバーを入力してください。</string>
     <string name="explore_fediverse_settings">Fediverse 探索の設定</string>

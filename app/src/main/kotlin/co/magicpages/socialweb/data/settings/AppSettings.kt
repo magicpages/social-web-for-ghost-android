@@ -6,6 +6,12 @@ import co.magicpages.socialweb.data.activitypub.Notification
 import co.magicpages.socialweb.data.feed.FeedFilter
 import co.magicpages.socialweb.data.feed.SavedFeedPosition
 import co.magicpages.socialweb.data.fediverse.FediverseExplore
+import co.magicpages.socialweb.data.fediverse.HashtagPin
+import co.magicpages.socialweb.data.fediverse.decodeHashtagPins
+import co.magicpages.socialweb.data.fediverse.encodeHashtagPins
+import co.magicpages.socialweb.data.fediverse.moved
+import co.magicpages.socialweb.data.fediverse.pinned
+import co.magicpages.socialweb.data.fediverse.unpinned
 import co.magicpages.socialweb.data.fediverse.normalizeServer
 import co.magicpages.socialweb.data.translation.siteOf
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -65,12 +71,14 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
             remove(KeyColorSource + accountId)
             remove(KeyCustomColor + accountId)
             remove(KeyPinnedTopics + accountId)
+            remove(KeyPinnedHashtags + accountId)
             prefs.all.keys
                 .filter { it.startsWith("$KeyFeedPosition$accountId:") }
                 .forEach { remove(it) }
         }
         _accountColors.value -= accountId
         _pinnedTopics.value -= accountId
+        _pinnedHashtags.value -= accountId
     }
 
     private val _pinnedTopics = MutableStateFlow(readPinnedTopics())
@@ -91,6 +99,36 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
     private fun readPinnedTopics(): Map<String, Set<String>> =
         prefs.all.keys.filter { it.startsWith(KeyPinnedTopics) }.associate { key ->
             key.removePrefix(KeyPinnedTopics) to prefs.getStringSet(key, null)?.toSet().orEmpty()
+        }
+
+    private val _pinnedHashtags = MutableStateFlow(readPinnedHashtags())
+
+    /**
+     * Each account's hashtags pinned to Notes, in the order chosen, by account id. An account that isn't listed has
+     * none, and Notes shows only the notes of the people it follows.
+     */
+    val pinnedHashtags: StateFlow<Map<String, List<HashtagPin>>> = _pinnedHashtags.asStateFlow()
+
+    fun pinHashtag(accountId: String, pin: HashtagPin) = changeHashtagPins(accountId) { it.pinned(pin) }
+
+    fun unpinHashtag(accountId: String, pin: HashtagPin) = changeHashtagPins(accountId) { it.unpinned(pin) }
+
+    /** Moves a pin from one place in the list to another, as the settings list is rearranged. */
+    fun moveHashtagPin(accountId: String, from: Int, to: Int) = changeHashtagPins(accountId) { it.moved(from, to) }
+
+    private fun changeHashtagPins(accountId: String, change: (List<HashtagPin>) -> List<HashtagPin>) {
+        val current = _pinnedHashtags.value[accountId].orEmpty()
+        val next = change(current)
+        if (next == current) return
+        prefs.edit {
+            if (next.isEmpty()) remove(KeyPinnedHashtags + accountId) else putString(KeyPinnedHashtags + accountId, encodeHashtagPins(next))
+        }
+        _pinnedHashtags.value += accountId to next
+    }
+
+    private fun readPinnedHashtags(): Map<String, List<HashtagPin>> =
+        prefs.all.keys.filter { it.startsWith(KeyPinnedHashtags) }.associate { key ->
+            key.removePrefix(KeyPinnedHashtags) to decodeHashtagPins(prefs.getString(key, null))
         }
 
     private val _feedFilter = MutableStateFlow(FeedFilter(prefs.getBoolean(KeyHideReposts, false), readMutedWords()))
@@ -209,6 +247,7 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
         private const val KeyMutedWords = "feed_muted_words"
         private const val KeyFeedPosition = "feed_position:"
         private const val KeyPinnedTopics = "pinned_topics:"
+        private const val KeyPinnedHashtags = "pinned_hashtags:"
         private const val KeyReaderBackground = "reader_background"
         private const val KeyReaderFont = "reader_font"
         private const val KeyReaderTextSize = "reader_text_size"

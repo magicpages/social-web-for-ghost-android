@@ -627,6 +627,17 @@
     <string name="settings_site_actions_footer">Masuk lagi saat sesi Ghost-mu berakhir atau setelah kamu mengganti kata sandi.</string>
     <string name="fediverse_not_public">%1$s hanya menampilkan ini untuk anggotanya sendiri.</string>
     <string name="explore_hashtags">Tagar</string>
+    <string name="hashtag_pin">Sematkan tagar</string>
+    <string name="hashtag_unpin">Lepas tagar</string>
+    <string name="hashtag_fallback_note">%1$s tidak membagikan postingannya dengan tagar ini. Postingan ini dari %2$s.</string>
+    <string name="hashtag_unavailable">Postingan dengan tagar ini tidak dapat dimuat dari %1$s atau %2$s.</string>
+    <string name="pinned_hashtags_title">Tagar yang disematkan</string>
+    <string name="pinned_hashtags_footer">Urutkan tagar yang disematkan ke Catatan atau lepaskan.</string>
+    <string name="pinned_hashtags_empty_title">Belum ada tagar yang disematkan</string>
+    <string name="pinned_hashtags_empty_note">Sematkan tagar di layarnya untuk melihat postingannya di Catatan.</string>
+    <string name="pinned_hashtags_move_up">Naikkan #%1$s</string>
+    <string name="pinned_hashtags_move_down">Turunkan #%1$s</string>
+    <string name="pinned_hashtags_unpin">Lepas #%1$s</string>
     <string name="explore_fediverse_trending">Tren di %1$s</string>
     <string name="explore_fediverse_change">Ubah</string>
     <string name="explore_fediverse_posts_empty">Tidak ada yang sedang tren di %1$s saat ini.</string>
@@ -663,7 +674,6 @@
     <string name="explore_fediverse_members_note">Postingan mereka yang paling populer belakangan ini. Suka, balasan, dan ikuti tetap lewat situsmu.</string>
     <string name="explore_fediverse_members_empty">Belum ada yang memposting secara publik di %1$s belakangan ini.</string>
     <string name="explore_fediverse_stories">Cerita yang dibagikan orang</string>
-    <string name="explore_fediverse_tag_note">Postingan terbaru dulu, dari %1$s</string>
     <string name="explore_fediverse_sheet_title">Jelajahi server lain</string>
     <string name="explore_fediverse_sheet_note">Setiap server menampilkan apa yang dibagikan orang-orangnya sendiri. Pilih berdasarkan topik atau bahasa, atau ketik server lain.</string>
     <string name="explore_fediverse_settings">Setelan Jelajahi fediverse</string>

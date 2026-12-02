@@ -655,6 +655,17 @@
     <string name="settings_site_actions_footer">Entre de novo quando sua sessão do Ghost expirar ou depois de mudar sua senha.</string>
     <string name="fediverse_not_public">%1$s só mostra isso para os próprios membros.</string>
     <string name="explore_hashtags">Hashtags</string>
+    <string name="hashtag_pin">Fixar hashtag</string>
+    <string name="hashtag_unpin">Tirar hashtag</string>
+    <string name="hashtag_fallback_note">%1$s não compartilha seus posts com esta hashtag. Estes são de %2$s.</string>
+    <string name="hashtag_unavailable">Não foi possível carregar os posts com esta hashtag de %1$s nem de %2$s.</string>
+    <string name="pinned_hashtags_title">Hashtags fixadas</string>
+    <string name="pinned_hashtags_footer">Ordene as hashtags fixadas em Notas ou tire-as.</string>
+    <string name="pinned_hashtags_empty_title">Nenhuma hashtag fixada</string>
+    <string name="pinned_hashtags_empty_note">Fixe uma hashtag na tela dela para ver os posts dela em Notas.</string>
+    <string name="pinned_hashtags_move_up">Subir #%1$s</string>
+    <string name="pinned_hashtags_move_down">Descer #%1$s</string>
+    <string name="pinned_hashtags_unpin">Tirar #%1$s</string>
     <string name="explore_fediverse_trending">Em alta em %1$s</string>
     <string name="explore_fediverse_change">Alterar</string>
     <string name="explore_fediverse_posts_empty">Nada em alta em %1$s agora.</string>
@@ -693,7 +704,6 @@
     <string name="explore_fediverse_members_note">As publicações mais populares delas nos últimos dias. Curtidas, respostas e seguidas continuam passando pelo seu site.</string>
     <string name="explore_fediverse_members_empty">Ninguém em %1$s publicou em público nos últimos dias.</string>
     <string name="explore_fediverse_stories">Histórias que as pessoas estão compartilhando</string>
-    <string name="explore_fediverse_tag_note">Posts mais recentes primeiro, de %1$s</string>
     <string name="explore_fediverse_sheet_title">Explorar outro servidor</string>
     <string name="explore_fediverse_sheet_note">Cada servidor mostra o que as próprias pessoas dele compartilham. Escolha um por tema ou idioma, ou digite qualquer outro.</string>
     <string name="explore_fediverse_settings">Configurações de Explorar o fediverso</string>

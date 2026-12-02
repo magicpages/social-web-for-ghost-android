@@ -641,6 +641,17 @@
     <string name="settings_site_actions_footer">Ghost सेशन खत्म होने या पासवर्ड बदलने पर फिर से साइन इन करें।</string>
     <string name="fediverse_not_public">%1$s इसे सिर्फ़ अपने सदस्यों को दिखाता है।</string>
     <string name="explore_hashtags">हैशटैग</string>
+    <string name="hashtag_pin">हैशटैग पिन करें</string>
+    <string name="hashtag_unpin">हैशटैग अनपिन करें</string>
+    <string name="hashtag_fallback_note">%1$s इस हैशटैग वाली अपनी पोस्ट शेयर नहीं करता। ये पोस्ट %2$s से हैं।</string>
+    <string name="hashtag_unavailable">इस हैशटैग वाली पोस्ट %1$s या %2$s से लोड नहीं हो सकीं।</string>
+    <string name="pinned_hashtags_title">पिन किए गए हैशटैग</string>
+    <string name="pinned_hashtags_footer">नोट्स में पिन किए गए हैशटैग का क्रम बदलें या उन्हें अनपिन करें।</string>
+    <string name="pinned_hashtags_empty_title">कोई हैशटैग पिन नहीं है</string>
+    <string name="pinned_hashtags_empty_note">किसी हैशटैग की स्क्रीन पर उसे पिन करें, ताकि उसकी पोस्ट नोट्स में दिखें।</string>
+    <string name="pinned_hashtags_move_up">#%1$s ऊपर ले जाएँ</string>
+    <string name="pinned_hashtags_move_down">#%1$s नीचे ले जाएँ</string>
+    <string name="pinned_hashtags_unpin">#%1$s अनपिन करें</string>
     <string name="explore_fediverse_trending">%1$s पर ट्रेंडिंग</string>
     <string name="explore_fediverse_change">बदलें</string>
     <string name="explore_fediverse_posts_empty">%1$s पर अभी कुछ भी ट्रेंड नहीं कर रहा।</string>
@@ -678,7 +689,6 @@
     <string name="explore_fediverse_members_note">हाल की उनकी सबसे लोकप्रिय पोस्ट। लाइक, जवाब और फ़ॉलो अब भी आपकी साइट से होते हैं।</string>
     <string name="explore_fediverse_members_empty">हाल में %1$s पर किसी ने सार्वजनिक रूप से पोस्ट नहीं किया है।</string>
     <string name="explore_fediverse_stories">लोग जो कहानियाँ शेयर कर रहे हैं</string>
-    <string name="explore_fediverse_tag_note">सबसे नई पोस्ट पहले, %1$s से</string>
     <string name="explore_fediverse_sheet_title">कोई दूसरा सर्वर एक्सप्लोर करें</string>
     <string name="explore_fediverse_sheet_note">हर सर्वर दिखाता है कि उसके अपने लोग क्या शेयर कर रहे हैं। विषय या भाषा से कोई चुनें, या कोई और लिखें।</string>
     <string name="explore_fediverse_settings">फ़ेडिवर्स एक्सप्लोर सेटिंग</string>

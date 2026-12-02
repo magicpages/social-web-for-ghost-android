@@ -669,6 +669,17 @@
     <string name="settings_site_actions_footer">Увійдіть знову, якщо сеанс Ghost завершився або ви змінили пароль.</string>
     <string name="fediverse_not_public">%1$s показує це лише своїм учасникам.</string>
     <string name="explore_hashtags">Хештеги</string>
+    <string name="hashtag_pin">Закріпити хештег</string>
+    <string name="hashtag_unpin">Відкріпити хештег</string>
+    <string name="hashtag_fallback_note">%1$s не ділиться своїми дописами з цим хештегом. Ці дописи з %2$s.</string>
+    <string name="hashtag_unavailable">Не вдалося завантажити дописи з цим хештегом ні з %1$s, ні з %2$s.</string>
+    <string name="pinned_hashtags_title">Закріплені хештеги</string>
+    <string name="pinned_hashtags_footer">Змінюй порядок хештегів, закріплених у Нотатках, або відкріплюй їх.</string>
+    <string name="pinned_hashtags_empty_title">Немає закріплених хештегів</string>
+    <string name="pinned_hashtags_empty_note">Закріпи хештег на його екрані, і його дописи з’являться в Нотатках.</string>
+    <string name="pinned_hashtags_move_up">Підняти #%1$s</string>
+    <string name="pinned_hashtags_move_down">Опустити #%1$s</string>
+    <string name="pinned_hashtags_unpin">Відкріпити #%1$s</string>
     <string name="explore_fediverse_trending">Популярне на %1$s</string>
     <string name="explore_fediverse_change">Змінити</string>
     <string name="explore_fediverse_posts_empty">Зараз на %1$s нічого не популярне.</string>
@@ -708,7 +719,6 @@
     <string name="explore_fediverse_members_note">Їхні найпопулярніші дописи останнім часом. Вподобання, відповіді й підписки й далі йдуть через ваш сайт.</string>
     <string name="explore_fediverse_members_empty">Останнім часом ніхто на %1$s нічого не публікував відкрито.</string>
     <string name="explore_fediverse_stories">Чим діляться люди</string>
-    <string name="explore_fediverse_tag_note">Спершу нові дописи, з %1$s</string>
     <string name="explore_fediverse_sheet_title">Огляд іншого сервера</string>
     <string name="explore_fediverse_sheet_note">Кожен сервер показує, чим діляться його люди. Виберіть сервер за темою чи мовою або введіть будь-який інший.</string>
     <string name="explore_fediverse_settings">Налаштування огляду федиверсу</string>

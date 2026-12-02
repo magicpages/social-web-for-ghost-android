@@ -641,6 +641,17 @@
     <string name="settings_site_actions_footer">Melde dich erneut an, wenn deine Ghost-Sitzung abgelaufen ist oder du dein Passwort geändert hast.</string>
     <string name="fediverse_not_public">%1$s zeigt das nur den eigenen Mitgliedern.</string>
     <string name="explore_hashtags">Hashtags</string>
+    <string name="hashtag_pin">Hashtag anheften</string>
+    <string name="hashtag_unpin">Hashtag lösen</string>
+    <string name="hashtag_fallback_note">%1$s teilt seine Beiträge zu diesem Hashtag nicht. Diese hier stammen von %2$s.</string>
+    <string name="hashtag_unavailable">Beiträge zu diesem Hashtag konnten weder von %1$s noch von %2$s geladen werden.</string>
+    <string name="pinned_hashtags_title">Angeheftete Hashtags</string>
+    <string name="pinned_hashtags_footer">Sortiere die an Notizen angehefteten Hashtags oder löse sie.</string>
+    <string name="pinned_hashtags_empty_title">Keine angehefteten Hashtags</string>
+    <string name="pinned_hashtags_empty_note">Hefte einen Hashtag auf seinem Bildschirm an, um seine Beiträge in Notizen zu sehen.</string>
+    <string name="pinned_hashtags_move_up">#%1$s nach oben</string>
+    <string name="pinned_hashtags_move_down">#%1$s nach unten</string>
+    <string name="pinned_hashtags_unpin">#%1$s lösen</string>
     <string name="explore_fediverse_trending">Im Trend auf %1$s</string>
     <string name="explore_fediverse_change">Ändern</string>
     <string name="explore_fediverse_posts_empty">Auf %1$s ist gerade nichts im Trend.</string>
@@ -678,7 +689,6 @@
     <string name="explore_fediverse_members_note">Ihre beliebtesten Beiträge der letzten Zeit. Likes, Antworten und Folgen laufen weiterhin über deine Website.</string>
     <string name="explore_fediverse_members_empty">Auf %1$s hat zuletzt niemand öffentlich gepostet.</string>
     <string name="explore_fediverse_stories">Geschichten, die gerade geteilt werden</string>
-    <string name="explore_fediverse_tag_note">Neueste Beiträge zuerst, von %1$s</string>
     <string name="explore_fediverse_sheet_title">Einen anderen Server entdecken</string>
     <string name="explore_fediverse_sheet_note">Jeder Server zeigt, was seine eigenen Leute teilen. Wähle einen nach Thema oder Sprache oder gib einen anderen ein.</string>
     <string name="explore_fediverse_settings">Einstellungen für „Fediverse entdecken“</string>

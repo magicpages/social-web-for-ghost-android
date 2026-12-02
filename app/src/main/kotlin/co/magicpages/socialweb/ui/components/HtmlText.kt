@@ -76,7 +76,8 @@ private val profileUrl = Regex("""^https?://([^/:?#]+)/(?:@|users/)([A-Za-z0-9_.
 
 /**
  * Mastodon hides URL schemes and tails in spans that browsers drop via CSS; drop them here too.
- * Mentions become [ProfileLinks] so they open the profile in the app.
+ * Mentions become [ProfileLinks] so they open the profile in the app, and hashtags [HashtagLinks] so they open
+ * the tag's timeline.
  */
 internal fun tidyFediverseHtml(html: String): String =
     html.replace(invisibleSpan, "").replace(ellipsisSpan, "$1…").replace(anchorTag) { linkMentions(it.value) }
@@ -84,9 +85,14 @@ internal fun tidyFediverseHtml(html: String): String =
 private fun linkMentions(tag: String): String {
     val href = hrefAttr.find(tag) ?: return tag
     val url = href.groupValues[1].replace("&amp;", "&")
+    val classes = classAttr.find(tag)?.groupValues?.get(1)?.split(' ').orEmpty()
+    // Only what the server marks as a hashtag: a link that merely has /tags/ in its path stays a link.
+    if ("hashtag" in classes) {
+        val name = HashtagLinks.tagOf(url) ?: return tag
+        return tag.replaceRange(href.range, "href=\"${HashtagLinks.create(name, url)}\"")
+    }
     val handle = dataProfileAttr.find(tag)?.groupValues?.get(1) ?: run {
-        val classes = classAttr.find(tag)?.groupValues?.get(1)?.split(' ').orEmpty()
-        if ("mention" !in classes || "hashtag" in classes) return tag
+        if ("mention" !in classes) return tag
         ProfileLinks.handleOf(url) ?: return tag
     }
     return tag.replaceRange(href.range, "href=\"${ProfileLinks.create(handle, url)}\"")

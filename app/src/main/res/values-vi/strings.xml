@@ -627,6 +627,17 @@
     <string name="settings_site_actions_footer">Đăng nhập lại khi phiên Ghost đã hết hạn hoặc bạn đã đổi mật khẩu.</string>
     <string name="fediverse_not_public">%1$s chỉ hiển thị nội dung này cho thành viên của mình.</string>
     <string name="explore_hashtags">Hashtag</string>
+    <string name="hashtag_pin">Ghim hashtag</string>
+    <string name="hashtag_unpin">Bỏ ghim hashtag</string>
+    <string name="hashtag_fallback_note">%1$s không chia sẻ bài viết có hashtag này. Các bài viết này đến từ %2$s.</string>
+    <string name="hashtag_unavailable">Không tải được bài viết có hashtag này từ %1$s hoặc %2$s.</string>
+    <string name="pinned_hashtags_title">Hashtag đã ghim</string>
+    <string name="pinned_hashtags_footer">Sắp xếp các hashtag đã ghim vào Ghi chú hoặc bỏ ghim chúng.</string>
+    <string name="pinned_hashtags_empty_title">Chưa ghim hashtag nào</string>
+    <string name="pinned_hashtags_empty_note">Ghim một hashtag ngay trên màn hình của nó để xem bài viết của nó trong Ghi chú.</string>
+    <string name="pinned_hashtags_move_up">Chuyển #%1$s lên</string>
+    <string name="pinned_hashtags_move_down">Chuyển #%1$s xuống</string>
+    <string name="pinned_hashtags_unpin">Bỏ ghim #%1$s</string>
     <string name="explore_fediverse_trending">Thịnh hành trên %1$s</string>
     <string name="explore_fediverse_change">Thay đổi</string>
     <string name="explore_fediverse_posts_empty">Hiện không có gì thịnh hành trên %1$s.</string>
@@ -663,7 +674,6 @@
     <string name="explore_fediverse_members_note">Những bài đăng được yêu thích nhất của họ gần đây. Thích, trả lời và theo dõi vẫn đi qua trang của bạn.</string>
     <string name="explore_fediverse_members_empty">Gần đây chưa ai trên %1$s đăng công khai.</string>
     <string name="explore_fediverse_stories">Câu chuyện mọi người đang chia sẻ</string>
-    <string name="explore_fediverse_tag_note">Bài mới nhất trước, từ %1$s</string>
     <string name="explore_fediverse_sheet_title">Khám phá máy chủ khác</string>
     <string name="explore_fediverse_sheet_note">Mỗi máy chủ cho thấy những gì người của chính nó đang chia sẻ. Chọn theo chủ đề hoặc ngôn ngữ, hoặc nhập máy chủ khác.</string>
     <string name="explore_fediverse_settings">Cài đặt Khám phá Fediverse</string>

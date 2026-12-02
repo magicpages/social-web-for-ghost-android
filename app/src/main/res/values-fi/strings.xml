@@ -641,6 +641,17 @@
     <string name="settings_site_actions_footer">Kirjaudu uudelleen, kun Ghost-istuntosi on päättynyt tai olet vaihtanut salasanasi.</string>
     <string name="fediverse_not_public">%1$s näyttää tämän vain omille jäsenilleen.</string>
     <string name="explore_hashtags">Aihetunnisteet</string>
+    <string name="hashtag_pin">Kiinnitä aihetunniste</string>
+    <string name="hashtag_unpin">Irrota aihetunniste</string>
+    <string name="hashtag_fallback_note">%1$s ei jaa tämän aihetunnisteen julkaisuja. Nämä ovat palvelimelta %2$s.</string>
+    <string name="hashtag_unavailable">Tämän aihetunnisteen julkaisuja ei voitu ladata palvelimelta %1$s eikä %2$s.</string>
+    <string name="pinned_hashtags_title">Kiinnitetyt aihetunnisteet</string>
+    <string name="pinned_hashtags_footer">Järjestä Muistiinpanoihin kiinnitetyt aihetunnisteet tai irrota ne.</string>
+    <string name="pinned_hashtags_empty_title">Ei kiinnitettyjä aihetunnisteita</string>
+    <string name="pinned_hashtags_empty_note">Kiinnitä aihetunniste sen omalla näytöllä, niin sen julkaisut näkyvät Muistiinpanoissa.</string>
+    <string name="pinned_hashtags_move_up">Siirrä #%1$s ylös</string>
+    <string name="pinned_hashtags_move_down">Siirrä #%1$s alas</string>
+    <string name="pinned_hashtags_unpin">Irrota #%1$s</string>
     <string name="explore_fediverse_trending">Suosittua palvelimella %1$s</string>
     <string name="explore_fediverse_change">Vaihda</string>
     <string name="explore_fediverse_posts_empty">Palvelimella %1$s ei ole juuri nyt mitään suosittua.</string>
@@ -678,7 +689,6 @@
     <string name="explore_fediverse_members_note">Heidän suosituimmat julkaisunsa viime aikoina. Tykkäykset, vastaukset ja seuraamiset kulkevat yhä sivustosi kautta.</string>
     <string name="explore_fediverse_members_empty">Kukaan palvelimella %1$s ei ole julkaissut mitään julkisesti viime aikoina.</string>
     <string name="explore_fediverse_stories">Juttuja, joita jaetaan</string>
-    <string name="explore_fediverse_tag_note">Uusimmat julkaisut ensin, palvelimelta %1$s</string>
     <string name="explore_fediverse_sheet_title">Tutki toista palvelinta</string>
     <string name="explore_fediverse_sheet_note">Jokainen palvelin näyttää, mitä sen omat käyttäjät jakavat. Valitse aiheen tai kielen mukaan tai kirjoita jokin muu.</string>
     <string name="explore_fediverse_settings">Tutki fediversumia -asetukset</string>

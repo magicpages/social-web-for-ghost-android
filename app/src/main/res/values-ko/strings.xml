@@ -627,6 +627,17 @@
     <string name="settings_site_actions_footer">Ghost 세션이 끝났거나 비밀번호를 바꿨다면 다시 로그인하세요.</string>
     <string name="fediverse_not_public">%1$s에서는 회원에게만 보여 줘요.</string>
     <string name="explore_hashtags">해시태그</string>
+    <string name="hashtag_pin">해시태그 고정</string>
+    <string name="hashtag_unpin">해시태그 고정 해제</string>
+    <string name="hashtag_fallback_note">%1$s은(는) 이 해시태그의 게시물을 공유하지 않아요. 아래는 %2$s의 게시물이에요.</string>
+    <string name="hashtag_unavailable">이 해시태그의 게시물을 %1$s에서도 %2$s에서도 불러오지 못했어요.</string>
+    <string name="pinned_hashtags_title">고정한 해시태그</string>
+    <string name="pinned_hashtags_footer">노트에 고정한 해시태그의 순서를 바꾸거나 고정을 해제하세요.</string>
+    <string name="pinned_hashtags_empty_title">고정한 해시태그가 없어요</string>
+    <string name="pinned_hashtags_empty_note">해시태그 화면에서 고정하면 그 게시물이 노트에 표시돼요.</string>
+    <string name="pinned_hashtags_move_up">#%1$s 위로 이동</string>
+    <string name="pinned_hashtags_move_down">#%1$s 아래로 이동</string>
+    <string name="pinned_hashtags_unpin">#%1$s 고정 해제</string>
     <string name="explore_fediverse_trending">%1$s의 트렌드</string>
     <string name="explore_fediverse_change">변경</string>
     <string name="explore_fediverse_posts_empty">지금 %1$s에는 트렌드가 없어요.</string>
@@ -663,7 +674,6 @@
     <string name="explore_fediverse_members_note">최근 가장 인기 있는 게시물이에요. 좋아요, 답글, 팔로우는 여전히 내 사이트를 통해 이루어져요.</string>
     <string name="explore_fediverse_members_empty">최근 %1$s에서 공개적으로 글을 올린 사람이 없어요.</string>
     <string name="explore_fediverse_stories">사람들이 공유하는 이야기</string>
-    <string name="explore_fediverse_tag_note">최신 게시물 먼저, %1$s에서</string>
     <string name="explore_fediverse_sheet_title">다른 서버 탐색</string>
     <string name="explore_fediverse_sheet_note">각 서버는 그 서버 사람들이 공유하는 것을 보여 줘요. 주제나 언어로 고르거나 다른 서버를 입력하세요.</string>
     <string name="explore_fediverse_settings">연합우주 탐색 설정</string>

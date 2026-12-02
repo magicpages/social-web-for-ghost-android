@@ -12,6 +12,7 @@ import androidx.paging.filter
 import co.magicpages.socialweb.R
 import co.magicpages.socialweb.data.account.AccountStore
 import co.magicpages.socialweb.data.activitypub.ActivityPubClient
+import co.magicpages.socialweb.data.fediverse.HashtagPin
 import co.magicpages.socialweb.data.activitypub.Post
 import co.magicpages.socialweb.data.activitypub.Moderation
 import co.magicpages.socialweb.data.activitypub.FreshAvatars
@@ -123,6 +124,10 @@ class FeedViewModel @AssistedInject constructor(
     val filtering: StateFlow<Boolean> = settings.feedFilter
         .map { it.isActive }
         .stateIn(viewModelScope, SharingStarted.Eagerly, settings.feedFilter.value.isActive)
+
+    /** The hashtags the active account pinned to Notes, in order: a page each beside the notes of the people it follows. */
+    val hashtagPins: StateFlow<List<HashtagPin>> = combine(accounts.activeId, settings.pinnedHashtags) { id, pins -> id?.let { pins[it] }.orEmpty() }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     /** Set once the saved position has been restored (or found to need no restoring): it happens once per start of the app. */
     var positionRestored = false
