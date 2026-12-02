@@ -90,6 +90,7 @@ import co.magicpages.socialweb.data.activitypub.Post
 import co.magicpages.socialweb.data.activitypub.GhostAuthor
 import co.magicpages.socialweb.ui.browser.PortalPage
 import co.magicpages.socialweb.ui.browser.openPortal
+import co.magicpages.socialweb.ui.browser.portalUrl
 import co.magicpages.socialweb.ui.components.AppIcons
 import co.magicpages.socialweb.ui.components.Avatar
 import co.magicpages.socialweb.ui.components.EmojiText
@@ -101,6 +102,7 @@ import co.magicpages.socialweb.ui.posts.MaxContentWidth
 import co.magicpages.socialweb.ui.posts.articleWriters
 import co.magicpages.socialweb.ui.posts.displayName
 import co.magicpages.socialweb.ui.posts.writerNames
+import co.magicpages.socialweb.ui.quote.hostOf
 import co.magicpages.socialweb.ui.theme.Gutter
 import co.magicpages.socialweb.ui.theme.reading
 import coil3.compose.AsyncImage
@@ -224,7 +226,9 @@ private fun Byline(post: Post, onOpenProfile: (Author) -> Unit) {
     } else {
         null
     }
-    val details = listOfNotNull(published, readingTime).joinToString(" · ")
+    // Without writers the publication stands alone, so its address goes under the name, before the date.
+    val site = if (writers.isEmpty()) hostOf(post.url) else null
+    val details = listOfNotNull(site, published, readingTime).joinToString(" · ")
     val openProfile = Modifier
         .clip(MaterialTheme.shapes.medium)
         .clickable(onClickLabel = stringResource(R.string.open_profile), role = Role.Button) { onOpenProfile(author) }
@@ -359,6 +363,7 @@ private val LocalArticleAccess = staticCompositionLocalOf<ArticleAccess?> { null
 private fun MembersOnlyBlock(block: ArticleBlock.MembersOnly) {
     val access = LocalArticleAccess.current
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     val siteUrl = access?.siteUrl
     val status = access?.status
     OutlinedCard(Modifier.fillMaxWidth().padding(vertical = 8.dp).padding(bottom = 16.dp)) {
@@ -385,7 +390,9 @@ private fun MembersOnlyBlock(block: ArticleBlock.MembersOnly) {
                         Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                         Text(stringResource(R.string.article_sign_in))
                     }
-                    FilledTonalButton(onClick = { openPortal(context, siteUrl, PortalPage.SignUp) }) {
+                    // Signing up in the system browser, as on iOS: the confirmation email's link opens there, so the
+                    // member session would not land in the in-app browser anyway.
+                    FilledTonalButton(onClick = { uriHandler.openUri(portalUrl(siteUrl, PortalPage.SignUp)) }) {
                         Text(stringResource(R.string.membership_join))
                     }
                 }

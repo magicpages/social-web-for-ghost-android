@@ -16,6 +16,7 @@ import co.magicpages.socialweb.data.activitypub.PostMetadata
 import co.magicpages.socialweb.data.activitypub.ReplyChain
 import co.magicpages.socialweb.data.activitypub.SocialWebException
 import co.magicpages.socialweb.data.article.ArticleWriters
+import co.magicpages.socialweb.data.screens.RecentScreens
 import co.magicpages.socialweb.data.fediverse.ExploredPosts
 import co.magicpages.socialweb.data.fediverse.OriginThreads
 import co.magicpages.socialweb.data.ghost.FediPubLink
@@ -29,6 +30,7 @@ import co.magicpages.socialweb.data.member.MemberSessions
 import co.magicpages.socialweb.ui.article.ArticleAccess
 import co.magicpages.socialweb.ui.article.ArticleDocument
 import co.magicpages.socialweb.ui.article.ArticleParser
+import co.magicpages.socialweb.ui.posts.bylineWriters
 import co.magicpages.socialweb.ui.posts.FeedItem
 import co.magicpages.socialweb.ui.posts.ReplyComposer
 import co.magicpages.socialweb.ui.posts.displayName
@@ -192,6 +194,7 @@ class ThreadViewModel @AssistedInject constructor(
     private val moderation: Moderation,
     private val explored: ExploredPosts,
     private val originThreads: OriginThreads,
+    private val recent: RecentScreens,
 ) : ViewModel() {
     @AssistedFactory
     interface Factory {
@@ -203,6 +206,9 @@ class ThreadViewModel @AssistedInject constructor(
     /** The post's ActivityPub id: the one asked for, or what the service resolved the web address asked for to. */
     private var postId = requestedId
     private var resolving = resolve
+
+    /** Whether the first load may still start from a thread kept by [RecentScreens]. */
+    private var mayUseRecent = !resolve
 
     private val _unresolved = MutableStateFlow(false)
 
@@ -281,21 +287,36 @@ class ThreadViewModel @AssistedInject constructor(
         originJob?.cancel()
         if (!keepContent) loaded.value = ThreadUiState.Loading
         loadJob = viewModelScope.launch {
+            // Opened again within the hour: the kept thread shows at once and refreshes underneath (iOS RecentScreens).
+            // A web address isn't a post id yet, so those aren't kept.
+            val key = if (resolving) null else accounts.account.first()?.let { "thread:${it.id}:$postId" }
+            var keep = keepContent
+            if (mayUseRecent && key != null && !keepContent) {
+                recent.get<ThreadContent>(key)?.let { kept ->
+                    loaded.value = ThreadUiState.Loaded(kept.copy(appending = false, appendFailed = false, loadingEarlier = false), refreshing = true)
+                    keep = true
+                }
+            }
+            mayUseRecent = false
             if (!resolveAddress()) return@launch
             // Only a post Explore listed may be asked about on its own server; the user opted into that, not into the rest.
             val originId = postId.takeIf { explored[it] != null }
             loaded.value = try {
                 val fresh = fetch(postId, next = null).toContent(withArticle = true)
                 // A refresh keeps the earlier posts the reader loaded; the fresh response alone holds only the last ten.
-                val previous = if (keepContent) (loaded.value as? ThreadUiState.Loaded)?.content else null
+                val previous = if (keep) (loaded.value as? ThreadUiState.Loaded)?.content else null
                 val content = withWriters(withUnlocked(withKnownParent(if (previous != null) fresh.keepingEarlier(previous) else fresh)))
                 ThreadUiState.Loaded(withKnownOrigin(content))
             } catch (e: GhostException) {
-                if (keepContent) (loaded.value as? ThreadUiState.Loaded)?.copy(refreshing = false) ?: ThreadUiState.Failed(e)
+                if (keep) (loaded.value as? ThreadUiState.Loaded)?.copy(refreshing = false) ?: ThreadUiState.Failed(e)
                 else ThreadUiState.Failed(e)
             } catch (e: SocialWebException) {
-                if (keepContent) (loaded.value as? ThreadUiState.Loaded)?.copy(refreshing = false) ?: ThreadUiState.Failed(e)
+                if (keep) (loaded.value as? ThreadUiState.Loaded)?.copy(refreshing = false) ?: ThreadUiState.Failed(e)
                 else ThreadUiState.Failed(e)
+            }
+            if (key != null) {
+                val shown = loaded.value as? ThreadUiState.Loaded
+                if (shown != null) recent.put(key, shown.content) else recent.forget(key)
             }
             (loaded.value as? ThreadUiState.Loaded)?.content?.takeIf { it.mayMissParent }?.let { findParent(it.post.post.id) }
             if (originId != null && loaded.value is ThreadUiState.Loaded) findOrigin(originId)
@@ -438,9 +459,9 @@ class ThreadViewModel @AssistedInject constructor(
             } catch (e: SocialWebException) {
                 emptyList()
             }
-            val found = fromService.ifEmpty {
-                // Not the publication's own name again.
-                articleWriters.load(post.url).filterNot { it.name.equals(post.author.displayName.trim(), ignoreCase = true) }
+            // Not the publication's own name as its writer too, whichever source the writers come from.
+            val found = bylineWriters(fromService, post.author.displayName).ifEmpty {
+                bylineWriters(articleWriters.load(post.url), post.author.displayName)
             }
             if (found.isEmpty()) return@launch
             writers = PostMetadata(ghostAuthors = found)

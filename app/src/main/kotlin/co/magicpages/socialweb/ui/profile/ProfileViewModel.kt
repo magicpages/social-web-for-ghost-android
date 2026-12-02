@@ -30,6 +30,7 @@ import co.magicpages.socialweb.data.ghost.ghostSiteUrl
 import co.magicpages.socialweb.data.ghost.recommends
 import co.magicpages.socialweb.data.member.MemberClient
 import co.magicpages.socialweb.data.member.MemberSessions
+import co.magicpages.socialweb.data.screens.RecentScreens
 import co.magicpages.socialweb.ui.components.bioHtml
 import co.magicpages.socialweb.ui.components.parsePostHtml
 import co.magicpages.socialweb.ui.posts.FeedItem
@@ -124,6 +125,7 @@ class ProfileViewModel @AssistedInject constructor(
     private val members: MemberClient,
     private val memberSessions: MemberSessions,
     private val moderation: Moderation,
+    private val recent: RecentScreens,
 ) : ViewModel() {
     @AssistedFactory
     interface Factory {
@@ -232,6 +234,11 @@ class ProfileViewModel @AssistedInject constructor(
         loadJob?.cancel()
         if (_state.value !is ProfileUiState.Loaded) _state.value = ProfileUiState.Loading
         loadJob = viewModelScope.launch {
+            // Opened again within the hour: the kept profile shows at once and refreshes underneath (iOS RecentScreens).
+            val key = accounts.account.first()?.let { "profile:${it.id}:$target" }
+            if (key != null && _state.value !is ProfileUiState.Loaded) {
+                recent.get<ProfileContent>(key)?.let { _state.value = ProfileUiState.Loaded(it) }
+            }
             val result = try {
                 val account = accounts.account.first() ?: throw GhostException.Unauthorized(null)
                 val profile = activityPub.profile(account.site, account.credential, target)
@@ -244,6 +251,9 @@ class ProfileViewModel @AssistedInject constructor(
             }
             // A failed refresh keeps what's already on screen.
             if (result is ProfileUiState.Loaded || _state.value !is ProfileUiState.Loaded) _state.value = result
+            if (key != null) {
+                if (result is ProfileUiState.Loaded) recent.put(key, result.content) else if (_state.value !is ProfileUiState.Loaded) recent.forget(key)
+            }
             (result as? ProfileUiState.Loaded)?.let { loadSite(it.content) }
         }
     }
