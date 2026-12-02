@@ -5,7 +5,6 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.PointF
 import android.media.FaceDetector
-import android.os.PowerManager
 import android.os.SystemClock
 import co.magicpages.socialweb.data.settings.AppSettings
 import coil3.request.ImageRequest
@@ -50,12 +49,13 @@ class FocalPoints @Inject constructor(
     @ApplicationContext private val context: Context,
     private val loaders: ImageLoaders,
     private val settings: AppSettings,
+    private val saver: MediaSaver,
 ) {
     /** The Settings switch. See [isEnabled] for what else decides. */
     val setting: StateFlow<Boolean> = settings.smartCrop
 
-    /** Whether images are cropped around their focal points: not in battery saver, when they aren't looked at. */
-    fun isEnabled(): Boolean = settings.smartCrop.value && context.getSystemService(PowerManager::class.java)?.isPowerSaveMode != true
+    /** Whether images are cropped around their focal points: not in Battery Saver (see [MediaSaver]), when images aren't looked at. */
+    fun isEnabled(): Boolean = settings.smartCrop.value && !saver.state.value.lowPower
 
     private val lock = Any()
     private val store by lazy { FocalPointStore.decode(runCatching { file.readText() }.getOrDefault("")) }

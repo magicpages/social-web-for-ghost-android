@@ -19,6 +19,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.magicpages.socialweb.data.media.FocalPoint
 import co.magicpages.socialweb.data.media.FocalPoints
 import co.magicpages.socialweb.data.media.FocalPointsEntryPoint
+import co.magicpages.socialweb.data.media.LocalSaverState
 import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePainter
 import dagger.hilt.android.EntryPointAccessors
@@ -69,7 +70,8 @@ fun rememberCropAlignment(url: String?, waitingAtMost: Duration = FocalPoints.De
         EntryPointAccessors.fromApplication(context, FocalPointsEntryPoint::class.java).focalPoints()
     }
     val on by points.setting.collectAsStateWithLifecycle()
-    if (!on || !points.isEnabled()) return Alignment.Center
+    // The saver state is read from the composition local so a change of mode recomposes.
+    if (!on || LocalSaverState.current.lowPower) return Alignment.Center
     var focus by remember(url) { mutableStateOf(points.cached(url)) }
     LaunchedEffect(url) {
         if (focus == null) focus = points.focalPoint(url, waitingAtMost)

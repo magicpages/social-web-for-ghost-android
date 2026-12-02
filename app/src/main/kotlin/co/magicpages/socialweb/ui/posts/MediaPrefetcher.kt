@@ -8,6 +8,7 @@ import androidx.paging.compose.LazyPagingItems
 import co.magicpages.socialweb.data.activitypub.SocialWebException
 import co.magicpages.socialweb.data.ghost.GhostException
 import co.magicpages.socialweb.data.linkpreview.LinkPreviews
+import co.magicpages.socialweb.data.media.FocalPoints
 import co.magicpages.socialweb.data.media.ImageLoaders
 import co.magicpages.socialweb.data.media.PrefetchGate
 import co.magicpages.socialweb.data.media.PrefetchPlanner
@@ -28,8 +29,12 @@ import kotlinx.coroutines.launch
 
 /** One thing a post's row loads to show itself. */
 sealed interface MediaLoad {
-    /** An image attachment, an article's cover, a video's poster image or a link card's picture. */
-    data class Image(val url: String) : MediaLoad
+    /**
+     * An image attachment, an article's cover, a video's poster image or a link card's picture. [cropped] when the
+     * row crops it to a shape of its own (a cover, an image in a grid, a link card's picture) rather than showing it
+     * whole: with Smart image cropping on, its focal point is worked out ahead too.
+     */
+    data class Image(val url: String, val cropped: Boolean = false) : MediaLoad
 
     /** The first frame (and so the shape) of a video file that names no poster. */
     data class VideoFrame(val url: String) : MediaLoad
@@ -54,10 +59,12 @@ internal fun FeedItem.mediaLoads(quoted: Boolean = false): List<MediaLoad> {
     val post = post
     if (post.isDeleted || !post.contentWarning.isNullOrBlank()) return emptyList()
     if (post.isArticle) {
-        return if (quoted) emptyList() else listOfNotNull(post.featureImageUrl?.let(MediaLoad::Image))
+        return if (quoted) emptyList() else listOfNotNull(post.featureImageUrl?.let { MediaLoad.Image(it, cropped = true) })
     }
     val loads = ArrayList<MediaLoad>()
-    post.images.take(MaxGridImages).mapTo(loads) { MediaLoad.Image(it.url) }
+    // One image shows in its own shape; several share a grid, where they're cropped.
+    val grid = post.images.take(MaxGridImages)
+    grid.mapTo(loads) { MediaLoad.Image(it.url, cropped = grid.size > 1) }
     for (video in post.videos) {
         loads += video.posterUrl?.let(MediaLoad::Image) ?: if (video.readsFrame) MediaLoad.VideoFrame(video.playbackUrl) else continue
     }
@@ -90,6 +97,7 @@ class MediaPrefetcher @Inject constructor(
     private val previews: LinkPreviews,
     private val quotes: LinkedPosts,
     private val gate: PrefetchGate,
+    private val focalPoints: FocalPoints,
     @ApplicationScope private val scope: CoroutineScope,
 ) {
     private val planner = PrefetchPlanner()
@@ -121,12 +129,12 @@ class MediaPrefetcher @Inject constructor(
 
     private suspend fun perform(load: MediaLoad) {
         when (load) {
-            is MediaLoad.Image -> fetch(load.url)
+            is MediaLoad.Image -> fetch(load.url, load.cropped)
             is MediaLoad.VideoFrame -> VideoPosters.load(load.url)
             is MediaLoad.LinkPage -> {
                 val found = previews.load(load.url) as? LinkPreviews.Result.Found
                 // The card's picture is what makes its row tall: next in line, ahead of rows further down.
-                found?.preview?.imageUrl?.let { start(queue.add(listOf(MediaLoad.Image(it)))) }
+                found?.preview?.imageUrl?.let { start(queue.add(listOf(MediaLoad.Image(it, cropped = true)))) }
             }
             is MediaLoad.Quote -> {
                 val found = try {
@@ -143,7 +151,7 @@ class MediaPrefetcher @Inject constructor(
         }
     }
 
-    private suspend fun fetch(url: String) {
+    private suspend fun fetch(url: String, cropped: Boolean) {
         val request = ImageRequest.Builder(context)
             .data(url)
             // Only the disk cache is wanted, so decode as little as possible and keep the bitmap out of memory.
@@ -151,6 +159,8 @@ class MediaPrefetcher @Inject constructor(
             .memoryCachePolicy(CachePolicy.DISABLED)
             .build()
         loaders.general.execute(request)
+        // A cropped image shows once its focal point is known (CropImage): worked out now, from the cached file, so the row doesn't wait for it.
+        if (cropped && focalPoints.isEnabled()) focalPoints.focalPoint(url)
     }
 }
 

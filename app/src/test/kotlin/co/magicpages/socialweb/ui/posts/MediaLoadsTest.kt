@@ -38,7 +38,13 @@ class MediaLoadsTest {
     fun `a grid is loaded up to the four images it shows`() {
         val loads = item(attachments = (1..6).map(::image)).mediaLoads()
 
-        assertEquals((1..4).map { MediaLoad.Image("https://example.com/$it.jpg") }, loads)
+        // Several images share a grid, so each is cropped.
+        assertEquals((1..4).map { MediaLoad.Image("https://example.com/$it.jpg", cropped = true) }, loads)
+    }
+
+    @Test
+    fun `a single image shows whole, so it is not cropped`() {
+        assertEquals(listOf(MediaLoad.Image("https://example.com/1.jpg", cropped = false)), item(attachments = listOf(image(1))).mediaLoads())
     }
 
     @Test
@@ -70,7 +76,7 @@ class MediaLoadsTest {
     @Test
     fun `an article loads its cover`() {
         assertEquals(
-            listOf(MediaLoad.Image("https://example.com/cover.jpg")),
+            listOf(MediaLoad.Image("https://example.com/cover.jpg", cropped = true)),
             item(type = Post.TYPE_ARTICLE, featureImageUrl = "https://example.com/cover.jpg").mediaLoads(),
         )
     }
