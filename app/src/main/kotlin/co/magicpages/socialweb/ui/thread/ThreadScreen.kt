@@ -1,5 +1,10 @@
 package co.magicpages.socialweb.ui.thread
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
@@ -178,6 +183,25 @@ fun ThreadScreen(
     LaunchedEffect(translation, loadedArticle, articleOpen) {
         if (articleOpen && loadedArticle != null && focused != null) translation.show(focused.post, loadedArticle)
     }
+    // Like the article bar on iOS (and Safari's): the reply bar slides away while an article scrolls down and
+    // comes back on scrolling up or at either end of the page.
+    var replyBarHidden by remember { mutableStateOf(false) }
+    LaunchedEffect(listState, articleOpen) {
+        if (!articleOpen) {
+            replyBarHidden = false
+            return@LaunchedEffect
+        }
+        var previous = listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset
+        snapshotFlow { listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset }.collect { position ->
+            val down = position.first > previous.first || (position.first == previous.first && position.second > previous.second)
+            val up = position.first < previous.first || (position.first == previous.first && position.second < previous.second)
+            previous = position
+            when {
+                !listState.canScrollBackward || !listState.canScrollForward || up -> replyBarHidden = false
+                down -> replyBarHidden = true
+            }
+        }
+    }
     val resources = LocalResources.current
     LaunchedEffect(translation) {
         translation.failures.collect { failure ->
@@ -234,7 +258,13 @@ fun ThreadScreen(
                 )
             },
             bottomBar = {
-                focused?.takeIf { !it.post.isDeleted }?.let { ReplyBar(it) { viewModel.composer.start(it) } }
+                focused?.takeIf { !it.post.isDeleted }?.let {
+                    AnimatedVisibility(
+                        visible = !replyBarHidden,
+                        enter = slideInVertically { it } + expandVertically(),
+                        exit = slideOutVertically { it } + shrinkVertically(),
+                    ) { ReplyBar(it) { viewModel.composer.start(it) } }
+                }
             },
         ) { padding ->
             when (val current = state) {
