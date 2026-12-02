@@ -88,6 +88,8 @@ class PostLinksTest {
     fun `the handle comes from a profile address`() {
         assertEquals("@alice@mastodon.social", ProfileLinks.handleOf("https://mastodon.social/@alice"))
         assertEquals("@bob_99@pixel.example", ProfileLinks.handleOf("https://pixel.example/users/bob_99/"))
+        assertEquals("@carol@lemmy.world", ProfileLinks.handleOf("https://lemmy.world/u/carol"))
+        assertEquals("@alice@other.example", ProfileLinks.handleOf("https://mastodon.social/@alice@other.example"))
         assertNull(ProfileLinks.handleOf("https://mastodon.social/@alice/112233445566778899"))
         assertNull(ProfileLinks.handleOf("https://example.com/blog"))
     }

@@ -13,6 +13,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.style.TextOverflow
+import co.magicpages.socialweb.data.ghost.FediverseProfileLink
 import java.net.URLDecoder
 import java.net.URLEncoder
 
@@ -71,9 +72,6 @@ private val hrefAttr = Regex("""\bhref="([^"]*)"""", RegexOption.IGNORE_CASE)
 private val classAttr = Regex("""\bclass="([^"]*)"""", RegexOption.IGNORE_CASE)
 private val dataProfileAttr = Regex("""\bdata-profile="(@[^"@\s]+@[^"@\s]+)"""", RegexOption.IGNORE_CASE)
 
-// Profile URLs whose handle can be read off the URL: Mastodon-style /@user and ActivityPub-style /users/user.
-private val profileUrl = Regex("""^https?://([^/:?#]+)/(?:@|users/)([A-Za-z0-9_.-]+)/?$""")
-
 /**
  * Mastodon hides URL schemes and tails in spans that browsers drop via CSS; drop them here too.
  * Mentions become [ProfileLinks] so they open the profile in the app.
@@ -109,9 +107,8 @@ object ProfileLinks {
         return handle to url
     }
 
-    /** The `@user@domain` handle a profile address spells out (`https://host/@user`, `https://host/users/user`), or null. */
-    fun handleOf(url: String): String? =
-        profileUrl.matchEntire(url.trim())?.let { "@${it.groupValues[2]}@${it.groupValues[1]}" }
+    /** The `@user@domain` handle a profile address spells out (`/@user`, `/@user@domain`, `/users/user`, `/u/user`), or null. */
+    fun handleOf(url: String): String? = FediverseProfileLink.readableHandle(url)
 }
 
 private fun AnnotatedString.trimEnd(): AnnotatedString {

@@ -29,6 +29,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.runtime.getValue
@@ -53,12 +54,14 @@ import co.magicpages.socialweb.data.account.StoredAccount
 import co.magicpages.socialweb.data.activitypub.Author
 import co.magicpages.socialweb.data.activitypub.FollowList
 import co.magicpages.socialweb.data.activitypub.HandledReplies
+import co.magicpages.socialweb.data.activitypub.LinkTarget
 import co.magicpages.socialweb.data.activitypub.MentionDirectory
 import co.magicpages.socialweb.data.activitypub.Moderation
 import co.magicpages.socialweb.data.activitypub.SensitiveMediaPreference
 import co.magicpages.socialweb.data.activitypub.Post
 import co.magicpages.socialweb.data.curator.CuratorStore
 import co.magicpages.socialweb.data.ghost.FediPubLink
+import co.magicpages.socialweb.data.ghost.FediverseProfileLink
 import co.magicpages.socialweb.data.ghost.GhostAdminClient
 import co.magicpages.socialweb.data.ghost.GhostException
 import co.magicpages.socialweb.data.ghost.parseFediPubLink
@@ -84,6 +87,7 @@ import co.magicpages.socialweb.ui.components.PostLinks
 import co.magicpages.socialweb.ui.components.ProfileLinks
 import co.magicpages.socialweb.ui.home.HomeScreen
 import co.magicpages.socialweb.ui.home.HomeTabRequests
+import co.magicpages.socialweb.ui.link.LinkLookupScreen
 import co.magicpages.socialweb.ui.login.LoginScreen
 import co.magicpages.socialweb.ui.moderation.LocalModeration
 import co.magicpages.socialweb.ui.moderation.LocalOpenReport
@@ -147,6 +151,17 @@ data class PostKey(val postId: String, val url: String? = null, val resolve: Boo
 /** A profile by `@user@domain` handle, or `me`; [url] is the browser fallback if it won't load. */
 @Serializable
 data class ProfileKey(val handle: String, val url: String? = null) : NavKey
+
+/** The site's own profile, which every link to it opens: one screen, whichever way the handle is spelled. */
+private val OwnProfileKey = ProfileKey("me")
+
+/**
+ * A web address the service is asked about before anything opens (a shared link, or a tapped profile page): it
+ * becomes the post or the profile, or goes to the browser when it is neither. [asPost] and [asProfile] say what
+ * to look for.
+ */
+@Serializable
+data class LinkKey(val url: String, val asPost: Boolean = true, val asProfile: Boolean = true) : NavKey
 
 /**
  * The screen a fedi.pub link opens, with the link as its browser fallback: the profile, or the note's thread
@@ -404,8 +419,22 @@ private fun SignedInNavigation(
             if (request.isFor(session.accountId)) while (backStack.size > 1) backStack.removeLastOrNull()
         }
     }
-    // A double tap must not stack the same screen twice.
-    val push: (NavKey) -> Unit = { key -> if (backStack.lastOrNull() != key) backStack.add(key) }
+    // A double tap must not stack the same screen twice. The own profile is one screen: a link to it while it is open
+    // goes back to it, closing what was opened on top, instead of stacking a second copy.
+    val push: (NavKey) -> Unit = { key ->
+        val open = if (key == OwnProfileKey) backStack.lastIndexOf(key) else -1
+        if (open >= 0) {
+            while (backStack.size > open + 1) backStack.removeLastOrNull()
+        } else if (backStack.lastOrNull() != key) {
+            backStack.add(key)
+        }
+    }
+    // The site's own handle, in whatever spelling a link gives it, opens the own profile (`me`), which has no Follow
+    // button and shows the Likes tab. Read when the link is tapped: the handle changes when the username is edited.
+    val ownHandle by rememberUpdatedState(LocalOwnProfile.current?.handle)
+    val profileKey: (String, String?) -> ProfileKey = { handle, url ->
+        if (FediverseProfileLink.isOwnHandle(handle, ownHandle)) OwnProfileKey else ProfileKey(handle, url)
+    }
     val readerSitesModel = hiltViewModel<ReaderSitesViewModel>()
     val hiddenReaderSites by readerSitesModel.hidden.collectAsStateWithLifecycle()
     val readerSites = remember(hiddenReaderSites, readerSitesModel) { ReaderSites(hiddenReaderSites, readerSitesModel::setHidden) }
@@ -418,7 +447,7 @@ private fun SignedInNavigation(
         page != null
     }
     val openPost: (Post) -> Unit = { if (!openAsPage(it)) push(PostKey(it.id, it.url.ifBlank { null })) }
-    val openProfile: (Author) -> Unit = { push(ProfileKey(it.handle, it.url)) }
+    val openProfile: (Author) -> Unit = { push(profileKey(it.handle, it.url)) }
     val back: () -> Unit = { if (backStack.size > 1) backStack.removeLastOrNull() }
     // Taps in the tabs (the list pane) swap what the detail pane shows instead of stacking on it. On a phone
     // the tabs are only tapped with nothing above them, so this is a plain push there.
@@ -429,27 +458,27 @@ private fun SignedInNavigation(
         }
     }
 
-    // A link from another app (shared to the app, or a fedi.pub App Link): a profile opens as one, anything else is
-    // tried as a post. Like a tapped notification, it starts from the tabs.
+    // A link from another app (shared to the app, or a fedi.pub App Link): a fedi.pub page opens as the profile or note
+    // it is, any other link is looked up (see [LinkKey]). Like a tapped notification, it starts from the tabs.
     LaunchedEffect(openLinks, backStack) {
         openLinks.pending.filterNotNull().collect { url ->
-            val handle = ProfileLinks.handleOf(url)
-            openFromList(fediPubKey(url) ?: if (handle != null) ProfileKey(handle, url) else PostKey(url, url, resolve = true))
+            openFromList(fediPubKey(url) ?: LinkKey(url))
             openLinks.consume(url)
         }
     }
 
-    // Mention links in post text open the profile in the app, and links to a post (or a fedi.pub page of one) open its
-    // thread; every other link goes to the browser.
+    // Mention links in post text open the profile in the app, and so do links to a profile's page (the service says which
+    // account it is). Links to a post (or a fedi.pub page of one) open its thread; every other link goes to the browser.
     val uriHandler = remember(browser, backStack) {
         object : UriHandler {
             override fun openUri(uri: String) {
                 val profile = ProfileLinks.parse(uri)
                 val fediPub = fediPubKey(uri)
                 when {
-                    profile != null -> push(ProfileKey(profile.first, profile.second))
+                    profile != null -> push(profileKey(profile.first, profile.second))
                     fediPub != null -> push(fediPub)
                     PostLinks.matches(uri) -> push(PostKey(uri, uri, resolve = true))
+                    FediverseProfileLink.isLikelyProfile(uri) -> push(LinkKey(uri, asPost = false))
                     else -> browser.openUri(uri)
                 }
             }
@@ -545,6 +574,40 @@ private fun SignedInNavigation(
                             onUnresolved = {
                                 backStack.remove(key)
                                 browser.openUri(key.postId)
+                            },
+                        )
+                    }
+                }
+                entry<LinkKey>(clazzContentKey = contentKey, metadata = detailMetadata) { key ->
+                    SharedEdgeInsets(WindowInsetsSides.Start) {
+                        LinkLookupScreen(
+                            key.url,
+                            key.asPost,
+                            key.asProfile,
+                            onBack = back,
+                            onResult = { target ->
+                                val here = backStack.indexOf(key)
+                                if (here < 0) return@LinkLookupScreen
+                                val next: NavKey? = when (target) {
+                                    is LinkTarget.Post -> PostKey(target.id, target.url ?: key.url)
+                                    is LinkTarget.Profile -> profileKey(target.handle, key.url)
+                                    null -> null
+                                }
+                                if (next == null) {
+                                    // Neither a post nor a profile the service can show: the browser takes the address.
+                                    backStack.removeAt(here)
+                                    browser.openUri(key.url)
+                                    return@LinkLookupScreen
+                                }
+                                val earlier = backStack.subList(0, here).lastIndexOf(next)
+                                when {
+                                    next == OwnProfileKey && earlier >= 0 -> {
+                                        while (backStack.size > earlier + 1) backStack.removeLastOrNull()
+                                    }
+                                    // Already open just below: this screen only goes.
+                                    earlier == here - 1 -> backStack.removeAt(here)
+                                    else -> backStack[here] = next
+                                }
                             },
                         )
                     }
