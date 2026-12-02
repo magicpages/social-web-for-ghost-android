@@ -646,6 +646,8 @@
     <string name="explore_fediverse_tag_empty">Belum ada postingan publik dengan #%1$s di %2$s.</string>
     <string name="settings_experimental">Eksperimental</string>
     <string name="settings_experimental_footer">Fitur ini bisa berubah atau hilang. Hanya di ponsel ini.</string>
+    <string name="settings_smart_crop">Pemangkasan gambar cerdas</string>
+    <string name="settings_smart_crop_summary">Gambar yang dipangkas agar pas, seperti sampul artikel dan pratinjau tautan, dipusatkan pada wajah atau bagian yang paling menonjol, bukan pada bagian tengahnya. Setiap gambar dianalisis di perangkat ini.</string>
     <string name="settings_fediverse_explore">Jelajahi fediverse</string>
     <string name="settings_fediverse_explore_off">Nonaktif</string>
     <string name="fediverse_settings_intro">Menambahkan yang sedang tren di server Mastodon ke Jelajahi: postingan dan tagar. Suka, balasan, dan ikuti tetap dari situsmu.</string>

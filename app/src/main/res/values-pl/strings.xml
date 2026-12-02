@@ -688,6 +688,8 @@
     <string name="explore_fediverse_tag_empty">Na %2$s nie ma jeszcze publicznych wpisów z #%1$s.</string>
     <string name="settings_experimental">Eksperymentalne</string>
     <string name="settings_experimental_footer">Mogą się zmienić lub zniknąć. Tylko na tym telefonie.</string>
+    <string name="settings_smart_crop">Inteligentne kadrowanie obrazów</string>
+    <string name="settings_smart_crop_summary">Obrazy przycinane do ramki, jak okładki artykułów i podglądy linków, są wyśrodkowane na twarzach lub na tym, co się w nich wyróżnia, a nie na ich środku. Każdy obraz jest analizowany na tym urządzeniu.</string>
     <string name="settings_fediverse_explore">Odkrywaj fediwersum</string>
     <string name="settings_fediverse_explore_off">Wyłączone</string>
     <string name="fediverse_settings_intro">Dodaje do Odkrywaj to, co jest popularne na serwerze Mastodon: wpisy i hashtagi. Polubienia, odpowiedzi i obserwowanie nadal idą z twojej witryny.</string>

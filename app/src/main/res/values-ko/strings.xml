@@ -646,6 +646,8 @@
     <string name="explore_fediverse_tag_empty">%2$s에 #%1$s 공개 게시물이 아직 없어요.</string>
     <string name="settings_experimental">실험실</string>
     <string name="settings_experimental_footer">바뀌거나 사라질 수 있어요. 이 휴대폰에만 적용돼요.</string>
+    <string name="settings_smart_crop">스마트 이미지 자르기</string>
+    <string name="settings_smart_crop_summary">기사 표지나 링크 미리보기처럼 틀에 맞춰 잘리는 이미지를 가운데 대신 얼굴이나 가장 눈에 띄는 부분을 중심으로 보여 줍니다. 각 이미지는 이 기기에서 분석됩니다.</string>
     <string name="settings_fediverse_explore">연합우주 탐색</string>
     <string name="settings_fediverse_explore_off">꺼짐</string>
     <string name="fediverse_settings_intro">Mastodon 서버에서 인기 있는 게시물과 해시태그를 탐색에 더해요. 좋아요, 답글, 팔로우는 그대로 내 사이트에서 해요.</string>

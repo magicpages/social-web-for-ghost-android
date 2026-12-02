@@ -646,6 +646,8 @@
     <string name="explore_fediverse_tag_empty">%2$s 上还没有带 #%1$s 的公开嘟文。</string>
     <string name="settings_experimental">实验性功能</string>
     <string name="settings_experimental_footer">这些功能可能会改变或移除，仅在这部手机上生效。</string>
+    <string name="settings_smart_crop">智能裁剪图片</string>
+    <string name="settings_smart_crop_summary">为适应边框而裁剪的图片（如文章封面和链接预览）会以人脸或画面中最突出的部分为中心，而不是以正中间为中心。每张图片都在本设备上分析。</string>
     <string name="settings_fediverse_explore">探索联邦宇宙</string>
     <string name="settings_fediverse_explore_off">关闭</string>
     <string name="fediverse_settings_intro">在“探索”中加入 Mastodon 服务器上的热门内容：嘟文和话题标签。点赞、回复和关注仍然来自你的网站。</string>

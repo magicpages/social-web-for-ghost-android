@@ -674,6 +674,8 @@
     <string name="explore_fediverse_tag_empty">Ainda não há publicações públicas com #%1$s em %2$s.</string>
     <string name="settings_experimental">Experimental</string>
     <string name="settings_experimental_footer">Podem mudar ou desaparecer. Só neste telefone.</string>
+    <string name="settings_smart_crop">Recorte inteligente de imagens</string>
+    <string name="settings_smart_crop_summary">As imagens recortadas para caber, como as capas de artigos e as pré-visualizações de links, ficam centradas nos rostos ou no que mais se destaca, em vez do meio. Cada imagem é analisada neste dispositivo.</string>
     <string name="settings_fediverse_explore">Explorar o fediverso</string>
     <string name="settings_fediverse_explore_off">Desativado</string>
     <string name="fediverse_settings_intro">Adiciona ao Explorar o que está em alta num servidor Mastodon: publicações e hashtags. Gostos, respostas e seguimentos continuam a sair do seu site.</string>

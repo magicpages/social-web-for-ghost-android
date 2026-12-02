@@ -660,6 +660,8 @@
     <string name="explore_fediverse_tag_empty">Nog geen openbare berichten met #%1$s op %2$s.</string>
     <string name="settings_experimental">Experimenteel</string>
     <string name="settings_experimental_footer">Dit kan veranderen of verdwijnen. Alleen op deze telefoon.</string>
+    <string name="settings_smart_crop">Slim bijsnijden van afbeeldingen</string>
+    <string name="settings_smart_crop_summary">Afbeeldingen die worden bijgesneden om te passen, zoals artikelcovers en linkvoorbeelden, worden gecentreerd op gezichten of op wat opvalt, in plaats van op hun midden. Elke afbeelding wordt op dit apparaat geanalyseerd.</string>
     <string name="settings_fediverse_explore">Fediverse verkennen</string>
     <string name="settings_fediverse_explore_off">Uit</string>
     <string name="fediverse_settings_intro">Voegt aan Verkennen toe wat populair is op een Mastodon-server: berichten en hashtags. Likes, reacties en volgen komen nog steeds van je site.</string>

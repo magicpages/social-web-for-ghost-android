@@ -660,6 +660,8 @@
     <string name="explore_fediverse_tag_empty">%2$s üzerinde henüz #%1$s etiketli herkese açık gönderi yok.</string>
     <string name="settings_experimental">Deneysel</string>
     <string name="settings_experimental_footer">Değişebilir veya kaldırılabilir. Yalnızca bu telefonda.</string>
+    <string name="settings_smart_crop">Akıllı görsel kırpma</string>
+    <string name="settings_smart_crop_summary">Makale kapakları ve bağlantı önizlemeleri gibi sığdırmak için kırpılan görseller, ortaları yerine yüzlere veya içlerinde öne çıkan yere ortalanır. Her görsel bu cihazda incelenir.</string>
     <string name="settings_fediverse_explore">Fediverse keşfi</string>
     <string name="settings_fediverse_explore_off">Kapalı</string>
     <string name="fediverse_settings_intro">Bir Mastodon sunucusunda gündemde olanları Keşfet\'e ekler: gönderiler ve etiketler. Beğeniler, yanıtlar ve takipler yine sitenizden yapılır.</string>

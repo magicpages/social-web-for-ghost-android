@@ -688,6 +688,8 @@
     <string name="explore_fediverse_tag_empty">На %2$s пока нет публичных постов с #%1$s.</string>
     <string name="settings_experimental">Экспериментальное</string>
     <string name="settings_experimental_footer">Может измениться или исчезнуть. Только на этом телефоне.</string>
+    <string name="settings_smart_crop">Умная обрезка изображений</string>
+    <string name="settings_smart_crop_summary">Изображения, которые обрезаются под рамку, например обложки статей и превью ссылок, центрируются по лицам или по самому заметному, а не по середине. Каждое изображение анализируется на этом устройстве.</string>
     <string name="settings_fediverse_explore">Обзор федиверса</string>
     <string name="settings_fediverse_explore_off">Выключено</string>
     <string name="fediverse_settings_intro">Добавляет в «Обзор» популярное на сервере Mastodon: посты и хештеги. Лайки, ответы и подписки по-прежнему идут от вашего сайта.</string>

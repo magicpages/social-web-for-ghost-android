@@ -660,6 +660,8 @@
     <string name="explore_fediverse_tag_empty">Palvelimella %2$s ei ole vielä julkisia julkaisuja tunnisteella #%1$s.</string>
     <string name="settings_experimental">Kokeelliset</string>
     <string name="settings_experimental_footer">Nämä voivat muuttua tai poistua. Vain tässä puhelimessa.</string>
+    <string name="settings_smart_crop">Älykäs kuvien rajaus</string>
+    <string name="settings_smart_crop_summary">Sopivaksi rajatut kuvat, kuten artikkelien kansikuvat ja linkkiesikatselut, keskitetään kasvoihin tai siihen, mikä kuvassa erottuu, kuvan keskikohdan sijaan. Jokainen kuva analysoidaan tällä laitteella.</string>
     <string name="settings_fediverse_explore">Tutki fediversumia</string>
     <string name="settings_fediverse_explore_off">Pois päältä</string>
     <string name="fediverse_settings_intro">Lisää Tutki-välilehdelle Mastodon-palvelimen suosituimmat julkaisut ja aihetunnisteet. Tykkäykset, vastaukset ja seuraamiset tulevat edelleen sivustoltasi.</string>

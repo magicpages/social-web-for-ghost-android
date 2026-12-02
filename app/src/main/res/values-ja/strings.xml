@@ -646,6 +646,8 @@
     <string name="explore_fediverse_tag_empty">%2$s には #%1$s の公開投稿がまだありません。</string>
     <string name="settings_experimental">試験運用</string>
     <string name="settings_experimental_footer">変更または廃止される可能性があります。この端末のみに適用されます。</string>
+    <string name="settings_smart_crop">スマート画像トリミング</string>
+    <string name="settings_smart_crop_summary">記事のカバーやリンクのプレビューのように枠に合わせて切り取られる画像を、中央ではなく顔や目立つ部分を中心に表示します。画像の解析はこのデバイス上で行われます。</string>
     <string name="settings_fediverse_explore">Fediverse を探索</string>
     <string name="settings_fediverse_explore_off">オフ</string>
     <string name="fediverse_settings_intro">Mastodon サーバーでトレンドの投稿とハッシュタグを「探索」に追加します。いいね、返信、フォローは引き続きあなたのサイトから行われます。</string>

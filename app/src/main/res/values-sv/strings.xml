@@ -660,6 +660,8 @@
     <string name="explore_fediverse_tag_empty">Inga offentliga inlägg med #%1$s på %2$s än.</string>
     <string name="settings_experimental">Experimentellt</string>
     <string name="settings_experimental_footer">Kan ändras eller försvinna. Gäller bara på den här telefonen.</string>
+    <string name="settings_smart_crop">Smart bildbeskärning</string>
+    <string name="settings_smart_crop_summary">Bilder som beskärs för att passa, som artikelomslag och länkförhandsvisningar, centreras på ansikten eller på det som sticker ut, i stället för på mitten. Varje bild analyseras på den här enheten.</string>
     <string name="settings_fediverse_explore">Utforska fediversum</string>
     <string name="settings_fediverse_explore_off">Av</string>
     <string name="fediverse_settings_intro">Visar det som är populärt på en Mastodon-server under Utforska: inlägg och hashtaggar. Gillningar, svar och följningar kommer fortfarande från din webbplats.</string>

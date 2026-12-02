@@ -688,6 +688,8 @@
     <string name="explore_fediverse_tag_empty">Na %2$s zatím nejsou veřejné příspěvky s #%1$s.</string>
     <string name="settings_experimental">Experimentální</string>
     <string name="settings_experimental_footer">Může se změnit nebo zmizet. Platí jen v tomto telefonu.</string>
+    <string name="settings_smart_crop">Chytré ořezávání obrázků</string>
+    <string name="settings_smart_crop_summary">Obrázky oříznuté tak, aby se vešly, například obálky článků a náhledy odkazů, se centrují na obličeje nebo na to, co v nich vyniká, místo na jejich střed. Každý obrázek se analyzuje v tomto zařízení.</string>
     <string name="settings_fediverse_explore">Objevovat fediverse</string>
     <string name="settings_fediverse_explore_off">Vypnuto</string>
     <string name="fediverse_settings_intro">Přidá do Objevovat to, co je populární na serveru Mastodon: příspěvky a hashtagy. Lajky, odpovědi a sledování dál jdou z tvého webu.</string>

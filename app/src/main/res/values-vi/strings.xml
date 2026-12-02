@@ -646,6 +646,8 @@
     <string name="explore_fediverse_tag_empty">Chưa có bài viết công khai nào với #%1$s trên %2$s.</string>
     <string name="settings_experimental">Thử nghiệm</string>
     <string name="settings_experimental_footer">Có thể thay đổi hoặc bị gỡ bỏ. Chỉ trên điện thoại này.</string>
+    <string name="settings_smart_crop">Cắt ảnh thông minh</string>
+    <string name="settings_smart_crop_summary">Ảnh bị cắt cho vừa khung, như ảnh bìa bài viết và bản xem trước liên kết, được căn giữa theo khuôn mặt hoặc phần nổi bật nhất thay vì chính giữa. Mỗi ảnh được phân tích ngay trên thiết bị này.</string>
     <string name="settings_fediverse_explore">Khám phá Fediverse</string>
     <string name="settings_fediverse_explore_off">Tắt</string>
     <string name="fediverse_settings_intro">Thêm vào Khám phá những gì đang thịnh hành trên một máy chủ Mastodon: bài viết và hashtag. Lượt thích, trả lời và theo dõi vẫn đến từ trang của bạn.</string>
