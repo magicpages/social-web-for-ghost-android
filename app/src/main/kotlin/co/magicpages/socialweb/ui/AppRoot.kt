@@ -108,6 +108,7 @@ import co.magicpages.socialweb.ui.settings.NotificationSettingsScreen
 import co.magicpages.socialweb.ui.settings.SettingsScreen
 import co.magicpages.socialweb.ui.settings.HandleSettingsScreen
 import co.magicpages.socialweb.ui.settings.SiteSettingsScreen
+import co.magicpages.socialweb.ui.settings.TopicSettingsScreen
 import co.magicpages.socialweb.ui.settings.TranslationSettingsScreen
 import co.magicpages.socialweb.ui.thread.ThreadScreen
 import co.magicpages.socialweb.ui.translation.LocalPostTranslations
@@ -182,6 +183,10 @@ data object NotificationSettingsKey : NavKey
 /** The handle, custom domain, aliases and follower move of the signed-in site [accountId]. */
 @Serializable
 data class HandleKey(val accountId: String) : NavKey
+
+/** The order and visibility of the categories the signed-in site [accountId] shows in the Reader and Explore. */
+@Serializable
+data class CategoriesKey(val accountId: String) : NavKey
 
 /** The accounts and servers the signed-in site [accountId] has blocked, with a way to unblock each. */
 @Serializable
@@ -596,6 +601,7 @@ private fun SignedInNavigation(
                     SiteSettingsScreen(
                         accountId = key.accountId,
                         onBack = back,
+                        onOpenCategories = { push(CategoriesKey(key.accountId)) },
                         onOpenBlocked = { push(BlockedKey(key.accountId)) },
                         onOpenIdentity = { push(HandleKey(key.accountId)) },
                         onSignInAgain = { push(AddSiteKey(it)) },
@@ -605,6 +611,7 @@ private fun SignedInNavigation(
                         },
                     )
                 }
+                entry<CategoriesKey>(clazzContentKey = contentKey) { key -> TopicSettingsScreen(accountId = key.accountId, onBack = back) }
                 entry<HandleKey>(clazzContentKey = contentKey) { key ->
                     // Every section is saved on the site itself, so it reads the same as in Ghost Admin.
                     HandleSettingsScreen(accountId = key.accountId, onBack = back)

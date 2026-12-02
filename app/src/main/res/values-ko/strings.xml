@@ -422,6 +422,16 @@
     <string name="settings_safety">차단</string>
     <string name="settings_blocked">차단한 계정 및 서버</string>
     <string name="settings_blocked_summary">차단은 %1$s에만 적용돼요</string>
+    <string name="categories_title">카테고리</string>
+    <string name="settings_categories_count">%2$d개 중 %1$d개 표시</string>
+    <string name="settings_categories_summary">리더와 탐색</string>
+    <string name="settings_categories_footer">리더와 탐색에 보일 카테고리를 고르고 순서를 정하세요.</string>
+    <string name="categories_empty">이 사이트의 소셜 웹에는 카테고리가 없습니다.</string>
+    <string name="categories_explore_only">탐색에서만</string>
+    <string name="categories_footer">카테고리를 길게 누른 채 원하는 위치로 끌어 놓으세요. 이 휴대전화에 이 사이트용으로 저장됩니다.</string>
+    <string name="categories_reset">기본값으로 재설정</string>
+    <string name="categories_move_up">위로 이동</string>
+    <string name="categories_move_down">아래로 이동</string>
     <string name="settings_about">정보</string>
     <string name="settings_about_summary">버전, 개인정보 처리방침, 라이선스</string>
     <string name="about_version">버전 %1$s (%2$d)</string>

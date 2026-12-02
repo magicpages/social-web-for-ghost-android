@@ -27,6 +27,9 @@ import co.magicpages.socialweb.data.fediverse.FediverseExplore
 import co.magicpages.socialweb.data.fediverse.PublicServerException
 import co.magicpages.socialweb.data.fediverse.FediverseTrends
 import co.magicpages.socialweb.data.settings.AppSettings
+import co.magicpages.socialweb.data.settings.TopicChoice
+import co.magicpages.socialweb.data.settings.topicSiteKey
+import co.magicpages.socialweb.data.settings.visible
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.merge
 import co.magicpages.socialweb.data.account.AccountStore
@@ -399,7 +402,7 @@ class ExploreViewModel @Inject constructor(
      * The service's topics; empty until the first load, or when it fails, which leaves just "For you".
      * A failed reload keeps the topics already shown, but never those of another account.
      */
-    val topics: StateFlow<List<Topic>> = combine(active, topicRefreshes) { account, _ -> account }
+    private val allTopics: Flow<List<Topic>> = combine(active, topicRefreshes) { account, _ -> account }
         .mapLatest { account ->
             val loaded = try {
                 activityPub.topics(account.site, account.credential)
@@ -422,7 +425,14 @@ class ExploreViewModel @Inject constructor(
             }
         }
         .map { it?.second.orEmpty() }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** [allTopics] in the order the site chose in Settings, without the ones it switched off there. */
+    val topics: StateFlow<List<Topic>> = combine(allTopics, active, settings.topicChoices) { loaded, account, choices ->
+        val shown = loaded.visible(choices[topicSiteKey(account.site.siteUrl)] ?: TopicChoice())
+        // A topic switched off while its page is open can't stay selected with no chip to show it.
+        if (loaded.isNotEmpty() && _selected.value != null && shown.none { it.slug == _selected.value }) _selected.value = null
+        shown
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     // Each topic or account starts with an empty list that is loading: paging keeps the previous
     // generation's items until the new one's first refresh arrives, which would leave the old topic

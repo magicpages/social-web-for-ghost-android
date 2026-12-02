@@ -458,6 +458,16 @@
     <string name="settings_safety">Блокування</string>
     <string name="settings_blocked">Заблоковані облікові записи та сервери</string>
     <string name="settings_blocked_summary">Блокування діють лише для %1$s</string>
+    <string name="categories_title">Категорії</string>
+    <string name="settings_categories_count">Показано %1$d із %2$d</string>
+    <string name="settings_categories_summary">Читання та Огляд</string>
+    <string name="settings_categories_footer">Виберіть категорії в розділах «Читання» та «Огляд» і задайте їхній порядок.</string>
+    <string name="categories_empty">У соціальній мережі цього сайту немає категорій.</string>
+    <string name="categories_explore_only">Лише в «Огляді»</string>
+    <string name="categories_footer">Натисніть на категорію й утримуйте, потім перетягніть її на місце. Зберігається на цьому телефоні, для цього сайту.</string>
+    <string name="categories_reset">Скинути до типових</string>
+    <string name="categories_move_up">Перемістити вгору</string>
+    <string name="categories_move_down">Перемістити вниз</string>
     <string name="settings_about">Про застосунок</string>
     <string name="settings_about_summary">Версія, політика конфіденційності та ліцензії</string>
     <string name="about_version">Версія %1$s (%2$d)</string>

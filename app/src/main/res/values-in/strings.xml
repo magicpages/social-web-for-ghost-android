@@ -422,6 +422,16 @@
     <string name="settings_safety">Pemblokiran</string>
     <string name="settings_blocked">Akun dan server yang diblokir</string>
     <string name="settings_blocked_summary">Blokir hanya berlaku untuk %1$s</string>
+    <string name="categories_title">Kategori</string>
+    <string name="settings_categories_count">%1$d dari %2$d ditampilkan</string>
+    <string name="settings_categories_summary">Pembaca dan Jelajahi</string>
+    <string name="settings_categories_footer">Pilih dan urutkan kategori di Pembaca dan Jelajahi.</string>
+    <string name="categories_empty">Web sosial situs ini tidak mencantumkan kategori apa pun.</string>
+    <string name="categories_explore_only">Hanya di Jelajahi</string>
+    <string name="categories_footer">Tekan dan tahan kategori, lalu seret ke tempatnya. Disimpan di ponsel ini, untuk situs ini.</string>
+    <string name="categories_reset">Setel ulang ke default</string>
+    <string name="categories_move_up">Naikkan</string>
+    <string name="categories_move_down">Turunkan</string>
     <string name="settings_about">Tentang</string>
     <string name="settings_about_summary">Versi, kebijakan privasi, dan lisensi</string>
     <string name="about_version">Versi %1$s (%2$d)</string>

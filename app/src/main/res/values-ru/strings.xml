@@ -458,6 +458,16 @@
     <string name="settings_safety">Блокировка</string>
     <string name="settings_blocked">Заблокированные аккаунты и серверы</string>
     <string name="settings_blocked_summary">Блокировки действуют только для %1$s</string>
+    <string name="categories_title">Категории</string>
+    <string name="settings_categories_count">Показано %1$d из %2$d</string>
+    <string name="settings_categories_summary">Чтение и Обзор</string>
+    <string name="settings_categories_footer">Выберите категории в разделах «Чтение» и «Обзор» и задайте их порядок.</string>
+    <string name="categories_empty">В социальной сети этого сайта нет категорий.</string>
+    <string name="categories_explore_only">Только в «Обзоре»</string>
+    <string name="categories_footer">Нажмите на категорию и удерживайте, затем перетащите её на место. Сохраняется на этом телефоне, для этого сайта.</string>
+    <string name="categories_reset">Сбросить по умолчанию</string>
+    <string name="categories_move_up">Переместить вверх</string>
+    <string name="categories_move_down">Переместить вниз</string>
     <string name="settings_about">О приложении</string>
     <string name="settings_about_summary">Версия, политика конфиденциальности и лицензии</string>
     <string name="about_version">Версия %1$s (%2$d)</string>

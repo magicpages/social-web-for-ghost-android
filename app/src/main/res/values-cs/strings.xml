@@ -458,6 +458,16 @@
     <string name="settings_safety">Blokování</string>
     <string name="settings_blocked">Zablokované účty a servery</string>
     <string name="settings_blocked_summary">Blokace platí jen pro %1$s</string>
+    <string name="categories_title">Kategorie</string>
+    <string name="settings_categories_count">%1$d z %2$d zobrazeno</string>
+    <string name="settings_categories_summary">Čtečka a Objevovat</string>
+    <string name="settings_categories_footer">Vyberte a seřaďte kategorie ve Čtečce a v Objevování.</string>
+    <string name="categories_empty">Sociální web tohoto webu nenabízí žádné kategorie.</string>
+    <string name="categories_explore_only">Jen v Objevování</string>
+    <string name="categories_footer">Kategorii podržte a přetáhněte na místo. Uloženo v tomto telefonu pro tento web.</string>
+    <string name="categories_reset">Obnovit výchozí</string>
+    <string name="categories_move_up">Posunout nahoru</string>
+    <string name="categories_move_down">Posunout dolů</string>
     <string name="settings_about">O aplikaci</string>
     <string name="settings_about_summary">Verze, zásady ochrany soukromí a licence</string>
     <string name="about_version">Verze %1$s (%2$d)</string>

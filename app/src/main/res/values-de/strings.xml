@@ -434,6 +434,16 @@
     <string name="settings_safety">Blockieren</string>
     <string name="settings_blocked">Blockierte Konten und Server</string>
     <string name="settings_blocked_summary">Blockierungen gelten nur für %1$s</string>
+    <string name="categories_title">Kategorien</string>
+    <string name="settings_categories_count">%1$d von %2$d sichtbar</string>
+    <string name="settings_categories_summary">Reader und Entdecken</string>
+    <string name="settings_categories_footer">Wähle die Kategorien in Reader und Entdecken aus und bringe sie in Reihenfolge.</string>
+    <string name="categories_empty">Das Social Web dieser Website listet keine Kategorien auf.</string>
+    <string name="categories_explore_only">Nur in Entdecken</string>
+    <string name="categories_footer">Halte eine Kategorie gedrückt und ziehe sie an ihren Platz. Wird auf diesem Telefon gespeichert, für diese Website.</string>
+    <string name="categories_reset">Auf Standard zurücksetzen</string>
+    <string name="categories_move_up">Nach oben</string>
+    <string name="categories_move_down">Nach unten</string>
     <string name="settings_about">Über</string>
     <string name="settings_about_summary">Version, Datenschutzerklärung und Lizenzen</string>
     <string name="about_version">Version %1$s (%2$d)</string>

@@ -434,6 +434,16 @@
     <string name="settings_safety">Engelleme</string>
     <string name="settings_blocked">Engellenen hesaplar ve sunucular</string>
     <string name="settings_blocked_summary">Engeller yalnızca %1$s için geçerlidir</string>
+    <string name="categories_title">Kategoriler</string>
+    <string name="settings_categories_count">%2$d kategoriden %1$d tanesi gösteriliyor</string>
+    <string name="settings_categories_summary">Okuyucu ve Keşfet</string>
+    <string name="settings_categories_footer">Okuyucu ve Keşfet\'teki kategorileri seçin ve sıralayın.</string>
+    <string name="categories_empty">Bu sitenin sosyal ağı hiç kategori listelemiyor.</string>
+    <string name="categories_explore_only">Yalnızca Keşfet\'te</string>
+    <string name="categories_footer">Bir kategoriye basılı tutup yerine sürükleyin. Bu telefonda, bu site için saklanır.</string>
+    <string name="categories_reset">Varsayılana sıfırla</string>
+    <string name="categories_move_up">Yukarı taşı</string>
+    <string name="categories_move_down">Aşağı taşı</string>
     <string name="settings_about">Hakkında</string>
     <string name="settings_about_summary">Sürüm, gizlilik politikası ve lisanslar</string>
     <string name="about_version">Sürüm %1$s (%2$d)</string>

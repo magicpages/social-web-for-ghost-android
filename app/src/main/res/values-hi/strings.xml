@@ -434,6 +434,16 @@
     <string name="settings_safety">ब्लॉक करना</string>
     <string name="settings_blocked">ब्लॉक किए गए खाते और सर्वर</string>
     <string name="settings_blocked_summary">ब्लॉक केवल %1$s पर लागू होते हैं</string>
+    <string name="categories_title">श्रेणियाँ</string>
+    <string name="settings_categories_count">%2$d में से %1$d दिख रही हैं</string>
+    <string name="settings_categories_summary">रीडर और एक्सप्लोर</string>
+    <string name="settings_categories_footer">रीडर और एक्सप्लोर में दिखने वाली श्रेणियाँ चुनें और उनका क्रम तय करें।</string>
+    <string name="categories_empty">इस साइट का सोशल वेब कोई श्रेणी नहीं दिखाता।</string>
+    <string name="categories_explore_only">सिर्फ़ एक्सप्लोर में</string>
+    <string name="categories_footer">किसी श्रेणी को दबाकर रखें और उसे सही जगह पर खींचें। इस फ़ोन पर, इस साइट के लिए सहेजा जाता है।</string>
+    <string name="categories_reset">डिफ़ॉल्ट पर रीसेट करें</string>
+    <string name="categories_move_up">ऊपर ले जाएँ</string>
+    <string name="categories_move_down">नीचे ले जाएँ</string>
     <string name="settings_about">के बारे में</string>
     <string name="settings_about_summary">वर्शन, गोपनीयता नीति और लाइसेंस</string>
     <string name="about_version">वर्शन %1$s (%2$d)</string>
