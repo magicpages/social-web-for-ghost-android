@@ -69,6 +69,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import co.magicpages.socialweb.R
 import co.magicpages.socialweb.data.account.AccountStore
+import co.magicpages.socialweb.data.activitypub.ActivityPubClient
 import co.magicpages.socialweb.data.activitypub.SocialWebException
 import co.magicpages.socialweb.data.activitypub.Topic
 import co.magicpages.socialweb.data.curator.CuratorDesk
@@ -78,6 +79,7 @@ import co.magicpages.socialweb.data.settings.AccountColors
 import co.magicpages.socialweb.data.settings.AppSettings
 import co.magicpages.socialweb.data.settings.ColorSource
 import co.magicpages.socialweb.data.settings.parseHexColor
+import co.magicpages.socialweb.data.settings.topicSiteKey
 import co.magicpages.socialweb.ui.components.AppIcons
 import co.magicpages.socialweb.ui.components.HandleText
 import co.magicpages.socialweb.ui.curator.CuratorTopicsDialog
@@ -112,6 +114,7 @@ class SiteSettingsViewModel @AssistedInject constructor(
     private val settings: AppSettings,
     private val desk: CuratorDesk,
     private val accounts: AccountStore,
+    private val activityPub: ActivityPubClient,
 ) : ViewModel() {
     @AssistedFactory
     interface Factory {
@@ -128,6 +131,19 @@ class SiteSettingsViewModel @AssistedInject constructor(
     /** What the site's writer said they write about, for the curator desk in the Reader; empty if they haven't. */
     val chosenTopics: StateFlow<List<Topic>> = desk.state(accountId).map { it.topics }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
+    private val serviceTopics = MutableStateFlow<List<Topic>?>(null)
+
+    /** How many of the site's categories the Reader and Explore show, and how many there are; null until they are known. */
+    val categoryCount: StateFlow<Pair<Int, Int>?> = combine(serviceTopics, settings.topicChoices, accounts.accounts) { topics, choices, all ->
+        val account = all.firstOrNull { it.id == accountId }
+        if (topics == null || account == null) {
+            null
+        } else {
+            val hidden = choices[topicSiteKey(account.site.siteUrl)]?.hidden.orEmpty()
+            topics.count { it.slug !in hidden } to topics.size
+        }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
     private val _topicChoices = MutableStateFlow<List<Topic>>(emptyList())
 
     /**
@@ -137,6 +153,17 @@ class SiteSettingsViewModel @AssistedInject constructor(
     val topicChoices: StateFlow<List<Topic>> = _topicChoices.asStateFlow()
 
     init {
+        viewModelScope.launch {
+            val account = accounts.signedIn(accountId) ?: return@launch
+            // The count is a nicety: a failure leaves the row without one, and the screen behind it says why.
+            serviceTopics.value = try {
+                activityPub.topics(account.site, account.credential)
+            } catch (_: SocialWebException) {
+                null
+            } catch (_: GhostException) {
+                null
+            }
+        }
         viewModelScope.launch {
             // Without the desk there is nothing to choose topics for, and the setting stays out.
             if (!CuratorDeskEnabled) return@launch
@@ -166,6 +193,7 @@ class SiteSettingsViewModel @AssistedInject constructor(
 fun SiteSettingsScreen(
     accountId: String,
     onBack: () -> Unit,
+    onOpenCategories: () -> Unit,
     onOpenBlocked: () -> Unit,
     onOpenIdentity: () -> Unit,
     onSignInAgain: (siteUrl: String) -> Unit,
@@ -175,6 +203,7 @@ fun SiteSettingsScreen(
     val site by viewModel.colors.collectAsStateWithLifecycle()
     val chosenTopics by viewModel.chosenTopics.collectAsStateWithLifecycle()
     val topicChoices by viewModel.topicChoices.collectAsStateWithLifecycle()
+    val categoryCount by viewModel.categoryCount.collectAsStateWithLifecycle()
     var choosingTopics by rememberSaveable { mutableStateOf(false) }
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var confirmingRemove by rememberSaveable { mutableStateOf(false) }
@@ -234,6 +263,19 @@ fun SiteSettingsScreen(
                 SectionTitle(R.string.settings_colors, Modifier.padding(top = 16.dp))
                 ColorChoices(ui, viewModel::setColors)
                 Explainer(stringResource(R.string.settings_colors_explainer, ui.siteTitle))
+
+                val categorySummary = categoryCount?.let { (shown, total) -> stringResource(R.string.settings_categories_count, shown, total) }
+                    ?: stringResource(R.string.settings_categories_summary)
+                LinkRow(
+                    title = stringResource(R.string.categories_title),
+                    status = categorySummary,
+                    onClick = onOpenCategories,
+                    index = 0,
+                    count = 1,
+                    icon = AppIcons.Explore,
+                    modifier = Modifier.padding(top = 16.dp),
+                )
+                Explainer(stringResource(R.string.settings_categories_footer))
 
                 SectionTitle(R.string.settings_safety, Modifier.padding(top = 16.dp))
                 LinkRow(

@@ -425,6 +425,16 @@
     <string name="settings_safety">屏蔽</string>
     <string name="settings_blocked">已屏蔽的账号和服务器</string>
     <string name="settings_blocked_summary">屏蔽仅适用于 %1$s</string>
+    <string name="categories_title">分类</string>
+    <string name="settings_categories_count">显示 %1$d / %2$d</string>
+    <string name="settings_categories_summary">阅读器和探索</string>
+    <string name="settings_categories_footer">选择阅读器和探索中的分类并调整顺序。</string>
+    <string name="categories_empty">此站点的社交网络没有列出任何分类。</string>
+    <string name="categories_explore_only">仅用于探索</string>
+    <string name="categories_footer">长按分类，然后拖动到合适位置。保存在这部手机上，仅用于此站点。</string>
+    <string name="categories_reset">恢复默认</string>
+    <string name="categories_move_up">上移</string>
+    <string name="categories_move_down">下移</string>
     <string name="settings_about">关于</string>
     <string name="settings_about_summary">版本、隐私政策和许可证</string>
     <string name="about_version">版本 %1$s (%2$d)</string>

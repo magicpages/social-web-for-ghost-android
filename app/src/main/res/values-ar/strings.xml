@@ -485,6 +485,16 @@
     <string name="settings_safety">الحظر</string>
     <string name="settings_blocked">الحسابات والخوادم المحظورة</string>
     <string name="settings_blocked_summary">يسري الحظر على %1$s فقط</string>
+    <string name="categories_title">الفئات</string>
+    <string name="settings_categories_count">%1$d من %2$d ظاهرة</string>
+    <string name="settings_categories_summary">القارئ واستكشاف</string>
+    <string name="settings_categories_footer">اختر الفئات في القارئ واستكشاف ورتّبها.</string>
+    <string name="categories_empty">لا يعرض الويب الاجتماعي لهذا الموقع أي فئات.</string>
+    <string name="categories_explore_only">في استكشاف فقط</string>
+    <string name="categories_footer">اضغط مطولًا على فئة ثم اسحبها إلى مكانها. يُحفظ على هذا الهاتف لهذا الموقع.</string>
+    <string name="categories_reset">إعادة الضبط إلى الافتراضي</string>
+    <string name="categories_move_up">نقل لأعلى</string>
+    <string name="categories_move_down">نقل لأسفل</string>
     <string name="settings_about">حول</string>
     <string name="settings_about_summary">الإصدار وسياسة الخصوصية والتراخيص</string>
     <string name="about_version">الإصدار %1$s (%2$d)</string>

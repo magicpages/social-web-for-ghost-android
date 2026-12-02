@@ -437,6 +437,16 @@
     <string name="settings_safety">Estäminen</string>
     <string name="settings_blocked">Estetyt tilit ja palvelimet</string>
     <string name="settings_blocked_summary">Estot koskevat vain kohdetta %1$s</string>
+    <string name="categories_title">Kategoriat</string>
+    <string name="settings_categories_count">%1$d/%2$d näkyvissä</string>
+    <string name="settings_categories_summary">Lukija ja Tutki</string>
+    <string name="settings_categories_footer">Valitse ja järjestä Lukijan ja Tutki-näkymän kategoriat.</string>
+    <string name="categories_empty">Tämän sivuston sosiaalinen verkko ei listaa yhtään kategoriaa.</string>
+    <string name="categories_explore_only">Vain Tutki-näkymässä</string>
+    <string name="categories_footer">Paina kategoriaa pitkään ja vedä se paikalleen. Tallennetaan tähän puhelimeen tätä sivustoa varten.</string>
+    <string name="categories_reset">Palauta oletukset</string>
+    <string name="categories_move_up">Siirrä ylös</string>
+    <string name="categories_move_down">Siirrä alas</string>
     <string name="settings_about">Tietoja</string>
     <string name="settings_about_summary">Versio, tietosuojakäytäntö ja lisenssit</string>
     <string name="about_version">Versio %1$s (%2$d)</string>

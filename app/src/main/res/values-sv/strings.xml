@@ -437,6 +437,16 @@
     <string name="settings_safety">Blockering</string>
     <string name="settings_blocked">Blockerade konton och servrar</string>
     <string name="settings_blocked_summary">Blockeringar gäller bara för %1$s</string>
+    <string name="categories_title">Kategorier</string>
+    <string name="settings_categories_count">%1$d av %2$d visas</string>
+    <string name="settings_categories_summary">Läsare och Utforska</string>
+    <string name="settings_categories_footer">Välj och ordna kategorierna i Läsare och Utforska.</string>
+    <string name="categories_empty">Den här webbplatsens sociala webb listar inga kategorier.</string>
+    <string name="categories_explore_only">Bara i Utforska</string>
+    <string name="categories_footer">Tryck och håll på en kategori och dra den på plats. Sparas på den här telefonen, för den här webbplatsen.</string>
+    <string name="categories_reset">Återställ till standard</string>
+    <string name="categories_move_up">Flytta upp</string>
+    <string name="categories_move_down">Flytta ned</string>
     <string name="settings_about">Om</string>
     <string name="settings_about_summary">Version, integritetspolicy och licenser</string>
     <string name="about_version">Version %1$s (%2$d)</string>

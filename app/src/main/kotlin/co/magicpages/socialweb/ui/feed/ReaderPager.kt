@@ -59,6 +59,9 @@ import co.magicpages.socialweb.data.activitypub.Topic
 import co.magicpages.socialweb.data.curator.TopTopicSlug
 import co.magicpages.socialweb.data.ghost.GhostException
 import co.magicpages.socialweb.data.settings.AppSettings
+import co.magicpages.socialweb.data.settings.TopicChoice
+import co.magicpages.socialweb.data.settings.topicSiteKey
+import co.magicpages.socialweb.data.settings.visible
 import co.magicpages.socialweb.ui.components.AppIcons
 import co.magicpages.socialweb.ui.explore.TopicChip
 import co.magicpages.socialweb.ui.posts.MaxContentWidth
@@ -93,11 +96,11 @@ class ReaderTopicsViewModel @Inject constructor(
     @Volatile private var failed = false
 
     /**
-     * The service's topics but "Top", in its order; empty until they have loaded, and when they can't
+     * The service's topics but "Top"; empty until they have loaded, and when they can't
      * be, which leaves the Reader with its timeline alone. A failed reload keeps the topics already
      * shown. Kept while the Reader is out of sight, so coming back doesn't slide it to the timeline.
      */
-    val topics: StateFlow<List<Topic>> = accounts.account
+    private val loadedTopics: StateFlow<List<Topic>> = accounts.account
         .filterNotNull()
         .distinctUntilChangedBy { it.site to it.credential }
         .flatMapLatest { account ->
@@ -117,6 +120,11 @@ class ReaderTopicsViewModel @Inject constructor(
         }
         .map { loaded -> loaded.filter { it.slug != TopTopicSlug } }
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+
+    /** [loadedTopics] in the order the account's site chose in Settings, without the ones it switched off there. */
+    val topics: StateFlow<List<Topic>> = combine(loadedTopics, accounts.account.filterNotNull(), settings.topicChoices) { loaded, account, choices ->
+        loaded.visible(choices[topicSiteKey(account.site.siteUrl)] ?: TopicChoice())
+    }.stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
 
     private val activeId: StateFlow<String?> = accounts.activeId.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
@@ -138,7 +146,7 @@ class ReaderTopicsViewModel @Inject constructor(
 
 /**
  * The Reader's lists as pages that slide sideways under chips: the timeline of followed accounts
- * first, then one page for each topic the account pinned, in the service's order. The chip of the page
+ * first, then one page for each topic the account pinned, in the order chosen in the site's settings. The chip of the page
  * shown is the selected one, and picking a chip slides to its page; the last chip opens the choice of
  * topics. [page] draws one page: its topic (null for the timeline), whether it is the page shown, and
  * a callback for when its list has loaded.

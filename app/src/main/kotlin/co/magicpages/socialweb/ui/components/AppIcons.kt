@@ -433,6 +433,10 @@ object AppIcons {
         symbol("TrendingUp", "m136-240-56-56 296-298 160 160 208-206H640v-80h240v240h-80v-104L536-320 376-480 136-240Z", autoMirror = true)
     }
 
+    val DragHandle: ImageVector by lazy {
+        symbol("DragHandle", "M160-360v-80h640v80H160Zm0-160v-80h640v80H160Z")
+    }
+
     val ChevronRight: ImageVector by lazy {
         symbol("ChevronRight", "M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z", autoMirror = true)
     }

@@ -449,6 +449,16 @@
     <string name="settings_safety">Bloqueos</string>
     <string name="settings_blocked">Cuentas y servidores bloqueados</string>
     <string name="settings_blocked_summary">Los bloqueos solo se aplican a %1$s</string>
+    <string name="categories_title">Categorías</string>
+    <string name="settings_categories_count">%1$d de %2$d visibles</string>
+    <string name="settings_categories_summary">Lector y Explorar</string>
+    <string name="settings_categories_footer">Elige y ordena las categorías del Lector y de Explorar.</string>
+    <string name="categories_empty">La web social de este sitio no muestra ninguna categoría.</string>
+    <string name="categories_explore_only">Solo en Explorar</string>
+    <string name="categories_footer">Mantén pulsada una categoría y arrástrala a su sitio. Se guarda en este teléfono, para este sitio.</string>
+    <string name="categories_reset">Restablecer valores predeterminados</string>
+    <string name="categories_move_up">Subir</string>
+    <string name="categories_move_down">Bajar</string>
     <string name="settings_about">Acerca de</string>
     <string name="settings_about_summary">Versión, política de privacidad y licencias</string>
     <string name="about_version">Versión %1$s (%2$d)</string>

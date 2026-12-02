@@ -437,6 +437,16 @@
     <string name="settings_safety">Blokkering</string>
     <string name="settings_blocked">Blokkerte kontoer og tjenere</string>
     <string name="settings_blocked_summary">Blokkeringer gjelder bare for %1$s</string>
+    <string name="categories_title">Kategorier</string>
+    <string name="settings_categories_count">%1$d av %2$d vist</string>
+    <string name="settings_categories_summary">Leser og Utforsk</string>
+    <string name="settings_categories_footer">Velg og sorter kategoriene i Leser og Utforsk.</string>
+    <string name="categories_empty">Dette nettstedets sosiale nett har ingen kategorier.</string>
+    <string name="categories_explore_only">Bare i Utforsk</string>
+    <string name="categories_footer">Trykk og hold på en kategori, og dra den på plass. Lagres på denne telefonen, for dette nettstedet.</string>
+    <string name="categories_reset">Tilbakestill til standard</string>
+    <string name="categories_move_up">Flytt opp</string>
+    <string name="categories_move_down">Flytt ned</string>
     <string name="settings_about">Om</string>
     <string name="settings_about_summary">Versjon, personvernerklæring og lisenser</string>
     <string name="about_version">Versjon %1$s (%2$d)</string>

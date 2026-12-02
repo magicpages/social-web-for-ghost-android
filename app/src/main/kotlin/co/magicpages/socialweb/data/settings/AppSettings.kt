@@ -93,6 +93,58 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
             key.removePrefix(KeyPinnedTopics) to prefs.getStringSet(key, null)?.toSet().orEmpty()
         }
 
+    private val _topicChoices = MutableStateFlow(readTopicChoices())
+
+    /**
+     * How each site's categories are ordered and which are hidden, by [topicSiteKey]. A site that isn't listed
+     * has Ghost's own order with every category shown. Kept on this device only. Pins stay as they are: a hidden
+     * category is not shown, pinned or not, and comes back with its pin when it is switched on again.
+     */
+    val topicChoices: StateFlow<Map<String, TopicChoice>> = _topicChoices.asStateFlow()
+
+    fun setTopicHidden(siteKey: String, slug: String, hidden: Boolean) {
+        val current = _topicChoices.value[siteKey] ?: TopicChoice()
+        saveTopicChoice(siteKey, current.copy(hidden = if (hidden) current.hidden + slug else current.hidden - slug))
+    }
+
+    /** Saves the order the categories were put in, as slugs. */
+    fun setTopicOrder(siteKey: String, order: List<String>) {
+        saveTopicChoice(siteKey, (_topicChoices.value[siteKey] ?: TopicChoice()).copy(order = order))
+    }
+
+    /** Back to Ghost's order with every category shown. */
+    fun resetTopics(siteKey: String) = saveTopicChoice(siteKey, TopicChoice())
+
+    private fun saveTopicChoice(siteKey: String, choice: TopicChoice) {
+        prefs.edit {
+            if (choice.isDefault) {
+                remove(KeyTopicOrder + siteKey)
+                remove(KeyTopicHidden + siteKey)
+            } else {
+                // Slugs are URL-safe, so a line break can't be in one.
+                putString(KeyTopicOrder + siteKey, choice.order.joinToString("\n"))
+                putStringSet(KeyTopicHidden + siteKey, choice.hidden)
+            }
+        }
+        _topicChoices.value = if (choice.isDefault) _topicChoices.value - siteKey else _topicChoices.value + (siteKey to choice)
+    }
+
+    private fun readTopicChoices(): Map<String, TopicChoice> {
+        val sites = prefs.all.keys.mapNotNull {
+            when {
+                it.startsWith(KeyTopicOrder) -> it.removePrefix(KeyTopicOrder)
+                it.startsWith(KeyTopicHidden) -> it.removePrefix(KeyTopicHidden)
+                else -> null
+            }
+        }.toSet()
+        return sites.associateWith { site ->
+            TopicChoice(
+                order = prefs.getString(KeyTopicOrder + site, null)?.split('\n')?.filter { it.isNotEmpty() }.orEmpty(),
+                hidden = prefs.getStringSet(KeyTopicHidden + site, null)?.toSet().orEmpty(),
+            )
+        }
+    }
+
     private val _feedFilter = MutableStateFlow(FeedFilter(prefs.getBoolean(KeyHideReposts, false), readMutedWords()))
 
     /** What the Notes and Reader feeds leave out. Device-wide: it applies to every account. */
@@ -209,6 +261,8 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
         private const val KeyMutedWords = "feed_muted_words"
         private const val KeyFeedPosition = "feed_position:"
         private const val KeyPinnedTopics = "pinned_topics:"
+        private const val KeyTopicOrder = "topic_order:"
+        private const val KeyTopicHidden = "topic_hidden:"
         private const val KeyReaderBackground = "reader_background"
         private const val KeyReaderFont = "reader_font"
         private const val KeyReaderTextSize = "reader_text_size"

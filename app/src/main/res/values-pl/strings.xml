@@ -461,6 +461,16 @@
     <string name="settings_safety">Blokowanie</string>
     <string name="settings_blocked">Zablokowane konta i serwery</string>
     <string name="settings_blocked_summary">Blokady dotyczą tylko %1$s</string>
+    <string name="categories_title">Kategorie</string>
+    <string name="settings_categories_count">Widoczne: %1$d z %2$d</string>
+    <string name="settings_categories_summary">Czytnik i Odkrywaj</string>
+    <string name="settings_categories_footer">Wybierz kategorie w Czytniku i w Odkrywaj oraz ustaw ich kolejność.</string>
+    <string name="categories_empty">Sieć społecznościowa tej witryny nie ma żadnych kategorii.</string>
+    <string name="categories_explore_only">Tylko w Odkrywaj</string>
+    <string name="categories_footer">Przytrzymaj kategorię i przeciągnij ją na miejsce. Zapisane na tym telefonie, dla tej witryny.</string>
+    <string name="categories_reset">Przywróć domyślne</string>
+    <string name="categories_move_up">Przesuń w górę</string>
+    <string name="categories_move_down">Przesuń w dół</string>
     <string name="settings_about">O aplikacji</string>
     <string name="settings_about_summary">Wersja, polityka prywatności i licencje</string>
     <string name="about_version">Wersja %1$s (%2$d)</string>

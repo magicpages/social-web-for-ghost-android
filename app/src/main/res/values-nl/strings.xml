@@ -437,6 +437,16 @@
     <string name="settings_safety">Blokkeren</string>
     <string name="settings_blocked">Geblokkeerde accounts en servers</string>
     <string name="settings_blocked_summary">Blokkades gelden alleen voor %1$s</string>
+    <string name="categories_title">Categorieën</string>
+    <string name="settings_categories_count">%1$d van %2$d getoond</string>
+    <string name="settings_categories_summary">Lezer en Verkennen</string>
+    <string name="settings_categories_footer">Kies en orden de categorieën in Lezer en Verkennen.</string>
+    <string name="categories_empty">Het sociale web van deze site toont geen categorieën.</string>
+    <string name="categories_explore_only">Alleen in Verkennen</string>
+    <string name="categories_footer">Houd een categorie ingedrukt en sleep hem op zijn plek. Opgeslagen op deze telefoon, voor deze site.</string>
+    <string name="categories_reset">Standaardinstellingen herstellen</string>
+    <string name="categories_move_up">Omhoog</string>
+    <string name="categories_move_down">Omlaag</string>
     <string name="settings_about">Over</string>
     <string name="settings_about_summary">Versie, privacybeleid en licenties</string>
     <string name="about_version">Versie %1$s (%2$d)</string>
