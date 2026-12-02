@@ -226,6 +226,7 @@
         <item quantity="other">새 알림 %1$d개</item>
     </plurals>
     <string name="notification_reply_text">내 답글: %1$s</string>
+    <string name="notification_you">나</string>
 
     <string name="settings_title">설정</string>
     <string name="settings_notifications">알림</string>

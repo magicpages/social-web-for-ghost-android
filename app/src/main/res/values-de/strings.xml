@@ -233,6 +233,7 @@
         <item quantity="other">%1$d neue Benachrichtigungen</item>
     </plurals>
     <string name="notification_reply_text">Deine Antwort: %1$s</string>
+    <string name="notification_you">Du</string>
 
     <string name="settings_title">Einstellungen</string>
     <string name="settings_notifications">Benachrichtigungen</string>

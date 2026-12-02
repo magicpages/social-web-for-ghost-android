@@ -54,7 +54,7 @@ class DemoNotificationReceiver : BroadcastReceiver() {
                 val account = accounts.account.first() ?: return@launch
                 val page = client.notifications(account.site, account.credential)
                 val withButtons = page.notifications.filter { it.type == Notification.Type.Reply || it.type == Notification.Type.Mention }
-                announcer.announce(account, withButtons)
+                announcer.announce(account, withButtons, accounts.accounts.first().size)
             } catch (_: GhostException) {
                 // Debug helper: nothing to show without the demo data.
             } catch (_: SocialWebException) {

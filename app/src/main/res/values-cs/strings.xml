@@ -247,6 +247,7 @@
         <item quantity="other">%1$d nových oznámení</item>
     </plurals>
     <string name="notification_reply_text">Vaše odpověď: %1$s</string>
+    <string name="notification_you">Vy</string>
 
     <string name="settings_title">Nastavení</string>
     <string name="settings_notifications">Oznámení</string>
