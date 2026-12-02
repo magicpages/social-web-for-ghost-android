@@ -71,6 +71,7 @@ class SettingsViewModel @Inject constructor(
     val announcedTypes: StateFlow<Set<Notification.Type>> = settings.announcedTypes
     val feedFilter: StateFlow<FeedFilter> = settings.feedFilter
     val fediverseExplore: StateFlow<FediverseExplore> = settings.fediverseExplore
+    val smartCrop: StateFlow<Boolean> = settings.smartCrop
 
     /** The language posts are translated into, as a BCP 47 tag; null for the app's language. */
     val translationTarget: StateFlow<String?> = translation.target
@@ -87,6 +88,8 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun setAutoplayVideos(enabled: Boolean) = settings.setAutoplayVideos(enabled)
+
+    fun setSmartCrop(enabled: Boolean) = settings.setSmartCrop(enabled)
 }
 
 /** Settings, with the feed filters laid over it when opened from its row: they have no screen of their own to navigate to. */
@@ -143,6 +146,7 @@ private fun SettingsContent(
     val target by viewModel.translationTarget.collectAsStateWithLifecycle()
     val automatic by viewModel.translatesAutomatically.collectAsStateWithLifecycle()
     val fediverse by viewModel.fediverseExplore.collectAsStateWithLifecycle()
+    val smartCrop by viewModel.smartCrop.collectAsStateWithLifecycle()
     LifecycleResumeEffect(viewModel) {
         viewModel.refreshNotificationsAllowed()
         onPauseOrDispose {}
@@ -247,8 +251,17 @@ private fun SettingsContent(
                     },
                     onClick = onOpenFediverse,
                     index = 0,
-                    count = 1,
+                    count = 2,
                     icon = AppIcons.Public,
+                )
+                SwitchRow(
+                    title = stringResource(R.string.settings_smart_crop),
+                    summary = stringResource(R.string.settings_smart_crop_summary),
+                    checked = smartCrop,
+                    onCheckedChange = viewModel::setSmartCrop,
+                    index = 1,
+                    count = 2,
+                    icon = AppIcons.Crop,
                 )
                 Explainer(stringResource(R.string.settings_experimental_footer))
 

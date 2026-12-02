@@ -647,6 +647,8 @@
     <string name="explore_fediverse_tag_empty">Noch keine öffentlichen Beiträge mit #%1$s auf %2$s.</string>
     <string name="settings_experimental">Experimentell</string>
     <string name="settings_experimental_footer">Kann sich ändern oder wieder verschwinden. Gilt nur auf diesem Handy.</string>
+    <string name="settings_smart_crop">Intelligenter Bildzuschnitt</string>
+    <string name="settings_smart_crop_summary">Bilder, die zugeschnitten werden, etwa Artikelcover und Linkvorschauen, werden auf Gesichter oder auf das Auffälligste im Bild zentriert statt auf ihre Mitte. Jedes Bild wird auf diesem Gerät analysiert.</string>
     <string name="settings_fediverse_explore">Fediverse entdecken</string>
     <string name="settings_fediverse_explore_off">Aus</string>
     <string name="fediverse_settings_intro">Zeigt unter „Entdecken“, was auf einem Mastodon-Server im Trend ist: Beiträge und Hashtags. Likes, Antworten und Folgen laufen weiter über deine Website.</string>

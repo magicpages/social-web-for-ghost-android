@@ -36,7 +36,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalDensity
@@ -57,8 +56,8 @@ import co.magicpages.socialweb.data.activitypub.Post
 import co.magicpages.socialweb.ui.components.Avatar
 import co.magicpages.socialweb.ui.components.EmojiText
 import co.magicpages.socialweb.ui.components.emojiSourceId
+import co.magicpages.socialweb.ui.media.CropImage
 import co.magicpages.socialweb.ui.theme.Gutter
-import coil3.compose.AsyncImage
 
 /** The Reader's articles laid out, and how tall its prominent cards are. */
 @Immutable
@@ -307,10 +306,9 @@ internal fun Cover(post: Post, modifier: Modifier) {
     val hidden = !post.contentWarning.isNullOrBlank() || (post.sensitive && !LocalShowSensitiveMedia.current)
     Box(modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest)) {
         if (hidden && Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return@Box
-        AsyncImage(
+        CropImage(
             model = post.featureImageUrl,
             contentDescription = null,
-            contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize().then(if (hidden) Modifier.blur(32.dp) else Modifier),
         )
     }

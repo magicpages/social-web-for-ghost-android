@@ -189,6 +189,19 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
         _fediverseExplore.value = _fediverseExplore.value.copy(server = server)
     }
 
+    private val _smartCrop = MutableStateFlow(prefs.getBoolean(KeySmartCrop, false))
+
+    /**
+     * Experimental: images cropped to fill a frame (covers, link cards, images in a grid) are centered on their faces or on
+     * what draws the eye instead of their middle (`FocalPoints`). Off until switched on. Device-wide.
+     */
+    val smartCrop: StateFlow<Boolean> = _smartCrop.asStateFlow()
+
+    fun setSmartCrop(enabled: Boolean) {
+        prefs.edit { putBoolean(KeySmartCrop, enabled) }
+        _smartCrop.value = enabled
+    }
+
     private fun readAccountColors(): Map<String, AccountColors> =
         prefs.all.keys.filter { it.startsWith(KeyColorSource) }.associate { key ->
             val id = key.removePrefix(KeyColorSource)
@@ -215,5 +228,6 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
         private const val KeyReaderHiddenSites = "reader_hidden_sites"
         private const val KeyFediverseEnabled = "fediverse_explore"
         private const val KeyFediverseServer = "fediverse_explore_server"
+        private const val KeySmartCrop = "smart_crop"
     }
 }

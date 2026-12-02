@@ -703,6 +703,8 @@
     <string name="explore_fediverse_tag_empty">لا توجد منشورات عامة بالوسم #%1$s على %2$s بعد.</string>
     <string name="settings_experimental">تجريبي</string>
     <string name="settings_experimental_footer">قد تتغير هذه الميزات أو تختفي. وهي على هذا الهاتف فقط.</string>
+    <string name="settings_smart_crop">القص الذكي للصور</string>
+    <string name="settings_smart_crop_summary">الصور التي تُقص لتناسب الإطار، مثل أغلفة المقالات ومعاينات الروابط، تتمركز حول الوجوه أو حول أبرز ما فيها بدلاً من منتصفها. يجري فحص كل صورة على هذا الجهاز.</string>
     <string name="settings_fediverse_explore">استكشاف الفديفرس</string>
     <string name="settings_fediverse_explore_off">متوقف</string>
     <string name="fediverse_settings_intro">يضيف إلى «استكشاف» ما هو رائج على خادم ماستودون: منشورات ووسوم. الإعجابات والردود والمتابعات تبقى من موقعك.</string>

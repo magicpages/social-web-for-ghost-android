@@ -661,6 +661,8 @@
     <string name="explore_fediverse_tag_empty">Ancora nessun post pubblico con #%1$s su %2$s.</string>
     <string name="settings_experimental">Sperimentale</string>
     <string name="settings_experimental_footer">Potrebbero cambiare o sparire. Solo su questo telefono.</string>
+    <string name="settings_smart_crop">Ritaglio intelligente delle immagini</string>
+    <string name="settings_smart_crop_summary">Le immagini ritagliate per adattarsi, come le copertine degli articoli e le anteprime dei link, sono centrate sui volti o su ciò che risalta di più, invece che sul loro centro. Ogni immagine viene analizzata su questo dispositivo.</string>
     <string name="settings_fediverse_explore">Esplora il fediverso</string>
     <string name="settings_fediverse_explore_off">Disattivato</string>
     <string name="fediverse_settings_intro">Aggiunge a Esplora ciò che è di tendenza su un server Mastodon: post e hashtag. Mi piace, risposte e follow partono sempre dal tuo sito.</string>

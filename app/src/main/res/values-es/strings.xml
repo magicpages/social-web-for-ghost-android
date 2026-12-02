@@ -661,6 +661,8 @@
     <string name="explore_fediverse_tag_empty">Aún no hay publicaciones públicas con #%1$s en %2$s.</string>
     <string name="settings_experimental">Experimental</string>
     <string name="settings_experimental_footer">Pueden cambiar o desaparecer. Solo en este teléfono.</string>
+    <string name="settings_smart_crop">Recorte inteligente de imágenes</string>
+    <string name="settings_smart_crop_summary">Las imágenes que se recortan para encajar, como las portadas de artículos y las vistas previas de enlaces, se centran en las caras o en lo que más destaca en ellas, en vez de en su centro. Cada imagen se analiza en este dispositivo.</string>
     <string name="settings_fediverse_explore">Explorar el fediverso</string>
     <string name="settings_fediverse_explore_off">Desactivado</string>
     <string name="fediverse_settings_intro">Añade a Explorar lo que es tendencia en un servidor de Mastodon: publicaciones y etiquetas. Los me gusta, respuestas y seguimientos siguen saliendo de tu sitio.</string>

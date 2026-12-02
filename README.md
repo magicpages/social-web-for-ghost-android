@@ -18,6 +18,7 @@ The app is built by [Magic Pages](https://www.magicpages.co). It's an independen
 - **Your profile:** edit your name, username, bio, picture and cover image. Share any profile as a QR code, a link or a picture card.
 - **Notifications:** likes, reposts, replies, mentions and new followers, grouped. The app checks for new ones in the background with WorkManager about every 15 minutes; there is no push server.
 - **Translation** of notes and articles on the device, with Firefox's translation engine and language models.
+- **Smart image cropping** (experimental, off by default): article covers, link previews and images in a grid are centered on faces, or on what stands out, instead of their middle. Faces come from Android's own face detector and everything else from a small contrast check, both on the device. Settings, Experimental.
 - **Bluesky:** share your site on Bluesky through Bridgy Fed, like Ghost's own setting. Choose whether media marked as sensitive shows without a tap.
 - **Several sites** in one app, plus member sign-in to read a site's members-only posts.
 - **Moderation:** block accounts or whole servers, report posts and people.

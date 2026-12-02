@@ -88,6 +88,7 @@ import co.magicpages.socialweb.R
 import co.magicpages.socialweb.data.activitypub.Author
 import co.magicpages.socialweb.data.activitypub.Post
 import co.magicpages.socialweb.data.activitypub.GhostAuthor
+import co.magicpages.socialweb.data.media.FocalPoints
 import co.magicpages.socialweb.ui.browser.PortalPage
 import co.magicpages.socialweb.ui.browser.openPortal
 import co.magicpages.socialweb.ui.components.AppIcons
@@ -97,6 +98,7 @@ import co.magicpages.socialweb.ui.components.emojiSourceId
 import co.magicpages.socialweb.ui.components.HtmlText
 import co.magicpages.socialweb.ui.components.LocalImageViewer
 import co.magicpages.socialweb.ui.components.ViewerImage
+import co.magicpages.socialweb.ui.media.CropImage
 import co.magicpages.socialweb.ui.posts.MaxContentWidth
 import co.magicpages.socialweb.ui.posts.articleWriters
 import co.magicpages.socialweb.ui.posts.displayName
@@ -177,10 +179,11 @@ private fun ArticleHeader(post: Post, dek: String?, onOpenProfile: (Author) -> U
     ) {
         post.featureImageUrl?.takeIf { it.isNotBlank() }?.let { url ->
             val viewer = LocalImageViewer.current
-            AsyncImage(
+            // The reader view's cover waits less for its focal point than other images: a slow one mustn't hold up the article.
+            CropImage(
                 model = url,
                 contentDescription = stringResource(R.string.image_cover),
-                contentScale = ContentScale.Crop,
+                waitingAtMost = FocalPoints.ReaderCoverWait,
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(16f / 9f)
@@ -569,10 +572,9 @@ private fun BookmarkCard(block: ArticleBlock.Bookmark, compact: Boolean) {
         if (compact) {
             Column {
                 if (thumbnail != null) {
-                    AsyncImage(
+                    CropImage(
                         model = thumbnail,
                         contentDescription = null,
-                        contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .fillMaxWidth()
                             .aspectRatio(BookmarkThumbnailRatio)
@@ -585,10 +587,9 @@ private fun BookmarkCard(block: ArticleBlock.Bookmark, compact: Boolean) {
             Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 BookmarkText(block, Modifier.weight(1f))
                 if (thumbnail != null) {
-                    AsyncImage(
+                    CropImage(
                         model = thumbnail,
                         contentDescription = null,
-                        contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .size(88.dp)
                             .clip(MaterialTheme.shapes.medium)

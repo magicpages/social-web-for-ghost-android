@@ -655,6 +655,8 @@
     <string name="explore_fediverse_tag_empty">No public posts with #%1$s on %2$s yet.</string>
     <string name="settings_experimental">Experimental</string>
     <string name="settings_experimental_footer">These might change or go away. They\'re only on this phone.</string>
+    <string name="settings_smart_crop">Smart image cropping</string>
+    <string name="settings_smart_crop_summary">Images cropped to fit, like article covers and link previews, are centered on faces or on what stands out in them, instead of on their middle. Each image is looked at on this device.</string>
     <string name="settings_fediverse_explore">Fediverse explore</string>
     <string name="settings_fediverse_explore_off">Off</string>
     <string name="fediverse_settings_intro">Adds what\'s trending on a Mastodon server to Explore: posts and hashtags. Likes, replies and follows still come from your site.</string>

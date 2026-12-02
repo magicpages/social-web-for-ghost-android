@@ -98,6 +98,7 @@ import co.magicpages.socialweb.ui.components.LocalImageViewer
 import co.magicpages.socialweb.ui.components.LinkPreviewCard
 import co.magicpages.socialweb.ui.components.SheetAction
 import co.magicpages.socialweb.ui.components.ViewerImage
+import co.magicpages.socialweb.ui.media.CropImage
 import co.magicpages.socialweb.ui.media.InlineVideo
 import co.magicpages.socialweb.ui.media.VideoSource
 import co.magicpages.socialweb.ui.media.videos
@@ -571,10 +572,9 @@ private fun ArticleBodyContent(post: Post) {
     post.featureImageUrl?.takeIf { it.isNotBlank() }?.let { url ->
         // The image opens full screen; the rest of the card opens the article.
         val viewer = LocalImageViewer.current
-        AsyncImage(
+        CropImage(
             model = url,
             contentDescription = stringResource(R.string.image_cover),
-            contentScale = ContentScale.Crop,
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(16f / 9f)
@@ -739,29 +739,31 @@ private fun Images(images: List<Attachment>) {
     val shown = images.take(4)
     val shape = MaterialTheme.shapes.large
     if (shown.size == 1) {
-        PostImage(shown[0], Modifier.fillMaxWidth().aspectRatio(4f / 3f).clip(shape)) { open(0) }
+        PostImage(shown[0], Modifier.fillMaxWidth().aspectRatio(4f / 3f).clip(shape), crop = false) { open(0) }
         return
     }
     Column(Modifier.clip(shape), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         shown.chunked(2).forEachIndexed { rowIndex, row ->
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                row.forEachIndexed { i, image -> PostImage(image, Modifier.weight(1f).aspectRatio(1f)) { open(rowIndex * 2 + i) } }
+                row.forEachIndexed { i, image -> PostImage(image, Modifier.weight(1f).aspectRatio(1f), crop = true) { open(rowIndex * 2 + i) } }
                 if (row.size == 1) Box(Modifier.weight(1f))
             }
         }
     }
 }
 
+/** [crop]: centered on its focal point with Smart image cropping on, for images in a grid; a single image is left alone, as on iOS. */
 @Composable
-private fun PostImage(image: Attachment, modifier: Modifier, onClick: () -> Unit) {
-    AsyncImage(
-        model = image.url,
-        contentDescription = image.name?.takeIf { it.isNotBlank() },
-        contentScale = ContentScale.Crop,
-        modifier = modifier
-            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
-            .clickable(onClickLabel = stringResource(R.string.image_view), role = Role.Image, onClick = onClick),
-    )
+private fun PostImage(image: Attachment, modifier: Modifier, crop: Boolean, onClick: () -> Unit) {
+    val framed = modifier
+        .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+        .clickable(onClickLabel = stringResource(R.string.image_view), role = Role.Image, onClick = onClick)
+    val description = image.name?.takeIf { it.isNotBlank() }
+    if (crop) {
+        CropImage(model = image.url, contentDescription = description, modifier = framed)
+    } else {
+        AsyncImage(model = image.url, contentDescription = description, contentScale = ContentScale.Crop, modifier = framed)
+    }
 }
 
 /**

@@ -76,7 +76,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.core.view.WindowCompat
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalUriHandler
@@ -95,7 +94,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
-import coil3.compose.AsyncImage
 import co.magicpages.socialweb.R
 import co.magicpages.socialweb.data.activitypub.Author
 import co.magicpages.socialweb.data.activitypub.FollowList
@@ -118,6 +116,7 @@ import co.magicpages.socialweb.ui.components.HtmlText
 import co.magicpages.socialweb.ui.components.LocalImageViewer
 import co.magicpages.socialweb.ui.components.SheetAction
 import co.magicpages.socialweb.ui.components.ViewerImage
+import co.magicpages.socialweb.ui.media.CropImage
 import co.magicpages.socialweb.ui.components.errorMessage
 import co.magicpages.socialweb.ui.posts.CollectMessages
 import co.magicpages.socialweb.ui.posts.FeedItem
@@ -564,10 +563,9 @@ private fun Banner(url: String?, scrimHeight: Dp, modifier: Modifier, onOpen: (S
     )
     Box(modifier.background(gradient)) {
         if (!url.isNullOrBlank()) {
-            AsyncImage(
+            CropImage(
                 model = url,
                 contentDescription = stringResource(R.string.image_banner),
-                contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxSize()
                     .clickable(onClickLabel = stringResource(R.string.image_view), role = Role.Image) { onOpen(url) },

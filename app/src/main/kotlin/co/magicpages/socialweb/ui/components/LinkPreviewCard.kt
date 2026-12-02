@@ -22,7 +22,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -31,7 +30,7 @@ import co.magicpages.socialweb.R
 import co.magicpages.socialweb.data.linkpreview.LinkPreview
 import co.magicpages.socialweb.data.linkpreview.firstLinkIn
 import co.magicpages.socialweb.data.linkpreview.LinkPreviews
-import coil3.compose.AsyncImage
+import co.magicpages.socialweb.ui.media.CropImage
 import kotlinx.coroutines.delay
 
 /** Provided once signed in; null in previews, where links get no card. */
@@ -64,10 +63,9 @@ private fun LinkPreviewContent(preview: LinkPreview, url: String, modifier: Modi
     Box(modifier.fillMaxWidth()) {
         OutlinedCard(onClick = { uriHandler.openUri(url) }, modifier = Modifier.fillMaxWidth()) {
             if (showImage) {
-                AsyncImage(
+                CropImage(
                     model = preview.imageUrl,
                     contentDescription = null,
-                    contentScale = ContentScale.Crop,
                     onError = { imageFailed = true },
                     modifier = Modifier
                         .fillMaxWidth()

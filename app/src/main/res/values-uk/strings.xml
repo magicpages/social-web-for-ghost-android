@@ -675,6 +675,8 @@
     <string name="explore_fediverse_tag_empty">На %2$s ще немає публічних дописів з #%1$s.</string>
     <string name="settings_experimental">Експериментальне</string>
     <string name="settings_experimental_footer">Може змінитися або зникнути. Лише на цьому телефоні.</string>
+    <string name="settings_smart_crop">Розумне обрізання зображень</string>
+    <string name="settings_smart_crop_summary">Зображення, які обрізаються під рамку, як-от обкладинки статей і попередній перегляд посилань, центруються за обличчями або за найпомітнішим, а не за серединою. Кожне зображення аналізується на цьому пристрої.</string>
     <string name="settings_fediverse_explore">Огляд федиверсу</string>
     <string name="settings_fediverse_explore_off">Вимкнено</string>
     <string name="fediverse_settings_intro">Додає до «Огляду» популярне на сервері Mastodon: дописи й хештеги. Вподобання, відповіді та підписки й далі йдуть від вашого сайту.</string>

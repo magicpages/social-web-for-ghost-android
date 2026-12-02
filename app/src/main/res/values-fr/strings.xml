@@ -661,6 +661,8 @@
     <string name="explore_fediverse_tag_empty">Pas encore de publications publiques avec #%1$s sur %2$s.</string>
     <string name="settings_experimental">Expérimental</string>
     <string name="settings_experimental_footer">Ces fonctions peuvent changer ou disparaître. Uniquement sur ce téléphone.</string>
+    <string name="settings_smart_crop">Recadrage intelligent des images</string>
+    <string name="settings_smart_crop_summary">Les images recadrées pour tenir dans leur cadre, comme les couvertures d\'articles et les aperçus de liens, sont centrées sur les visages ou sur ce qui ressort le plus, plutôt que sur leur milieu. Chaque image est analysée sur cet appareil.</string>
     <string name="settings_fediverse_explore">Explorer le fédivers</string>
     <string name="settings_fediverse_explore_off">Désactivé</string>
     <string name="fediverse_settings_intro">Ajoute à Explorer ce qui est en tendance sur un serveur Mastodon : publications et hashtags. Les j\'aime, réponses et abonnements passent toujours par ton site.</string>

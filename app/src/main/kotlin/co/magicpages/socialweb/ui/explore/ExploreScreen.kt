@@ -103,6 +103,7 @@ import co.magicpages.socialweb.ui.components.errorMessage
 import co.magicpages.socialweb.ui.components.bioHtml
 import co.magicpages.socialweb.ui.components.parsePostHtml
 import co.magicpages.socialweb.ui.components.scrollToTop
+import co.magicpages.socialweb.ui.media.CropImage
 import co.magicpages.socialweb.ui.posts.CollectMessages
 import co.magicpages.socialweb.ui.posts.MaxContentWidth
 import co.magicpages.socialweb.ui.posts.displayName
@@ -126,7 +127,6 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.semantics.heading
@@ -140,7 +140,6 @@ import co.magicpages.socialweb.data.fediverse.TrendingTag
 import co.magicpages.socialweb.ui.posts.FeedItem
 import co.magicpages.socialweb.ui.settings.FediverseServerPicker
 import co.magicpages.socialweb.ui.settings.fediverseServerLabel
-import coil3.compose.AsyncImage
 import java.net.URI
 import java.net.URISyntaxException
 import java.net.URLDecoder
@@ -872,10 +871,9 @@ private fun StoryCard(link: TrendingLink) {
     var imageFailed by remember(link.imageUrl) { mutableStateOf(false) }
     OutlinedCard(onClick = { uriHandler.openUri(link.url) }, modifier = Modifier.width(StoryCardWidth)) {
         if (link.imageUrl != null && !imageFailed) {
-            AsyncImage(
+            CropImage(
                 model = link.imageUrl,
                 contentDescription = null,
-                contentScale = ContentScale.Crop,
                 onError = { imageFailed = true },
                 modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(MaterialTheme.colorScheme.surfaceContainerHighest),
             )
