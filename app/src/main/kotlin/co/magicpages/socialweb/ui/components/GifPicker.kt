@@ -63,6 +63,7 @@ import co.magicpages.socialweb.data.gif.Gifs
 import co.magicpages.socialweb.data.gif.KlipyConfig
 import co.magicpages.socialweb.data.gif.KlipyException
 import co.magicpages.socialweb.data.gif.KlipyGif
+import co.magicpages.socialweb.ui.media.rememberFeedImageRequest
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -211,7 +212,8 @@ private fun GifCell(gif: KlipyGif, downloading: Boolean, enabled: Boolean, onCli
             .clickable(enabled = enabled, onClick = onClick),
     ) {
         AsyncImage(
-            model = gif.preview.url,
+            // Previews move unless animations are removed; Battery Saver and Data Saver don't hold back a picker the person opened.
+            model = rememberFeedImageRequest(gif.preview.url, role = null, pausesWhenSaving = false),
             contentDescription = gif.title.ifEmpty { "GIF" },
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),

@@ -48,6 +48,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.toIntSize
 import co.magicpages.socialweb.R
+import co.magicpages.socialweb.data.media.animationsOn
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -147,9 +148,6 @@ private fun rememberAnimationsEnabled(): Boolean {
     }
     return enabled
 }
-
-private fun animationsOn(resolver: android.content.ContentResolver): Boolean =
-    Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
 
 /**
  * The strands of the mark's three ribbons, flowing. Everything that does not depend on time is

@@ -247,6 +247,7 @@
     <string name="settings_open_notification_settings">Avaa ilmoitusasetukset</string>
     <string name="settings_autoplay_videos">Toista videot automaattisesti</string>
     <string name="settings_autoplay_videos_summary">Toista videot ilman ääntä, kun ne ovat näytöllä.</string>
+    <string name="settings_autoplay_videos_saver">Virransäästössä ja Datan säästössä videot ja animoidut kuvat eivät toistu itsestään, ja Mastodon-kuvat latautuvat pienempinä, kunnes avaat ne. Animaatioiden poistaminen järjestelmäasetuksista pysäyttää ne myös.</string>
     <string name="settings_colors">Värit</string>
     <string name="settings_colors_explainer">Sovelluksen värit, kun olet kirjautunut sivustolle %1$s. Jokainen sivustosi säilyttää omansa.</string>
     <string name="settings_colors_site">Sivuston korostusväri</string>

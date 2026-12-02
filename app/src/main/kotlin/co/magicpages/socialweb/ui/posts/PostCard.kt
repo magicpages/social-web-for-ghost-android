@@ -86,6 +86,7 @@ import co.magicpages.socialweb.data.activitypub.Author
 import co.magicpages.socialweb.data.activitypub.Post
 import co.magicpages.socialweb.data.activitypub.SocialWebException
 import co.magicpages.socialweb.data.ghost.GhostException
+import co.magicpages.socialweb.data.media.ImageRole
 import co.magicpages.socialweb.ui.components.AppIcons
 import co.magicpages.socialweb.ui.components.browserUriHandler
 import co.magicpages.socialweb.ui.components.Avatar
@@ -100,6 +101,7 @@ import co.magicpages.socialweb.ui.components.SheetAction
 import co.magicpages.socialweb.ui.components.ViewerImage
 import co.magicpages.socialweb.ui.media.InlineVideo
 import co.magicpages.socialweb.ui.media.VideoSource
+import co.magicpages.socialweb.ui.media.rememberFeedImageRequest
 import co.magicpages.socialweb.ui.media.videos
 import co.magicpages.socialweb.ui.media.videoFrame
 import co.magicpages.socialweb.ui.quote.LocalQuotePost
@@ -572,7 +574,7 @@ private fun ArticleBodyContent(post: Post) {
         // The image opens full screen; the rest of the card opens the article.
         val viewer = LocalImageViewer.current
         AsyncImage(
-            model = url,
+            model = rememberFeedImageRequest(url, ImageRole.Cover),
             contentDescription = stringResource(R.string.image_cover),
             contentScale = ContentScale.Crop,
             modifier = Modifier
@@ -739,13 +741,13 @@ private fun Images(images: List<Attachment>) {
     val shown = images.take(4)
     val shape = MaterialTheme.shapes.large
     if (shown.size == 1) {
-        PostImage(shown[0], Modifier.fillMaxWidth().aspectRatio(4f / 3f).clip(shape)) { open(0) }
+        PostImage(shown[0], ImageRole.Single, Modifier.fillMaxWidth().aspectRatio(4f / 3f).clip(shape)) { open(0) }
         return
     }
     Column(Modifier.clip(shape), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         shown.chunked(2).forEachIndexed { rowIndex, row ->
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                row.forEachIndexed { i, image -> PostImage(image, Modifier.weight(1f).aspectRatio(1f)) { open(rowIndex * 2 + i) } }
+                row.forEachIndexed { i, image -> PostImage(image, ImageRole.Grid, Modifier.weight(1f).aspectRatio(1f)) { open(rowIndex * 2 + i) } }
                 if (row.size == 1) Box(Modifier.weight(1f))
             }
         }
@@ -753,9 +755,9 @@ private fun Images(images: List<Attachment>) {
 }
 
 @Composable
-private fun PostImage(image: Attachment, modifier: Modifier, onClick: () -> Unit) {
+private fun PostImage(image: Attachment, role: ImageRole, modifier: Modifier, onClick: () -> Unit) {
     AsyncImage(
-        model = image.url,
+        model = rememberFeedImageRequest(image.url, role),
         contentDescription = image.name?.takeIf { it.isNotBlank() },
         contentScale = ContentScale.Crop,
         modifier = modifier

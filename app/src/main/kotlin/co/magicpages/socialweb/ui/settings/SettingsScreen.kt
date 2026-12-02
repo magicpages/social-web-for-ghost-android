@@ -227,7 +227,7 @@ private fun SettingsContent(
                     )
                     SwitchRow(
                         title = stringResource(R.string.settings_autoplay_videos),
-                        summary = stringResource(R.string.settings_autoplay_videos_summary),
+                        summary = stringResource(R.string.settings_autoplay_videos_summary) + "\n" + stringResource(R.string.settings_autoplay_videos_saver),
                         checked = autoplay,
                         onCheckedChange = viewModel::setAutoplayVideos,
                         index = 3,

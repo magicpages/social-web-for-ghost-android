@@ -62,10 +62,9 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowCompat
 import co.magicpages.socialweb.R
+import co.magicpages.socialweb.ui.media.rememberFeedImageRequest
 import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePainter
-import coil3.compose.LocalPlatformContext
-import coil3.request.ImageRequest
 import coil3.size.Precision
 import coil3.size.Size as CoilSize
 
@@ -275,10 +274,10 @@ private fun ZoomableImage(image: ViewerImage, isCurrent: Boolean, onZoomedChange
         contentAlignment = Alignment.Center,
     ) {
         // Decoded at twice the screen size (never above the original) so zooming in stays sharp.
-        val context = LocalPlatformContext.current
-        val request = remember(image.url, size) {
-            ImageRequest.Builder(context)
-                .data(image.url)
+        // Full screen shows the original; only removed animations hold a GIF still here.
+        val base = rememberFeedImageRequest(image.url, role = null, pausesWhenSaving = false)
+        val request = remember(base, size) {
+            base.newBuilder()
                 .size(CoilSize(size.width.coerceAtLeast(1) * 2, size.height.coerceAtLeast(1) * 2))
                 .precision(Precision.INEXACT)
                 .build()

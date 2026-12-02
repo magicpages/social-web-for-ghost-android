@@ -30,6 +30,8 @@ import co.magicpages.socialweb.data.account.AccountStore
 import co.magicpages.socialweb.data.activitypub.ActivityPubClient
 import co.magicpages.socialweb.data.ghost.parseFediPubLink
 import co.magicpages.socialweb.data.media.LocalImages
+import co.magicpages.socialweb.data.media.LocalSaverState
+import co.magicpages.socialweb.data.media.MediaSaver
 import co.magicpages.socialweb.data.settings.ThemeColors
 import co.magicpages.socialweb.ui.AppRoot
 import co.magicpages.socialweb.ui.OpenLinkRequests
@@ -56,6 +58,7 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var videoPlayback: VideoPlayback
     @Inject lateinit var themeColors: ThemeColors
     @Inject lateinit var localImages: LocalImages
+    @Inject lateinit var mediaSaver: MediaSaver
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -73,7 +76,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             val uriHandler = remember { CustomTabsUriHandler(this) }
             val seed by themeColors.seed.collectAsStateWithLifecycle()
-            CompositionLocalProvider(LocalUriHandler provides uriHandler, LocalVideoPlayback provides videoPlayback) {
+            val saverState by mediaSaver.state.collectAsStateWithLifecycle()
+            CompositionLocalProvider(
+                LocalUriHandler provides uriHandler,
+                LocalVideoPlayback provides videoPlayback,
+                LocalSaverState provides saverState,
+            ) {
                 SocialWebTheme(seed) {
                     // The full-screen video covers the app (also in picture-in-picture, where it is all that shows) without leaving its navigation state.
                     Box(Modifier.fillMaxSize()) {

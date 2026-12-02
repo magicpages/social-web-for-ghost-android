@@ -30,4 +30,27 @@ class FittedSizeTest {
             assertTrue("$width x $height", fittedWidth.toLong() * fittedHeight <= budget)
         }
     }
+
+    @Test
+    fun `an upload comes down to 2000 pixels on its long side`() {
+        val budget = 2000L * 2000
+        // A 12 MP phone photo, either way up, lands on 2000 exactly.
+        assertEquals(2000 to 1500, fittedSize(4000, 3000, budget, 2000))
+        assertEquals(1500 to 2000, fittedSize(3000, 4000, budget, 2000))
+        // Already within the edge: untouched.
+        assertEquals(2000 to 1000, fittedSize(2000, 1000, budget, 2000))
+        assertEquals(1200 to 800, fittedSize(1200, 800, budget, 2000))
+    }
+
+    @Test
+    fun `a panorama is held to the edge and not shrunk to the area budget`() {
+        val (width, height) = fittedSize(12_000, 1_000, 2000L * 2000, 2000)
+
+        assertEquals(2000 to 166, width to height)
+    }
+
+    @Test
+    fun `a very thin upload keeps at least a pixel on its short side`() {
+        assertEquals(2000 to 1, fittedSize(40_000, 1, 2000L * 2000, 2000))
+    }
 }

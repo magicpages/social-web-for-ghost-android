@@ -247,6 +247,7 @@
     <string name="settings_open_notification_settings">सूचना सेटिंग खोलें</string>
     <string name="settings_autoplay_videos">वीडियो अपने आप चलाएँ</string>
     <string name="settings_autoplay_videos_summary">वीडियो स्क्रीन पर दिखते समय बिना आवाज़ के चलाएँ।</string>
+    <string name="settings_autoplay_videos_saver">बैटरी सेवर और डेटा सेवर में वीडियो और एनिमेटेड तस्वीरें अपने आप नहीं चलतीं, और Mastodon की तस्वीरें आपके खोलने तक छोटे आकार में लोड होती हैं। सिस्टम सेटिंग में एनिमेशन हटाने से भी ये रुक जाती हैं।</string>
     <string name="settings_colors">रंग</string>
     <string name="settings_colors_explainer">ऐप के रंग, जब आप %1$s में साइन इन हों। आपकी हर साइट के अपने रंग रहते हैं।</string>
     <string name="settings_colors_site">साइट का एक्सेंट रंग</string>

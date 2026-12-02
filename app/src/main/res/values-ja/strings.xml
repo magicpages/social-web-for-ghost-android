@@ -240,6 +240,7 @@
     <string name="settings_open_notification_settings">通知設定を開く</string>
     <string name="settings_autoplay_videos">動画を自動再生</string>
     <string name="settings_autoplay_videos_summary">画面に表示されている間、音を出さずに動画を再生します。</string>
+    <string name="settings_autoplay_videos_saver">バッテリーセーバーとデータセーバーでは、動画とアニメーション画像は自動で再生されず、Mastodon の画像は開くまで小さいサイズで読み込まれます。システム設定でアニメーションを削除した場合も止まります。</string>
     <string name="settings_colors">カラー</string>
     <string name="settings_colors_explainer">%1$s にログインしている間のアプリの色です。サイトごとに別々に保存されます。</string>
     <string name="settings_colors_site">サイトのアクセントカラー</string>

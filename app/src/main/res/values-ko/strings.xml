@@ -240,6 +240,7 @@
     <string name="settings_open_notification_settings">알림 설정 열기</string>
     <string name="settings_autoplay_videos">동영상 자동 재생</string>
     <string name="settings_autoplay_videos_summary">화면에 보이는 동안 소리 없이 동영상을 재생해요.</string>
+    <string name="settings_autoplay_videos_saver">절전 모드와 데이터 절약 모드에서는 동영상과 움직이는 이미지가 저절로 재생되지 않고, Mastodon 이미지는 열기 전까지 작게 불러옵니다. 시스템 설정에서 애니메이션을 제거해도 멈춥니다.</string>
     <string name="settings_colors">색상</string>
     <string name="settings_colors_explainer">%1$s에 로그인한 동안 앱에 적용되는 색상이에요. 사이트마다 따로 저장돼요.</string>
     <string name="settings_colors_site">사이트 강조 색상</string>

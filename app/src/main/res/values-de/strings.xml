@@ -247,6 +247,7 @@
     <string name="settings_open_notification_settings">Benachrichtigungseinstellungen öffnen</string>
     <string name="settings_autoplay_videos">Videos automatisch abspielen</string>
     <string name="settings_autoplay_videos_summary">Videos ohne Ton abspielen, solange sie auf dem Bildschirm zu sehen sind.</string>
+    <string name="settings_autoplay_videos_saver">Im Energiesparmodus und im Datensparmodus laufen Videos und animierte Bilder nicht von selbst, und Mastodon-Bilder laden kleiner, bis du sie öffnest. Auch das Entfernen von Animationen in den Systemeinstellungen hält sie an.</string>
     <string name="settings_colors">Farben</string>
     <string name="settings_colors_explainer">Die Farben der App, solange du bei %1$s angemeldet bist. Jede deiner Websites behält ihre eigenen.</string>
     <string name="settings_colors_site">Akzentfarbe der Website</string>

@@ -261,6 +261,7 @@
     <string name="settings_open_notification_settings">Відкрити налаштування сповіщень</string>
     <string name="settings_autoplay_videos">Автовідтворення відео</string>
     <string name="settings_autoplay_videos_summary">Відтворювати відео без звуку, поки вони на екрані.</string>
+    <string name="settings_autoplay_videos_saver">У режимі енергозбереження й за заощадження трафіку відео та анімовані зображення не відтворюються самі, а зображення Mastodon завантажуються меншими, доки ви їх не відкриєте. Вимкнення анімації в налаштуваннях системи теж зупиняє їх.</string>
     <string name="settings_colors">Кольори</string>
     <string name="settings_colors_explainer">Кольори застосунку, поки ви ввійшли на сайт %1$s. Кожен ваш сайт має свої.</string>
     <string name="settings_colors_site">Акцентний колір сайту</string>

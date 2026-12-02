@@ -240,6 +240,7 @@
     <string name="settings_open_notification_settings">Mở cài đặt thông báo</string>
     <string name="settings_autoplay_videos">Tự động phát video</string>
     <string name="settings_autoplay_videos_summary">Phát video không có âm thanh khi video hiện trên màn hình.</string>
+    <string name="settings_autoplay_videos_saver">Khi bật Trình tiết kiệm pin và Trình tiết kiệm dữ liệu, video và ảnh động không tự phát, còn ảnh Mastodon được tải ở kích thước nhỏ cho đến khi bạn mở chúng. Gỡ bỏ hiệu ứng động trong cài đặt hệ thống cũng làm chúng dừng lại.</string>
     <string name="settings_colors">Màu sắc</string>
     <string name="settings_colors_explainer">Màu sắc của ứng dụng khi bạn đăng nhập vào %1$s. Mỗi trang của bạn giữ màu riêng.</string>
     <string name="settings_colors_site">Màu nhấn của trang</string>
