@@ -96,6 +96,7 @@ import co.magicpages.socialweb.ui.posts.ExternalPostLink
 import co.magicpages.socialweb.ui.posts.FeedItem
 import co.magicpages.socialweb.ui.posts.FocusedPost
 import co.magicpages.socialweb.ui.posts.MaxContentWidth
+import co.magicpages.socialweb.ui.posts.PrefetchAround
 import co.magicpages.socialweb.ui.posts.PostCallbacks
 import co.magicpages.socialweb.ui.posts.ReplyEditorHost
 import co.magicpages.socialweb.ui.posts.PostRow
@@ -350,6 +351,7 @@ private fun LazyListScope.thread(
         }
     }
     itemsIndexed(content.ancestors, key = { _, it -> "a:" + it.post.id }, contentType = { _, _ -> "row" }) { index, item ->
+        PrefetchAround(index, content.timeline)
         PostRow(item, callbacks, column, connectAbove = index > 0 || content.hasEarlier, connectBelow = true, showContext = false)
     }
     val article = content.article
@@ -386,6 +388,7 @@ private fun LazyListScope.thread(
         }
     } else {
         item(key = "focused:" + content.post.post.id, contentType = "focused") {
+            PrefetchAround(content.ancestors.size, content.timeline)
             FocusedPost(content.post, callbacks, connectAbove = content.ancestors.isNotEmpty(), modifier = column)
         }
     }
@@ -403,10 +406,14 @@ private fun LazyListScope.thread(
     }
 
     // Each reply with its follow-ups is one block, set off from the post and the next block by a divider.
+    var firstOfGroup = content.ancestors.size + 1
     content.replies.forEach { group ->
         val rows = listOf(group.reply) + group.followUps
+        val groupStart = firstOfGroup
+        firstOfGroup += rows.size
         rows.forEachIndexed { index, item ->
             item(key = "r:" + group.reply.post.id + ":" + item.post.id, contentType = "row") {
+                PrefetchAround(groupStart + index, content.timeline)
                 Column(column) {
                     if (index == 0) HorizontalDivider()
                     PostRow(item, callbacks, connectAbove = index > 0, connectBelow = index < rows.lastIndex, showContext = false)

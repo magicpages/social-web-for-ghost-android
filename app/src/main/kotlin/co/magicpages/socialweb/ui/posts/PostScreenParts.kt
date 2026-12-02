@@ -68,6 +68,8 @@ fun LazyListScope.feedItems(
         },
     ) { index ->
         val item = posts[index] ?: return@items
+        // Rows around this one load their media now, before they scroll in.
+        PrefetchAround(index, posts)
         val block = if (reader != null && ReaderLayout.isMagazineArticle(item)) {
             // Drawn with the post its pair starts at; an empty item keeps this post's place in the list.
             if (item.post.id in reader.magazine.absorbed) return@items
