@@ -131,7 +131,7 @@ fun InlineVideo(source: VideoSource, modifier: Modifier = Modifier) {
 }
 
 /** Files can show a frame read from them; playlists can't be read in part. */
-private val VideoSource.readsFrame get() = posterUrl == null && !isHls
+internal val VideoSource.readsFrame get() = posterUrl == null && !isHls
 
 /** How much of the layout shows in the window, in steps of a twentieth so scrolling doesn't make every pixel an event. */
 private fun LayoutCoordinates.visibleFraction(): Float {

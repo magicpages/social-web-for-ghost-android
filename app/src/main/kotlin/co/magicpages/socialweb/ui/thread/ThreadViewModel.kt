@@ -82,6 +82,9 @@ data class ThreadContent(
     /** The ids of the direct replies in [replies] that only the post's home server reported; they come after the site's own. */
     val fromOrigin: Set<String> = emptySet(),
 ) {
+    /** Every post of the thread in the order it is drawn, for loading media ahead of the scroll. */
+    val timeline: List<FeedItem> = ancestors + post + replies.flatMap { listOf(it.reply) + it.followUps }
+
     fun with(overrides: Map<String, Interactions>) = copy(
         ancestors = ancestors.map { it.with(overrides) },
         post = post.with(overrides),

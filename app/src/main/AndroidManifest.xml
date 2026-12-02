@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Tells Wi-Fi from a metered network, where Data Saver applies, so images load smaller and media stays still there. -->
+    <!-- Tells metered from unmetered networks: Data Saver applies only on metered ones, where images load smaller, media stays still and nothing is loaded ahead of the scroll. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Android 13+: asked once from the notifications tab, so background checks can announce new notifications. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />

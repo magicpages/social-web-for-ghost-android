@@ -97,6 +97,8 @@ import co.magicpages.socialweb.ui.feed.NoteComposerScope
 import co.magicpages.socialweb.ui.quote.SharedContentRequests
 import co.magicpages.socialweb.ui.posts.LinkedPosts
 import co.magicpages.socialweb.ui.posts.LocalLinkedPosts
+import co.magicpages.socialweb.ui.posts.LocalMediaPrefetcher
+import co.magicpages.socialweb.ui.posts.MediaPrefetcher
 import co.magicpages.socialweb.ui.posts.LocalShowSensitiveMedia
 import co.magicpages.socialweb.ui.profile.FollowsScreen
 import co.magicpages.socialweb.ui.profile.ProfileScreen
@@ -244,6 +246,8 @@ class AppViewModel @Inject constructor(
     val moderation: Moderation,
     /** Link cards in posts and the composer, through [LocalLinkPreviews]. */
     val linkPreviews: LinkPreviews,
+    /** Loads the media of rows about to scroll in, through [LocalMediaPrefetcher]. */
+    val mediaPrefetcher: MediaPrefetcher,
     /** GIF search in composers, through [LocalGifs]. */
     val gifs: Gifs,
     /** Whether sensitive media shows without a tap, through [LocalShowSensitiveMedia]. */
@@ -350,6 +354,7 @@ fun AppRoot(viewModel: AppViewModel = hiltViewModel()) {
             LocalMentionDirectory provides viewModel.mentionDirectory,
             LocalModeration provides viewModel.moderation,
             LocalLinkPreviews provides viewModel.linkPreviews,
+            LocalMediaPrefetcher provides viewModel.mediaPrefetcher,
             LocalGifs provides viewModel.gifs,
             LocalShowSensitiveMedia provides (showSensitiveMedia == true),
         ) {
