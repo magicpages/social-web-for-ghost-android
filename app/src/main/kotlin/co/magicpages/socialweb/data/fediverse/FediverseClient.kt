@@ -55,6 +55,30 @@ class PublicServerException(val server: String, val status: Int) : Exception("HT
 }
 
 /**
+ * The server every hashtag timeline falls back to: the largest one, which hears from most of the fediverse and
+ * shares its hashtag timelines.
+ */
+const val FallbackServer = "mastodon.social"
+
+/** A page of a hashtag's timeline, and the [server] it came from, which isn't the one asked for after a fallback. */
+data class TagTimelinePage(val server: String, val page: PostsPage)
+
+/** Neither [server] nor [FallbackServer] shares the hashtag's posts. */
+class HashtagUnavailableException(val server: String) : Exception("Hashtag posts unavailable from $server or $FallbackServer")
+
+/** What comes after a page of a tag timeline: the server it came from and the id to read older posts than. */
+internal data class TagCursor(val server: String, val maxId: String)
+
+// A host has no spaces, so the first one splits the server from the id.
+internal fun tagCursor(server: String, maxId: String): String = "$server $maxId"
+
+internal fun parseTagCursor(cursor: String): TagCursor? {
+    val space = cursor.indexOf(' ')
+    if (space <= 0 || space == cursor.lastIndex) return null
+    return TagCursor(cursor.substring(0, space), cursor.substring(space + 1))
+}
+
+/**
  * Reads what a Mastodon-compatible server shares without signing in: its own members' recent posts, its
  * trending posts and hashtags, and the posts under a hashtag. The posts come back as the app's [Post]s with
  * their ActivityPub ids, so opening, liking, reposting and replying go through the user's own site, which
@@ -68,7 +92,6 @@ class FediverseClient @Inject constructor(
 ) {
     private val highlightCache = ConcurrentHashMap<String, CachedHighlights>()
     private val highlightLocks = ConcurrentHashMap<String, Mutex>()
-    private val showsMembers = ConcurrentHashMap<String, Boolean>()
 
     /**
      * What [server]'s own members posted lately, ranked; null when it keeps those posts to signed-in users,
@@ -85,12 +108,8 @@ class FediverseClient @Inject constructor(
                 null
             }
             highlightCache[server] = CachedHighlights(highlights, System.currentTimeMillis())
-            showsMembers[server] = highlights != null
             highlights
         }
-
-    /** Whether Explore shows [server]'s members' posts rather than its trends; known after the first [highlights]. */
-    suspend fun showsMembers(server: String): Boolean = showsMembers[server] ?: (highlights(server) != null)
 
     /** Makes the next [highlights] read the server again, as a pull to refresh should. */
     fun forgetHighlights(server: String) {
@@ -143,14 +162,33 @@ class FediverseClient @Inject constructor(
         }
 
     /**
-     * The newest public posts under #[tag], older than [maxId] when it's given; the next page's id is in
-     * [PostsPage.next]. With [membersOnly], only the server's own members' posts, as its highlights are.
+     * A page of the public posts under #[tag] on [server], newest first, or on [FallbackServer] when [server] doesn't
+     * share them (Mastodon 4.5 lets a server keep its hashtag timelines to its members, as mastodon.coffee does; some
+     * servers have no Mastodon API at all). [next] is the cursor of the page before: it carries on from the server
+     * that page came from, so a fallback isn't asked the first server again. Throws [HashtagUnavailableException]
+     * when neither server shares the tag.
      */
-    suspend fun tagPosts(server: String, tag: String, maxId: String?, membersOnly: Boolean): PostsPage {
-        val query = listOfNotNull("limit" to "$PageSize", maxId?.let { "max_id" to it }, ("local" to "true").takeIf { membersOnly })
+    suspend fun tagTimeline(server: String, tag: String, next: String? = null): TagTimelinePage {
+        val cursor = next?.let(::parseTagCursor)
+        if (cursor != null) return tagPage(cursor.server, tag, cursor.maxId)
+        try {
+            return tagPage(server, tag, null)
+        } catch (e: PublicServerException) {
+            if (server.equals(FallbackServer, ignoreCase = true)) throw HashtagUnavailableException(server)
+        }
+        try {
+            return tagPage(FallbackServer, tag, null)
+        } catch (_: PublicServerException) {
+            throw HashtagUnavailableException(server)
+        }
+    }
+
+    private suspend fun tagPage(server: String, tag: String, maxId: String?): TagTimelinePage {
+        val query = listOfNotNull("limit" to "$PageSize", maxId?.let { "max_id" to it })
         val statuses = get<List<MastodonStatus>>(server, listOf("timelines", "tag", tag), *query.toTypedArray())
         val posts = statuses.map { it.toPost(server) }.also(explored::remember)
-        return PostsPage(posts, next = if (statuses.size < PageSize) null else statuses.last().id)
+        val next = if (statuses.size < PageSize) null else tagCursor(server, statuses.last().id)
+        return TagTimelinePage(server, PostsPage(posts, next))
     }
 
     /** Throws unless [server] answers for its members' posts or, failing those, its trending posts: what Explore shows. */

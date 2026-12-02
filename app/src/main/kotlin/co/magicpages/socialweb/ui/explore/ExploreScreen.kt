@@ -1,6 +1,5 @@
 package co.magicpages.socialweb.ui.explore
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.foundation.layout.Row
@@ -126,9 +125,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.rememberModalBottomSheetState
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.text.style.TextAlign
@@ -140,9 +137,8 @@ import co.magicpages.socialweb.data.fediverse.TrendingTag
 import co.magicpages.socialweb.ui.posts.FeedItem
 import co.magicpages.socialweb.ui.settings.FediverseServerPicker
 import co.magicpages.socialweb.ui.settings.fediverseServerLabel
-import java.net.URI
-import java.net.URISyntaxException
-import java.net.URLDecoder
+import co.magicpages.socialweb.data.fediverse.hashtagPinOf
+import co.magicpages.socialweb.ui.hashtag.LocalOpenHashtag
 import java.text.NumberFormat
 
 /**
@@ -178,7 +174,6 @@ fun ExploreScreen(
     val fediverse by viewModel.fediverse.collectAsStateWithLifecycle()
     val fediverseSelected by viewModel.fediverseSelected.collectAsStateWithLifecycle()
     val pinned by viewModel.pinned.collectAsStateWithLifecycle()
-    val fediverseTag by viewModel.fediverseTag.collectAsStateWithLifecycle()
     val fediversePosts = viewModel.fediversePosts.collectAsLazyPagingItems()
     val fediverseTrends by viewModel.fediverseTrends.collectAsStateWithLifecycle()
     val neighbours by viewModel.neighbours.collectAsStateWithLifecycle()
@@ -187,8 +182,7 @@ fun ExploreScreen(
     val neighbourDetails by viewModel.neighbourDetails.collectAsStateWithLifecycle()
     val recommendStates by viewModel.recommendStates.collectAsStateWithLifecycle()
     var serverSheet by rememberSaveable { mutableStateOf(false) }
-    // Back steps out of a hashtag to the trending posts before it leaves Explore.
-    BackHandler(enabled = fediverseSelected && fediverseTag != null) { viewModel.openTag(null) }
+    val openHashtag = LocalOpenHashtag.current
     val showPosts = !fediverseSelected && !neighboursSelected && selected != null && topicView == TopicView.Posts
     // The list on screen: a topic's or the server's posts, or else the suggested accounts.
     val posts = if (fediverseSelected) fediversePosts else topicPosts
@@ -222,7 +216,7 @@ fun ExploreScreen(
         if (listState.canScrollBackward) listState.scrollToTop() else searchBarState.animateToExpanded()
     }
     // Each list starts at its own top, not at the offset the other one was left at.
-    LaunchedEffect(selected, showPosts, fediverseSelected, neighboursSelected, fediverseTag, fediverse.server) { listState.scrollToItem(0) }
+    LaunchedEffect(selected, showPosts, fediverseSelected, neighboursSelected, fediverse.server) { listState.scrollToItem(0) }
 
     // Beside the tabs the profile opens in the detail pane, which a back gesture closes without ever hiding
     // this tab, so there is nothing to cover and the search simply closes.
@@ -420,12 +414,11 @@ fun ExploreScreen(
                     )
                     fediverseSelected -> FediverseList(
                         server = fediverse.server,
-                        tag = fediverseTag,
                         trends = fediverseTrends,
                         posts = posts,
                         callbacks = callbacks,
                         listState = listState,
-                        onOpenTag = viewModel::openTag,
+                        onOpenTag = { name -> hashtagPinOf(name, fediverse.server)?.let(openHashtag) },
                         onChangeServer = { serverSheet = true },
                         onSignOut = onSignOut,
                     )
@@ -665,91 +658,71 @@ private fun FediverseChip(label: String, selected: Boolean, onClick: () -> Unit)
 
 /**
  * The Fediverse source in one scroll: which server it is, the hashtags and stories its members share,
- * then their best recent posts (or, on a server that keeps those to signed-in users, its trends); or,
- * with [tag] open, that hashtag's newest posts. A hashtag link in a post opens here as well, rather than
- * on the server's website.
+ * then their best recent posts (or, on a server that keeps those to signed-in users, its trends). A hashtag
+ * opens its own screen, as a hashtag link in a post does.
  */
 @Composable
 private fun FediverseList(
     server: String,
-    tag: String?,
     trends: FediverseTrends?,
     posts: LazyPagingItems<FeedItem>,
     callbacks: PostCallbacks,
     listState: LazyListState,
-    onOpenTag: (String?) -> Unit,
+    onOpenTag: (String) -> Unit,
     onChangeServer: () -> Unit,
     onSignOut: () -> Unit,
 ) {
-    val outer = LocalUriHandler.current
-    val uriHandler = remember(outer, onOpenTag) {
-        object : UriHandler {
-            override fun openUri(uri: String) {
-                val name = hashtagIn(uri)
-                if (name != null) onOpenTag(name) else outer.openUri(uri)
+    val refresh = posts.loadState.refresh
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        state = listState,
+        contentPadding = PaddingValues(bottom = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        item(key = "fediverse-header", contentType = "header") { TrendingHeader(server, trends?.fromMembers, onChangeServer) }
+        val tags = trends?.tags.orEmpty()
+        if (tags.isNotEmpty()) {
+            item(key = "fediverse-tags", contentType = "tags") {
+                SectionLabel(stringResource(R.string.explore_hashtags))
+                TagStrip(tags, onOpenTag = onOpenTag)
             }
         }
-    }
-    val refresh = posts.loadState.refresh
-    CompositionLocalProvider(LocalUriHandler provides uriHandler) {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            state = listState,
-            contentPadding = PaddingValues(bottom = 8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            if (tag == null) {
-                item(key = "fediverse-header", contentType = "header") { TrendingHeader(server, trends?.fromMembers, onChangeServer) }
-                val tags = trends?.tags.orEmpty()
-                if (tags.isNotEmpty()) {
-                    item(key = "fediverse-tags", contentType = "tags") {
-                        SectionLabel(stringResource(R.string.explore_hashtags))
-                        TagStrip(tags, onOpenTag = onOpenTag)
-                    }
-                }
-                val links = trends?.links.orEmpty()
-                if (links.isNotEmpty()) {
-                    item(key = "fediverse-stories", contentType = "stories") {
-                        SectionLabel(stringResource(R.string.explore_fediverse_stories))
-                        StoryCarousel(links)
-                    }
-                }
-                if (tags.isNotEmpty() || links.isNotEmpty()) {
-                    item(key = "fediverse-posts", contentType = "label") { SectionLabel(stringResource(R.string.explore_topic_posts)) }
-                }
-            } else {
-                item(key = "fediverse-tag-header", contentType = "header") {
-                    val people = trends?.tags?.firstOrNull { it.name.equals(tag, ignoreCase = true) }?.people
-                    TagHeader(tag, server, people, onBack = { onOpenTag(null) })
-                }
+        val links = trends?.links.orEmpty()
+        if (links.isNotEmpty()) {
+            item(key = "fediverse-stories", contentType = "stories") {
+                SectionLabel(stringResource(R.string.explore_fediverse_stories))
+                StoryCarousel(links)
             }
-            when {
-                refresh is LoadState.Error && posts.itemCount == 0 -> item(key = "fediverse-state", contentType = "state") {
-                    FullScreenError(
-                        errorMessage(refresh.error),
-                        onRetry = posts::retry,
-                        modifier = Modifier.fillParentMaxHeight(0.5f),
-                        sessionEnded = refresh.error is GhostException.Unauthorized,
-                        onSignOut = onSignOut,
-                    )
-                }
-                refresh is LoadState.Loading && posts.itemCount == 0 -> item(key = "fediverse-state", contentType = "state") {
-                    CenteredLoading(Modifier.fillParentMaxHeight(0.4f))
-                }
-                refresh is LoadState.NotLoading && posts.itemCount == 0 -> item(key = "fediverse-state", contentType = "state") {
-                    Text(
-                        when {
-                            tag != null -> stringResource(R.string.explore_fediverse_tag_empty, tag, server)
-                            trends?.fromMembers == true -> stringResource(R.string.explore_fediverse_members_empty, server)
-                            else -> stringResource(R.string.explore_fediverse_posts_empty, server)
-                        },
-                        style = MaterialTheme.typography.bodyLarge,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxWidth().padding(horizontal = Gutter, vertical = 48.dp),
-                    )
-                }
-                else -> feedItems(posts, callbacks)
+        }
+        if (tags.isNotEmpty() || links.isNotEmpty()) {
+            item(key = "fediverse-posts", contentType = "label") { SectionLabel(stringResource(R.string.explore_topic_posts)) }
+        }
+        when {
+            refresh is LoadState.Error && posts.itemCount == 0 -> item(key = "fediverse-state", contentType = "state") {
+                FullScreenError(
+                    errorMessage(refresh.error),
+                    onRetry = posts::retry,
+                    modifier = Modifier.fillParentMaxHeight(0.5f),
+                    sessionEnded = refresh.error is GhostException.Unauthorized,
+                    onSignOut = onSignOut,
+                )
             }
+            refresh is LoadState.Loading && posts.itemCount == 0 -> item(key = "fediverse-state", contentType = "state") {
+                CenteredLoading(Modifier.fillParentMaxHeight(0.4f))
+            }
+            refresh is LoadState.NotLoading && posts.itemCount == 0 -> item(key = "fediverse-state", contentType = "state") {
+                Text(
+                    if (trends?.fromMembers == true) {
+                        stringResource(R.string.explore_fediverse_members_empty, server)
+                    } else {
+                        stringResource(R.string.explore_fediverse_posts_empty, server)
+                    },
+                    style = MaterialTheme.typography.bodyLarge,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxWidth().padding(horizontal = Gutter, vertical = 48.dp),
+                )
+            }
+            else -> feedItems(posts, callbacks)
         }
     }
 }
@@ -778,36 +751,6 @@ private fun TrendingHeader(server: String, fromMembers: Boolean?, onChangeServer
             )
         }
         TextButton(onClick = onChangeServer) { Text(stringResource(R.string.explore_fediverse_change)) }
-    }
-}
-
-/** The hashtag whose newest posts are listed, how many talk about it when the server says, and the way back to the trends. */
-@Composable
-private fun TagHeader(tag: String, server: String, people: Int?, onBack: () -> Unit) {
-    Row(
-        Modifier.widthIn(max = MaxContentWidth).fillMaxWidth().padding(start = 4.dp, end = Gutter, top = 4.dp, bottom = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        IconButton(onClick = onBack) {
-            Icon(AppIcons.ArrowBack, contentDescription = stringResource(R.string.back))
-        }
-        Column(Modifier.weight(1f).padding(start = 4.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(
-                "#$tag",
-                style = MaterialTheme.typography.headlineSmall,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.semantics { heading() },
-            )
-            if (people != null) {
-                Text(pluralStringResource(R.plurals.explore_hashtag_people, people, people), style = MaterialTheme.typography.bodyMedium)
-            }
-            Text(
-                stringResource(R.string.explore_fediverse_tag_note, server),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
     }
 }
 
@@ -943,24 +886,6 @@ private fun FediverseServerSheet(onDismiss: () -> Unit, onOpenSettings: () -> Un
             }
         }
     }
-}
-
-private val HashtagPath = Regex("""/(?:discover/)?tags/([^/?#]+)/?""")
-
-/**
- * The hashtag a link points to, for links to a hashtag's page as Mastodon, Pixelfed and the like
- * write them (`/tags/name`, `/discover/tags/name`), or null for any other link. A blog's `/tag/`
- * pages aren't hashtags and stay links.
- */
-internal fun hashtagIn(uri: String): String? {
-    val parsed = try {
-        URI(uri)
-    } catch (_: URISyntaxException) {
-        return null
-    }
-    if (parsed.scheme?.lowercase() !in setOf("https", "http") || parsed.host.isNullOrEmpty()) return null
-    val name = HashtagPath.matchEntire(parsed.rawPath.orEmpty())?.groupValues?.get(1) ?: return null
-    return URLDecoder.decode(name, Charsets.UTF_8.name()).removePrefix("#").takeIf { it.isNotBlank() }
 }
 
 /** A post found by its web address: who wrote it and how it starts. Opens its thread. */

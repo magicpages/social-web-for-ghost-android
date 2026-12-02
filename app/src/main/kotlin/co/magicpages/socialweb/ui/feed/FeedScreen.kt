@@ -63,6 +63,8 @@ import co.magicpages.socialweb.ui.posts.PostCallbacks
 import co.magicpages.socialweb.ui.posts.ReplyEditorHost
 import co.magicpages.socialweb.ui.posts.feedItems
 import co.magicpages.socialweb.ui.posts.rememberReaderPage
+import co.magicpages.socialweb.ui.hashtag.HashtagList
+import co.magicpages.socialweb.ui.hashtag.hashtagViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -90,6 +92,7 @@ fun FeedScreen(
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val listState = rememberLazyListState()
     val snackbar = remember { SnackbarHostState() }
+    val hashtagPins by viewModel.hashtagPins.collectAsStateWithLifecycle()
     // The Reader's own: a few posts a day from the topics the writer picked, above its timeline (while it is on).
     val curator = if (feed == Feed.Reader && CuratorDeskEnabled) hiltViewModel<CuratorDeskViewModel>() else null
     if (curator != null) CuratorDeskEffects(curator)
@@ -157,7 +160,7 @@ fun FeedScreen(
                     modifier = Modifier.fillMaxSize(),
                 )
             }
-        } else {
+        } else if (hashtagPins.isEmpty()) {
             FeedPage(
                 viewModel = viewModel,
                 feed = feed,
@@ -171,6 +174,43 @@ fun FeedScreen(
                 onOpenProfile = onOpenProfile,
                 onSignOut = onSignOut,
                 modifier = Modifier.fillMaxSize().padding(padding),
+            )
+        } else {
+            // Hashtags pinned to Notes: each is a page beside the notes of the people the account follows.
+            NotesPager(
+                pins = hashtagPins,
+                modifier = Modifier.fillMaxSize().padding(padding),
+                following = { current, onLoaded ->
+                    FeedPage(
+                        viewModel = viewModel,
+                        feed = feed,
+                        account = account,
+                        listState = listState,
+                        current = current,
+                        reselections = reselections,
+                        emptyMessage = R.string.notes_empty,
+                        snackbar = snackbar,
+                        onOpenPost = onOpenPost,
+                        onOpenProfile = onOpenProfile,
+                        onSignOut = onSignOut,
+                        onLoaded = onLoaded,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                },
+                hashtag = { pin, current, onLoaded ->
+                    HashtagList(
+                        viewModel = hashtagViewModel(pin.tag, pin.server),
+                        listState = rememberLazyListState(),
+                        snackbar = snackbar,
+                        onOpenPost = onOpenPost,
+                        onOpenProfile = onOpenProfile,
+                        onSignOut = onSignOut,
+                        current = current,
+                        reselections = reselections,
+                        onLoaded = onLoaded,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                },
             )
         }
     }

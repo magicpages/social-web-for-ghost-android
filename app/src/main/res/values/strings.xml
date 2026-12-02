@@ -662,6 +662,17 @@
     <string name="settings_site_actions_footer">Sign in again when your Ghost session has ended or you\'ve changed your password.</string>
     <string name="fediverse_not_public">%1$s only shows this to its own members.</string>
     <string name="explore_hashtags">Hashtags</string>
+    <string name="hashtag_pin">Pin hashtag</string>
+    <string name="hashtag_unpin">Unpin hashtag</string>
+    <string name="hashtag_fallback_note">%1$s doesn\'t share its posts with this hashtag. These are from %2$s.</string>
+    <string name="hashtag_unavailable">Posts with this hashtag couldn\'t be loaded from %1$s or %2$s.</string>
+    <string name="pinned_hashtags_title">Pinned hashtags</string>
+    <string name="pinned_hashtags_footer">Order or unpin the hashtags pinned to Notes.</string>
+    <string name="pinned_hashtags_empty_title">No pinned hashtags</string>
+    <string name="pinned_hashtags_empty_note">Pin a hashtag on its screen to see its posts in Notes.</string>
+    <string name="pinned_hashtags_move_up">Move #%1$s up</string>
+    <string name="pinned_hashtags_move_down">Move #%1$s down</string>
+    <string name="pinned_hashtags_unpin">Unpin #%1$s</string>
     <string name="explore_fediverse_trending">Trending on %1$s</string>
     <string name="explore_fediverse_change">Change</string>
     <string name="explore_fediverse_posts_empty">Nothing\'s trending on %1$s right now.</string>
@@ -701,7 +712,6 @@
     <string name="explore_fediverse_members_note">Their most popular posts lately. Likes, replies and follows still go through your site.</string>
     <string name="explore_fediverse_members_empty">No one on %1$s has posted in public lately.</string>
     <string name="explore_fediverse_stories">Stories people are sharing</string>
-    <string name="explore_fediverse_tag_note">Newest posts first, from %1$s</string>
     <string name="explore_fediverse_sheet_title">Explore another server</string>
     <string name="explore_fediverse_sheet_note">Each server shows what its own people are sharing. Pick one by topic or language, or type in any other.</string>
     <string name="explore_fediverse_settings">Fediverse explore settings</string>

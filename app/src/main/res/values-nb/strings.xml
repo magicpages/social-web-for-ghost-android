@@ -654,6 +654,17 @@
     <string name="settings_site_actions_footer">Logg inn igjen når Ghost-økten din er utløpt eller du har byttet passord.</string>
     <string name="fediverse_not_public">%1$s viser dette bare til sine egne medlemmer.</string>
     <string name="explore_hashtags">Emneknagger</string>
+    <string name="hashtag_pin">Fest emneknagg</string>
+    <string name="hashtag_unpin">Løsne emneknagg</string>
+    <string name="hashtag_fallback_note">%1$s deler ikke innleggene sine med denne emneknaggen. Disse er fra %2$s.</string>
+    <string name="hashtag_unavailable">Innlegg med denne emneknaggen kunne ikke lastes fra %1$s eller %2$s.</string>
+    <string name="pinned_hashtags_title">Festede emneknagger</string>
+    <string name="pinned_hashtags_footer">Sorter emneknaggene som er festet til Notater, eller løsne dem.</string>
+    <string name="pinned_hashtags_empty_title">Ingen festede emneknagger</string>
+    <string name="pinned_hashtags_empty_note">Fest en emneknagg på skjermen dens for å se innleggene i Notater.</string>
+    <string name="pinned_hashtags_move_up">Flytt #%1$s opp</string>
+    <string name="pinned_hashtags_move_down">Flytt #%1$s ned</string>
+    <string name="pinned_hashtags_unpin">Løsne #%1$s</string>
     <string name="explore_fediverse_trending">Populært på %1$s</string>
     <string name="explore_fediverse_change">Bytt</string>
     <string name="explore_fediverse_posts_empty">Ingenting er populært på %1$s akkurat nå.</string>
@@ -693,7 +704,6 @@
     <string name="explore_fediverse_members_note">De mest populære innleggene deres i det siste. Liker, svar og følging går fortsatt gjennom nettstedet ditt.</string>
     <string name="explore_fediverse_members_empty">Ingen på %1$s har postet offentlig i det siste.</string>
     <string name="explore_fediverse_stories">Saker folk deler</string>
-    <string name="explore_fediverse_tag_note">Nyeste innlegg først, fra %1$s</string>
     <string name="explore_fediverse_sheet_title">Utforsk en annen server</string>
     <string name="explore_fediverse_sheet_note">Hver server viser hva dens egne folk deler. Velg en etter tema eller språk, eller skriv inn en annen.</string>
     <string name="explore_fediverse_settings">Innstillinger for Utforsk fediverset</string>

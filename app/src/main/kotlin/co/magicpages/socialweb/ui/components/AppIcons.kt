@@ -266,6 +266,13 @@ object AppIcons {
         )
     }
 
+    val ExpandLess: ImageVector by lazy {
+        symbol(
+            "ExpandLess",
+            "M480-615 720-375l-56 56-184-184-184 184-56-56 240-240Z",
+        )
+    }
+
     val Draft: ImageVector by lazy {
         symbol(
             "Draft",

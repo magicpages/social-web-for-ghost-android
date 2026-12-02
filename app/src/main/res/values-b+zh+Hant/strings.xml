@@ -640,6 +640,17 @@
     <string name="settings_site_actions_footer">Ghost 工作階段結束或變更密碼後，請重新登入。</string>
     <string name="fediverse_not_public">%1$s 只向自己的成員顯示這些內容。</string>
     <string name="explore_hashtags">主題標籤</string>
+    <string name="hashtag_pin">釘選主題標籤</string>
+    <string name="hashtag_unpin">取消釘選主題標籤</string>
+    <string name="hashtag_fallback_note">%1$s 不分享含有此主題標籤的嘟文。以下嘟文來自 %2$s。</string>
+    <string name="hashtag_unavailable">無法從 %1$s 或 %2$s 載入此主題標籤下的嘟文。</string>
+    <string name="pinned_hashtags_title">已釘選的主題標籤</string>
+    <string name="pinned_hashtags_footer">調整釘選到筆記的主題標籤順序，或取消釘選。</string>
+    <string name="pinned_hashtags_empty_title">沒有已釘選的主題標籤</string>
+    <string name="pinned_hashtags_empty_note">在主題標籤頁面釘選它，即可在筆記中查看其嘟文。</string>
+    <string name="pinned_hashtags_move_up">上移 #%1$s</string>
+    <string name="pinned_hashtags_move_down">下移 #%1$s</string>
+    <string name="pinned_hashtags_unpin">取消釘選 #%1$s</string>
     <string name="explore_fediverse_trending">%1$s 上的熱門</string>
     <string name="explore_fediverse_change">變更</string>
     <string name="explore_fediverse_posts_empty">%1$s 上目前沒有熱門內容。</string>
@@ -678,7 +689,6 @@
     <string name="explore_fediverse_members_note">他們最近最受歡迎的貼文。按讚、回覆和追蹤仍然透過你的網站進行。</string>
     <string name="explore_fediverse_members_empty">%1$s 上最近沒有人公開發文。</string>
     <string name="explore_fediverse_stories">大家在分享的報導</string>
-    <string name="explore_fediverse_tag_note">最新嘟文在前，來自 %1$s</string>
     <string name="explore_fediverse_sheet_title">探索其他伺服器</string>
     <string name="explore_fediverse_sheet_note">每個伺服器顯示的是它自己的使用者在分享的內容。依主題或語言選擇一個，或輸入任何其他伺服器。</string>
     <string name="explore_fediverse_settings">探索聯邦宇宙設定</string>

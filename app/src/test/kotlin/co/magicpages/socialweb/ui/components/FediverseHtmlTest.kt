@@ -1,5 +1,6 @@
 package co.magicpages.socialweb.ui.components
 
+import co.magicpages.socialweb.data.fediverse.HashtagPin
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -29,12 +30,19 @@ class FediverseHtmlTest {
     }
 
     @Test
-    fun `hashtags, plain links and mentions without a readable handle stay web links`() {
-        val hashtag = """<a href="https://mastodon.social/tags/ghost" class="mention hashtag" rel="tag">#ghost</a>"""
+    fun `hashtags open their timeline on the server their link points to`() {
+        val html = """<a href="https://mastodon.social/tags/Ghost" class="mention hashtag" rel="tag">#<span>Ghost</span></a>"""
+
+        assertEquals(HashtagPin("Ghost", "mastodon.social"), HashtagLinks.parse(hrefIn(html)))
+    }
+
+    @Test
+    fun `plain links, other pages with tags in the path and mentions without a readable handle stay web links`() {
         val link = """<a href="https://ghost.org/">ghost.org</a>"""
+        val tagsPage = """<a href="https://example.com/tags/news">example.com/tags/news</a>"""
         val opaque = """<a href="https://example.social/profile/9f8e" class="u-url mention">@dave</a>"""
 
-        for (html in listOf(hashtag, link, opaque)) {
+        for (html in listOf(link, tagsPage, opaque)) {
             assertEquals(html, tidyFediverseHtml(html))
         }
     }

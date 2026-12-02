@@ -204,11 +204,6 @@ class ExploreViewModel @Inject constructor(
     // are kept from then on, so coming back from another chip doesn't load them again.
     private val fediverseVisited = MutableStateFlow(false)
 
-    private val _fediverseTag = MutableStateFlow<String?>(null)
-
-    /** The hashtag whose posts the Fediverse source lists instead of its trending posts. */
-    val fediverseTag: StateFlow<String?> = _fediverseTag.asStateFlow()
-
     private val trendRefreshes = MutableStateFlow(0)
 
     private val _following = MutableStateFlow<Map<String, Boolean>>(emptyMap())
@@ -296,7 +291,6 @@ class ExploreViewModel @Inject constructor(
                 _topicView.value = TopicView.Posts
                 _following.value = emptyMap()
                 _fediverseSelected.value = false
-                _fediverseTag.value = null
                 _neighboursSelected.value = true
                 _neighbourDetails.value = emptyMap()
                 activityAsked.clear()
@@ -305,19 +299,9 @@ class ExploreViewModel @Inject constructor(
                 recommendedHere.value = emptySet()
             }
             .launchIn(viewModelScope)
-        // A hashtag belongs to the server it was opened on; switching the source off leaves no chip to come back to.
-        fediverse
-            .map { it.server }
-            .distinctUntilChanged()
-            .drop(1)
-            .onEach { _fediverseTag.value = null }
-            .launchIn(viewModelScope)
         fediverse
             .filter { !it.enabled }
-            .onEach {
-                _fediverseSelected.value = false
-                _fediverseTag.value = null
-            }
+            .onEach { _fediverseSelected.value = false }
             .launchIn(viewModelScope)
     }
 
@@ -484,23 +468,19 @@ class ExploreViewModel @Inject constructor(
     // Posts from a public server, as its own API gives them: its members' best recent posts, or its trending
     // posts when it keeps its members' posts to signed-in users. Whether the user liked or reposted one isn't
     // known there, so its pages leave the site's overrides alone; a like made here still shows through them.
-    val fediversePosts: Flow<PagingData<FeedItem>> = combine(active, fediverseVisited, fediverse, _fediverseTag) { _, visited, source, tag ->
-        Triple(visited && source.enabled, source.server, tag)
+    val fediversePosts: Flow<PagingData<FeedItem>> = combine(active, fediverseVisited, fediverse) { _, visited, source ->
+        (visited && source.enabled) to source.server
     }
         .distinctUntilChanged()
-        .flatMapLatest { (visited, server, tag) ->
+        .flatMapLatest { (visited, server) ->
             if (!visited) {
                 flowOf(PagingData.empty<FeedItem>())
             } else {
                 Pager(PagingConfig(pageSize = PAGE_SIZE, enablePlaceholders = false)) {
                     PostsPagingSource(interactions, authoritative = false) { next ->
-                        if (tag == null) {
-                            val offset = next?.toIntOrNull() ?: 0
-                            val highlights = fediverseClient.highlights(server)
-                            if (highlights == null) fediverseClient.trendingPosts(server, offset) else highlights.posts.page(offset)
-                        } else {
-                            fediverseClient.tagPosts(server, tag, next, membersOnly = fediverseClient.showsMembers(server))
-                        }
+                        val offset = next?.toIntOrNull() ?: 0
+                        val highlights = fediverseClient.highlights(server)
+                        if (highlights == null) fediverseClient.trendingPosts(server, offset) else highlights.posts.page(offset)
                     }
                 }.flow.onStart { emit(PagingData.empty(LOADING_STATES)) }
             }
@@ -599,7 +579,6 @@ class ExploreViewModel @Inject constructor(
     fun select(slug: String?) {
         _neighboursSelected.value = false
         _fediverseSelected.value = false
-        _fediverseTag.value = null
         if (_selected.value == slug) return
         // The list that loads next is the service's current word on who is followed.
         _following.value = emptyMap()
@@ -616,7 +595,6 @@ class ExploreViewModel @Inject constructor(
     /** Picks the Neighbours tab. */
     fun selectNeighbours() {
         _fediverseSelected.value = false
-        _fediverseTag.value = null
         _neighboursSelected.value = true
     }
 
@@ -682,11 +660,6 @@ class ExploreViewModel @Inject constructor(
                 recommending.update { it - siteUrl }
             }
         }
-    }
-
-    /** Lists the posts under #[tag], or the trending posts again for null. */
-    fun openTag(tag: String?) {
-        _fediverseTag.value = tag?.removePrefix("#")
     }
 
     /** Reads the server again: the hashtags and stories here, and its posts once the list refreshes after this. */

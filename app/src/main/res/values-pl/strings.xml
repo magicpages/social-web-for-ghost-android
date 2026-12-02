@@ -682,6 +682,17 @@
     <string name="settings_site_actions_footer">Zaloguj się ponownie, gdy sesja Ghost wygaśnie lub zmienisz hasło.</string>
     <string name="fediverse_not_public">%1$s pokazuje to tylko swoim członkom.</string>
     <string name="explore_hashtags">Hashtagi</string>
+    <string name="hashtag_pin">Przypnij hashtag</string>
+    <string name="hashtag_unpin">Odepnij hashtag</string>
+    <string name="hashtag_fallback_note">%1$s nie udostępnia swoich wpisów z tym hashtagiem. Te pochodzą z %2$s.</string>
+    <string name="hashtag_unavailable">Nie udało się wczytać wpisów z tym hashtagiem z %1$s ani z %2$s.</string>
+    <string name="pinned_hashtags_title">Przypięte hashtagi</string>
+    <string name="pinned_hashtags_footer">Zmień kolejność hashtagów przypiętych do Notatek albo je odepnij.</string>
+    <string name="pinned_hashtags_empty_title">Brak przypiętych hashtagów</string>
+    <string name="pinned_hashtags_empty_note">Przypnij hashtag na jego ekranie, aby zobaczyć jego wpisy w Notatkach.</string>
+    <string name="pinned_hashtags_move_up">Przesuń #%1$s w górę</string>
+    <string name="pinned_hashtags_move_down">Przesuń #%1$s w dół</string>
+    <string name="pinned_hashtags_unpin">Odepnij #%1$s</string>
     <string name="explore_fediverse_trending">Popularne na %1$s</string>
     <string name="explore_fediverse_change">Zmień</string>
     <string name="explore_fediverse_posts_empty">Na %1$s nic nie jest teraz popularne.</string>
@@ -723,7 +734,6 @@
     <string name="explore_fediverse_members_note">Ich najpopularniejsze wpisy z ostatnich dni. Polubienia, odpowiedzi i obserwowanie nadal idą przez twoją witrynę.</string>
     <string name="explore_fediverse_members_empty">Nikt z %1$s nie opublikował ostatnio nic publicznie.</string>
     <string name="explore_fediverse_stories">Artykuły, które udostępniają ludzie</string>
-    <string name="explore_fediverse_tag_note">Najnowsze wpisy najpierw, z %1$s</string>
     <string name="explore_fediverse_sheet_title">Odkrywaj inny serwer</string>
     <string name="explore_fediverse_sheet_note">Każdy serwer pokazuje, co udostępniają jego ludzie. Wybierz według tematu lub języka albo wpisz dowolny inny.</string>
     <string name="explore_fediverse_settings">Ustawienia Odkrywaj fediwersum</string>

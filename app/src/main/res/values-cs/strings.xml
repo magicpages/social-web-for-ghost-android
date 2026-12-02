@@ -682,6 +682,17 @@
     <string name="settings_site_actions_footer">Přihlas se znovu, když vyprší relace Ghost nebo když změníš heslo.</string>
     <string name="fediverse_not_public">%1$s to ukazuje jen svým členům.</string>
     <string name="explore_hashtags">Hashtagy</string>
+    <string name="hashtag_pin">Připnout hashtag</string>
+    <string name="hashtag_unpin">Odepnout hashtag</string>
+    <string name="hashtag_fallback_note">%1$s nesdílí své příspěvky s tímto hashtagem. Tyto jsou z %2$s.</string>
+    <string name="hashtag_unavailable">Příspěvky s tímto hashtagem se nepodařilo načíst z %1$s ani z %2$s.</string>
+    <string name="pinned_hashtags_title">Připnuté hashtagy</string>
+    <string name="pinned_hashtags_footer">Seřaď hashtagy připnuté k Poznámkám nebo je odepni.</string>
+    <string name="pinned_hashtags_empty_title">Žádné připnuté hashtagy</string>
+    <string name="pinned_hashtags_empty_note">Připni hashtag na jeho obrazovce a uvidíš jeho příspěvky v Poznámkách.</string>
+    <string name="pinned_hashtags_move_up">Posunout #%1$s nahoru</string>
+    <string name="pinned_hashtags_move_down">Posunout #%1$s dolů</string>
+    <string name="pinned_hashtags_unpin">Odepnout #%1$s</string>
     <string name="explore_fediverse_trending">Populární na %1$s</string>
     <string name="explore_fediverse_change">Změnit</string>
     <string name="explore_fediverse_posts_empty">Na %1$s teď nic populárního není.</string>
@@ -723,7 +734,6 @@
     <string name="explore_fediverse_members_note">Jejich nejoblíbenější příspěvky z poslední doby. Lajky, odpovědi a sledování dál jdou přes tvůj web.</string>
     <string name="explore_fediverse_members_empty">Na %1$s v poslední době nikdo nic veřejně nezveřejnil.</string>
     <string name="explore_fediverse_stories">Články, které lidé sdílejí</string>
-    <string name="explore_fediverse_tag_note">Nejnovější příspěvky první, z %1$s</string>
     <string name="explore_fediverse_sheet_title">Objevovat jiný server</string>
     <string name="explore_fediverse_sheet_note">Každý server ukazuje, co sdílejí jeho vlastní lidé. Vyber si podle tématu nebo jazyka, nebo napiš jakýkoli jiný.</string>
     <string name="explore_fediverse_settings">Nastavení Objevovat fediverse</string>

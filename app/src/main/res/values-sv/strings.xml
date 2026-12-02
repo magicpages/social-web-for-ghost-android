@@ -654,6 +654,17 @@
     <string name="settings_site_actions_footer">Logga in igen när din Ghost-session har gått ut eller du har bytt lösenord.</string>
     <string name="fediverse_not_public">%1$s visar det här bara för sina egna medlemmar.</string>
     <string name="explore_hashtags">Hashtaggar</string>
+    <string name="hashtag_pin">Fäst hashtagg</string>
+    <string name="hashtag_unpin">Lossa hashtagg</string>
+    <string name="hashtag_fallback_note">%1$s delar inte sina inlägg med den här hashtaggen. Dessa är från %2$s.</string>
+    <string name="hashtag_unavailable">Inlägg med den här hashtaggen kunde inte läsas in från %1$s eller %2$s.</string>
+    <string name="pinned_hashtags_title">Fästa hashtaggar</string>
+    <string name="pinned_hashtags_footer">Ordna hashtaggarna som är fästa i Anteckningar, eller lossa dem.</string>
+    <string name="pinned_hashtags_empty_title">Inga fästa hashtaggar</string>
+    <string name="pinned_hashtags_empty_note">Fäst en hashtagg på dess skärm för att se dess inlägg i Anteckningar.</string>
+    <string name="pinned_hashtags_move_up">Flytta upp #%1$s</string>
+    <string name="pinned_hashtags_move_down">Flytta ner #%1$s</string>
+    <string name="pinned_hashtags_unpin">Lossa #%1$s</string>
     <string name="explore_fediverse_trending">Populärt på %1$s</string>
     <string name="explore_fediverse_change">Byt</string>
     <string name="explore_fediverse_posts_empty">Inget är populärt på %1$s just nu.</string>
@@ -693,7 +704,6 @@
     <string name="explore_fediverse_members_note">Deras populäraste inlägg på sistone. Gillanden, svar och följningar går fortfarande via din webbplats.</string>
     <string name="explore_fediverse_members_empty">Ingen på %1$s har postat offentligt på sistone.</string>
     <string name="explore_fediverse_stories">Artiklar som folk delar</string>
-    <string name="explore_fediverse_tag_note">Nyaste inläggen först, från %1$s</string>
     <string name="explore_fediverse_sheet_title">Utforska en annan server</string>
     <string name="explore_fediverse_sheet_note">Varje server visar vad dess egna användare delar. Välj en efter ämne eller språk, eller skriv in en annan.</string>
     <string name="explore_fediverse_settings">Inställningar för Utforska fediversum</string>

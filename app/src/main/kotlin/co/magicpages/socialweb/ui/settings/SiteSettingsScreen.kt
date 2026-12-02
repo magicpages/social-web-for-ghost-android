@@ -144,6 +144,10 @@ class SiteSettingsViewModel @AssistedInject constructor(
         }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+    /** How many hashtags are pinned to this account's Notes. */
+    val pinnedHashtagCount: StateFlow<Int> = settings.pinnedHashtags.map { it[accountId]?.size ?: 0 }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, settings.pinnedHashtags.value[accountId]?.size ?: 0)
+
     private val _topicChoices = MutableStateFlow<List<Topic>>(emptyList())
 
     /**
@@ -195,6 +199,7 @@ fun SiteSettingsScreen(
     onBack: () -> Unit,
     onOpenCategories: () -> Unit,
     onOpenBlocked: () -> Unit,
+    onOpenPinnedHashtags: () -> Unit,
     onOpenIdentity: () -> Unit,
     onSignInAgain: (siteUrl: String) -> Unit,
     onRemove: () -> Unit,
@@ -204,6 +209,7 @@ fun SiteSettingsScreen(
     val chosenTopics by viewModel.chosenTopics.collectAsStateWithLifecycle()
     val topicChoices by viewModel.topicChoices.collectAsStateWithLifecycle()
     val categoryCount by viewModel.categoryCount.collectAsStateWithLifecycle()
+    val pinnedCount by viewModel.pinnedHashtagCount.collectAsStateWithLifecycle()
     var choosingTopics by rememberSaveable { mutableStateOf(false) }
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var confirmingRemove by rememberSaveable { mutableStateOf(false) }
@@ -259,6 +265,18 @@ fun SiteSettingsScreen(
                     )
                     Explainer(stringResource(R.string.curator_settings_footer))
                 }
+
+                // Hashtags pinned from their own screen become pages of Notes; order and removal live here.
+                SectionTitle(R.string.notes_title, Modifier.padding(top = 16.dp))
+                LinkRow(
+                    title = stringResource(R.string.pinned_hashtags_title),
+                    status = pinnedCount.toString(),
+                    onClick = onOpenPinnedHashtags,
+                    index = 0,
+                    count = 1,
+                    icon = AppIcons.PushPin,
+                )
+                Explainer(stringResource(R.string.pinned_hashtags_footer))
 
                 SectionTitle(R.string.settings_colors, Modifier.padding(top = 16.dp))
                 ColorChoices(ui, viewModel::setColors)

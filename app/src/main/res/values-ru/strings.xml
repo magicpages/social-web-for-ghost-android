@@ -682,6 +682,17 @@
     <string name="settings_site_actions_footer">Войдите снова, если сеанс Ghost истёк или вы сменили пароль.</string>
     <string name="fediverse_not_public">%1$s показывает это только своим участникам.</string>
     <string name="explore_hashtags">Хештеги</string>
+    <string name="hashtag_pin">Закрепить хештег</string>
+    <string name="hashtag_unpin">Открепить хештег</string>
+    <string name="hashtag_fallback_note">%1$s не делится своими постами с этим хештегом. Эти посты взяты с %2$s.</string>
+    <string name="hashtag_unavailable">Не удалось загрузить посты с этим хештегом ни с %1$s, ни с %2$s.</string>
+    <string name="pinned_hashtags_title">Закреплённые хештеги</string>
+    <string name="pinned_hashtags_footer">Меняй порядок хештегов, закреплённых в Заметках, или открепляй их.</string>
+    <string name="pinned_hashtags_empty_title">Нет закреплённых хештегов</string>
+    <string name="pinned_hashtags_empty_note">Закрепи хештег на его экране, и его посты появятся в Заметках.</string>
+    <string name="pinned_hashtags_move_up">Поднять #%1$s</string>
+    <string name="pinned_hashtags_move_down">Опустить #%1$s</string>
+    <string name="pinned_hashtags_unpin">Открепить #%1$s</string>
     <string name="explore_fediverse_trending">Популярное на %1$s</string>
     <string name="explore_fediverse_change">Изменить</string>
     <string name="explore_fediverse_posts_empty">Сейчас на %1$s ничего не популярно.</string>
@@ -723,7 +734,6 @@
     <string name="explore_fediverse_members_note">Их самые популярные посты за последнее время. Лайки, ответы и подписки по-прежнему идут через ваш сайт.</string>
     <string name="explore_fediverse_members_empty">В последнее время никто на %1$s не публиковал ничего открыто.</string>
     <string name="explore_fediverse_stories">Чем делятся люди</string>
-    <string name="explore_fediverse_tag_note">Сначала новые посты, с %1$s</string>
     <string name="explore_fediverse_sheet_title">Обзор другого сервера</string>
     <string name="explore_fediverse_sheet_note">Каждый сервер показывает, чем делятся его люди. Выберите сервер по теме или языку или введите любой другой.</string>
     <string name="explore_fediverse_settings">Настройки обзора федиверса</string>

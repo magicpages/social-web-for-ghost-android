@@ -85,9 +85,13 @@ import co.magicpages.socialweb.ui.components.LocalMentionDirectory
 import co.magicpages.socialweb.ui.components.LocalOwnProfile
 import co.magicpages.socialweb.ui.components.PostLinks
 import co.magicpages.socialweb.ui.components.ProfileLinks
+import co.magicpages.socialweb.ui.components.HashtagLinks
+import co.magicpages.socialweb.data.fediverse.HashtagPin
 import co.magicpages.socialweb.ui.home.HomeScreen
 import co.magicpages.socialweb.ui.home.HomeTabRequests
 import co.magicpages.socialweb.ui.link.LinkLookupScreen
+import co.magicpages.socialweb.ui.hashtag.HashtagScreen
+import co.magicpages.socialweb.ui.hashtag.LocalOpenHashtag
 import co.magicpages.socialweb.ui.login.LoginScreen
 import co.magicpages.socialweb.ui.moderation.LocalModeration
 import co.magicpages.socialweb.ui.moderation.LocalOpenReport
@@ -111,6 +115,7 @@ import co.magicpages.socialweb.ui.reach.ReachScreen
 import co.magicpages.socialweb.ui.settings.BlockedScreen
 import co.magicpages.socialweb.ui.settings.FediverseSettingsScreen
 import co.magicpages.socialweb.ui.settings.NotificationSettingsScreen
+import co.magicpages.socialweb.ui.settings.PinnedHashtagsScreen
 import co.magicpages.socialweb.ui.settings.SettingsScreen
 import co.magicpages.socialweb.ui.settings.HandleSettingsScreen
 import co.magicpages.socialweb.ui.settings.SiteSettingsScreen
@@ -163,6 +168,10 @@ private val OwnProfileKey = ProfileKey("me")
 @Serializable
 data class LinkKey(val url: String, val asPost: Boolean = true, val asProfile: Boolean = true) : NavKey
 
+/** A hashtag's timeline: the public posts under [tag] on [server], the one its link pointed to. */
+@Serializable
+data class HashtagKey(val tag: String, val server: String) : NavKey
+
 /**
  * The screen a fedi.pub link opens, with the link as its browser fallback: the profile, or the note's thread
  * (whose screen works out the note's ActivityPub ID from the link). Null for any other address.
@@ -208,6 +217,10 @@ data class CategoriesKey(val accountId: String) : NavKey
 /** The accounts and servers the signed-in site [accountId] has blocked, with a way to unblock each. */
 @Serializable
 data class BlockedKey(val accountId: String) : NavKey
+
+/** The hashtags the signed-in site [accountId] has pinned to Notes, to put in order or unpin. */
+@Serializable
+data class PinnedHashtagsKey(val accountId: String) : NavKey
 
 /** About: the app's version, links, and licenses. */
 @Serializable
@@ -474,9 +487,11 @@ private fun SignedInNavigation(
             override fun openUri(uri: String) {
                 val profile = ProfileLinks.parse(uri)
                 val fediPub = fediPubKey(uri)
+                val hashtag = HashtagLinks.parse(uri)
                 when {
                     profile != null -> push(profileKey(profile.first, profile.second))
                     fediPub != null -> push(fediPub)
+                    hashtag != null -> push(HashtagKey(hashtag.tag, hashtag.server))
                     PostLinks.matches(uri) -> push(PostKey(uri, uri, resolve = true))
                     FediverseProfileLink.isLikelyProfile(uri) -> push(LinkKey(uri, asPost = false))
                     else -> browser.openUri(uri)
@@ -507,6 +522,12 @@ private fun SignedInNavigation(
     }
     // Provided through a static local: a new lambda each recomposition would recompose every screen below.
     val openReport: (ReportKey) -> Unit = remember(backStack) { { key: ReportKey -> if (backStack.lastOrNull() != key) backStack.add(key) } }
+    val openHashtag: (HashtagPin) -> Unit = remember(backStack) {
+        { pin: HashtagPin ->
+            val key = HashtagKey(pin.tag, pin.server)
+            if (backStack.lastOrNull() != key) backStack.add(key)
+        }
+    }
     // The tabs are the list pane, threads and profiles the detail pane; settings and the like stay full-screen.
     val listDetailStrategy = rememberListDetailSceneStrategy<NavKey>(
         // Back steps through what was opened in the detail pane one screen at a time, as on a phone.
@@ -523,6 +544,7 @@ private fun SignedInNavigation(
         LocalBrowserUriHandler provides browser,
         LocalOpenReport provides openReport,
         LocalReaderSites provides readerSites,
+        LocalOpenHashtag provides openHashtag,
     ) {
         NavDisplay(
             backStack = backStack,
@@ -626,6 +648,18 @@ private fun SignedInNavigation(
                         )
                     }
                 }
+                entry<HashtagKey>(clazzContentKey = contentKey, metadata = detailMetadata) { key ->
+                    SharedEdgeInsets(WindowInsetsSides.Start) {
+                        HashtagScreen(
+                            key.tag,
+                            key.server,
+                            onBack = back,
+                            onOpenPost = openPost,
+                            onOpenProfile = openProfile,
+                            onSignOut = onSignOut,
+                        )
+                    }
+                }
                 entry<FollowsKey>(clazzContentKey = contentKey, metadata = detailMetadata) { key ->
                     SharedEdgeInsets(WindowInsetsSides.Start) {
                         FollowsScreen(
@@ -671,6 +705,7 @@ private fun SignedInNavigation(
                         onBack = back,
                         onOpenCategories = { push(CategoriesKey(key.accountId)) },
                         onOpenBlocked = { push(BlockedKey(key.accountId)) },
+                        onOpenPinnedHashtags = { push(PinnedHashtagsKey(key.accountId)) },
                         onOpenIdentity = { push(HandleKey(key.accountId)) },
                         onSignInAgain = { push(AddSiteKey(it)) },
                         onRemove = {
@@ -680,6 +715,9 @@ private fun SignedInNavigation(
                     )
                 }
                 entry<CategoriesKey>(clazzContentKey = contentKey) { key -> TopicSettingsScreen(accountId = key.accountId, onBack = back) }
+                entry<PinnedHashtagsKey>(clazzContentKey = contentKey) { key ->
+                    PinnedHashtagsScreen(accountId = key.accountId, onBack = back)
+                }
                 entry<HandleKey>(clazzContentKey = contentKey) { key ->
                     // Every section is saved on the site itself, so it reads the same as in Ghost Admin.
                     HandleSettingsScreen(accountId = key.accountId, onBack = back)

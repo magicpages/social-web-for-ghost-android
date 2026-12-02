@@ -654,6 +654,17 @@
     <string name="settings_site_actions_footer">Log opnieuw in als je Ghost-sessie is verlopen of je je wachtwoord hebt gewijzigd.</string>
     <string name="fediverse_not_public">%1$s laat dit alleen aan de eigen leden zien.</string>
     <string name="explore_hashtags">Hashtags</string>
+    <string name="hashtag_pin">Hashtag vastzetten</string>
+    <string name="hashtag_unpin">Hashtag losmaken</string>
+    <string name="hashtag_fallback_note">%1$s deelt zijn berichten met deze hashtag niet. Deze komen van %2$s.</string>
+    <string name="hashtag_unavailable">Berichten met deze hashtag konden niet worden geladen van %1$s of %2$s.</string>
+    <string name="pinned_hashtags_title">Vastgezette hashtags</string>
+    <string name="pinned_hashtags_footer">Orden de hashtags die aan Notities zijn vastgezet, of maak ze los.</string>
+    <string name="pinned_hashtags_empty_title">Geen vastgezette hashtags</string>
+    <string name="pinned_hashtags_empty_note">Zet een hashtag vast op zijn eigen scherm om zijn berichten in Notities te zien.</string>
+    <string name="pinned_hashtags_move_up">#%1$s omhoog</string>
+    <string name="pinned_hashtags_move_down">#%1$s omlaag</string>
+    <string name="pinned_hashtags_unpin">#%1$s losmaken</string>
     <string name="explore_fediverse_trending">Populair op %1$s</string>
     <string name="explore_fediverse_change">Wijzigen</string>
     <string name="explore_fediverse_posts_empty">Er is nu niets populair op %1$s.</string>
@@ -693,7 +704,6 @@
     <string name="explore_fediverse_members_note">Hun populairste berichten van de laatste tijd. Likes, reacties en volgen lopen nog steeds via je site.</string>
     <string name="explore_fediverse_members_empty">Niemand op %1$s heeft de laatste tijd iets openbaar geplaatst.</string>
     <string name="explore_fediverse_stories">Verhalen die mensen delen</string>
-    <string name="explore_fediverse_tag_note">Nieuwste berichten eerst, van %1$s</string>
     <string name="explore_fediverse_sheet_title">Een andere server verkennen</string>
     <string name="explore_fediverse_sheet_note">Elke server laat zien wat zijn eigen mensen delen. Kies er een op onderwerp of taal, of typ een andere in.</string>
     <string name="explore_fediverse_settings">Instellingen voor Fediverse verkennen</string>

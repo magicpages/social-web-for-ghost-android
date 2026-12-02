@@ -23,6 +23,8 @@ import androidx.paging.LoadState
 import co.magicpages.socialweb.R
 import co.magicpages.socialweb.data.activitypub.SocialWebException
 import co.magicpages.socialweb.data.fediverse.PublicServerException
+import co.magicpages.socialweb.data.fediverse.HashtagUnavailableException
+import co.magicpages.socialweb.data.fediverse.FallbackServer
 import co.magicpages.socialweb.data.ghost.GhostException
 import co.magicpages.socialweb.ui.posts.StoppedOnEmptyPages
 import co.magicpages.socialweb.ui.theme.Gutter
@@ -38,6 +40,7 @@ fun errorMessage(error: Throwable): String = when (error) {
         stringResource(R.string.error_unexpected, error.status)
     }
     is GhostException.Unexpected -> stringResource(R.string.error_unexpected, error.status)
+    is HashtagUnavailableException -> stringResource(R.string.hashtag_unavailable, error.server, FallbackServer)
     is PublicServerException -> when {
         error.notPublic -> stringResource(R.string.fediverse_not_public, error.server)
         error.status == 429 -> stringResource(R.string.fediverse_rate_limited, error.server)

@@ -710,6 +710,17 @@
     <string name="settings_site_actions_footer">سجّل الدخول مرة أخرى عند انتهاء جلسة Ghost أو بعد تغيير كلمة المرور.</string>
     <string name="fediverse_not_public">لا يعرض %1$s هذا إلا لأعضائه.</string>
     <string name="explore_hashtags">الوسوم</string>
+    <string name="hashtag_pin">تثبيت الوسم</string>
+    <string name="hashtag_unpin">إلغاء تثبيت الوسم</string>
+    <string name="hashtag_fallback_note">%1$s لا يشارك منشوراته لهذا الوسم. هذه المنشورات من %2$s.</string>
+    <string name="hashtag_unavailable">تعذّر تحميل منشورات هذا الوسم من %1$s أو %2$s.</string>
+    <string name="pinned_hashtags_title">الوسوم المثبتة</string>
+    <string name="pinned_hashtags_footer">رتّب الوسوم المثبتة في الملاحظات أو ألغِ تثبيتها.</string>
+    <string name="pinned_hashtags_empty_title">لا وسوم مثبتة</string>
+    <string name="pinned_hashtags_empty_note">ثبّت وسمًا من شاشته لترى منشوراته في الملاحظات.</string>
+    <string name="pinned_hashtags_move_up">نقل #%1$s لأعلى</string>
+    <string name="pinned_hashtags_move_down">نقل #%1$s لأسفل</string>
+    <string name="pinned_hashtags_unpin">إلغاء تثبيت #%1$s</string>
     <string name="explore_fediverse_trending">الرائج على %1$s</string>
     <string name="explore_fediverse_change">تغيير</string>
     <string name="explore_fediverse_posts_empty">لا شيء رائج على %1$s الآن.</string>
@@ -753,7 +764,6 @@
     <string name="explore_fediverse_members_note">أكثر منشوراتهم رواجًا مؤخرًا. الإعجابات والردود والمتابعات لا تزال تمر عبر موقعك.</string>
     <string name="explore_fediverse_members_empty">لم ينشر أحد على %1$s شيئًا علنيًا مؤخرًا.</string>
     <string name="explore_fediverse_stories">قصص يشاركها الناس</string>
-    <string name="explore_fediverse_tag_note">الأحدث أولًا، من %1$s</string>
     <string name="explore_fediverse_sheet_title">استكشاف خادم آخر</string>
     <string name="explore_fediverse_sheet_note">يعرض كل خادم ما يشاركه أهله. اختر واحدًا حسب الموضوع أو اللغة، أو اكتب أي خادم آخر.</string>
     <string name="explore_fediverse_settings">إعدادات استكشاف الفديفرس</string>
