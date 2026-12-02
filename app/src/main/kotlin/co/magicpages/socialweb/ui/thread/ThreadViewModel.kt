@@ -29,6 +29,7 @@ import co.magicpages.socialweb.data.member.MemberSessions
 import co.magicpages.socialweb.ui.article.ArticleAccess
 import co.magicpages.socialweb.ui.article.ArticleDocument
 import co.magicpages.socialweb.ui.article.ArticleParser
+import co.magicpages.socialweb.ui.posts.bylineWriters
 import co.magicpages.socialweb.ui.posts.FeedItem
 import co.magicpages.socialweb.ui.posts.ReplyComposer
 import co.magicpages.socialweb.ui.posts.displayName
@@ -438,9 +439,9 @@ class ThreadViewModel @AssistedInject constructor(
             } catch (e: SocialWebException) {
                 emptyList()
             }
-            val found = fromService.ifEmpty {
-                // Not the publication's own name again.
-                articleWriters.load(post.url).filterNot { it.name.equals(post.author.displayName.trim(), ignoreCase = true) }
+            // Not the publication's own name as its writer too, whichever source the writers come from.
+            val found = bylineWriters(fromService, post.author.displayName).ifEmpty {
+                bylineWriters(articleWriters.load(post.url), post.author.displayName)
             }
             if (found.isEmpty()) return@launch
             writers = PostMetadata(ghostAuthors = found)

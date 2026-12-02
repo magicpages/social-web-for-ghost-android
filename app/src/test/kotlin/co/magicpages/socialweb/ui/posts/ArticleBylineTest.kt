@@ -25,9 +25,16 @@ class ArticleBylineTest {
     }
 
     @Test
-    fun `several writers are shown in order, even when one matches the author`() {
+    fun `several writers are shown in order, without one named like the author`() {
         assertEquals(listOf("Ana", "Ben"), bylineNames(writers("Ana", "Ben"), "Site"))
-        assertEquals(listOf("Site", "Ben"), bylineNames(writers("Site", "Ben"), "Site"))
+        assertEquals(listOf("Ben"), bylineNames(writers("Site", "Ben"), "Site"))
+    }
+
+    @Test
+    fun `names match ignoring accents and spacing`() {
+        assertEquals(listOf("Ayşe Yılmaz"), bylineNames(writers("Synaps  Media ", "synaps media", "Ayşe Yılmaz"), "Synaps Media"))
+        assertEquals(emptyList<String>(), bylineNames(writers("Café Bülten"), "cafe bulten"))
+        assertEquals(2, bylineNames(writers("Ana", "Ben"), " ").size)
     }
 
     @Test
