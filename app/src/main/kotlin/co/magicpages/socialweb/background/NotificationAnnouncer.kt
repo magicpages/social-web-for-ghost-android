@@ -12,8 +12,10 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.PendingIntentCompat
+import androidx.core.app.Person
 import androidx.core.app.RemoteInput
 import androidx.core.content.ContextCompat
+import androidx.core.content.LocusIdCompat
 import co.magicpages.socialweb.MainActivity
 import co.magicpages.socialweb.R
 import co.magicpages.socialweb.data.account.StoredAccount
@@ -33,7 +35,10 @@ import javax.inject.Singleton
  * on their own, name the account's site, and open the app on that account.
  */
 @Singleton
-class NotificationAnnouncer @Inject constructor(@ApplicationContext private val context: Context) {
+class NotificationAnnouncer @Inject internal constructor(
+    @ApplicationContext private val context: Context,
+    private val conversations: SiteConversations,
+) {
     private val manager = NotificationManagerCompat.from(context)
 
     /** Safe to call repeatedly. Android 13 only shows the permission dialog for apps that have a channel. */
@@ -53,25 +58,32 @@ class NotificationAnnouncer @Inject constructor(@ApplicationContext private val 
             val tag = active.tag ?: continue
             if (tag.startsWith(tagPrefix(accountId))) manager.cancel(tag, active.id)
         }
+        conversations.remove(accountId)
     }
 
     /**
      * One system notification per item for the newest [MaxIndividual], bundled under a summary
      * for the whole batch. [notifications] are [account]'s, newest first. Does nothing without permission.
+     * From [accountCount] accounts on the items are messages from the site, which Android shows with the site's avatar.
      */
-    fun announce(account: StoredAccount, notifications: List<Notification>) {
+    suspend fun announce(account: StoredAccount, notifications: List<Notification>, accountCount: Int) {
         if (notifications.isEmpty() || !canAnnounce()) return
         ensureChannel()
         val tap = openNotificationsTab(account.id)
         val items = notifications.take(MaxIndividual).map { it.toItem() }
         val site = account.site.title.ifBlank { account.profile.handle }
         val group = GroupKeyPrefix + account.id
+        val avatarUrl = if (ConversationAlert.showsSite(accountCount)) ConversationAlert.avatarUrl(account) else null
+        val bitmap = avatarUrl?.let { conversations.loadAvatar(it) }
+        val sender = bitmap?.let { conversations.person(account.id, site, it) }
+        // Android only treats the alerts as a conversation when the shortcut exists.
+        sender?.let { conversations.publish(account.id, it) }
 
         try {
             // Oldest first, so the newest ends up on top of the shade.
             for (item in items.asReversed()) {
-                val posted = item.toItemNotification(account.id, site, group)
-                manager.notify(posted.tag, posted.id, posted.build(outcome = null, quiet = false))
+                val posted = item.toItemNotification(account.id, site, group, avatarUrl.takeIf { sender != null })
+                manager.notify(posted.tag, posted.id, posted.build(outcome = null, quiet = false, sender))
             }
             manager.notify(tagPrefix(account.id) + SummaryTag, SummaryId, summary(notifications.size, items, tap, site, group))
         } catch (_: SecurityException) {
@@ -83,11 +95,13 @@ class NotificationAnnouncer @Inject constructor(@ApplicationContext private val 
      * Posts [item] again showing what its button did: the result, and Like turned into Unlike. It
      * replaces the notification the button was on, which also ends the inline reply's spinner.
      */
-    internal fun update(item: ItemNotification, state: ItemState) {
+    internal suspend fun update(item: ItemNotification, state: ItemState) {
         if (!canAnnounce()) return
         val posted = item.copy(liked = state.liked)
+        // The avatar cache has the picture by now; if not, the notification goes back to a plain one.
+        val sender = posted.sender()
         try {
-            manager.notify(posted.tag, posted.id, posted.build(state.outcome, quiet = true))
+            manager.notify(posted.tag, posted.id, posted.build(state.outcome, quiet = true, sender))
         } catch (_: SecurityException) {
             // The permission was withdrawn after canAnnounce().
         }
@@ -95,6 +109,12 @@ class NotificationAnnouncer @Inject constructor(@ApplicationContext private val 
 
     internal fun cancel(item: ItemNotification) {
         manager.cancel(item.tag, item.id)
+    }
+
+    /** The site as the sender of [this] notification; null for a plain notification or when the picture doesn't load. */
+    private suspend fun ItemNotification.sender(): Person? {
+        val bitmap = avatarUrl?.let { conversations.loadAvatar(it) } ?: return null
+        return conversations.person(accountId, site, bitmap)
     }
 
     private fun summary(count: Int, items: List<NotificationItem>, tap: PendingIntent, site: String, group: String) =
@@ -137,7 +157,7 @@ class NotificationAnnouncer @Inject constructor(@ApplicationContext private val 
         }
     }
 
-    private fun NotificationItem.toItemNotification(accountId: String, site: String, group: String) = ItemNotification(
+    private fun NotificationItem.toItemNotification(accountId: String, site: String, group: String, avatarUrl: String?) = ItemNotification(
         accountId = accountId,
         tag = tagPrefix(accountId) + ItemTag,
         id = id.toLongOrNull()?.toInt() ?: id.hashCode(),
@@ -147,13 +167,15 @@ class NotificationAnnouncer @Inject constructor(@ApplicationContext private val 
         site = site,
         group = group,
         whenMillis = createdAtMillis,
+        avatarUrl = avatarUrl,
     )
 
     /**
      * [outcome] is what the last button did, if any: it replaces the text in the collapsed
      * notification and leads the expanded one, and a sent reply shows as the user's own line.
+     * With a [sender] the notification is a message from the site (see [ConversationAlert]).
      */
-    private fun ItemNotification.build(outcome: ActionOutcome?, quiet: Boolean): android.app.Notification {
+    private fun ItemNotification.build(outcome: ActionOutcome?, quiet: Boolean, sender: Person?): android.app.Notification {
         val banner = when (outcome) {
             null -> null
             is ActionOutcome.ReplySent -> context.getString(R.string.reply_posted)
@@ -170,14 +192,25 @@ class NotificationAnnouncer @Inject constructor(@ApplicationContext private val 
             .setContentTitle(title)
             .setContentText(status ?: body)
             .setSubText(site)
-            .setStyle(expanded?.let { NotificationCompat.BigTextStyle().bigText(it) })
+            .setStyle(
+                if (sender != null) messages(outcome, status, sender)
+                else expanded?.let { NotificationCompat.BigTextStyle().bigText(it) },
+            )
             .setCategory(NotificationCompat.CATEGORY_SOCIAL)
             .setGroup(group)
             // Updates after a button must not make the phone ring again.
             .setOnlyAlertOnce(true)
             .setSilent(quiet)
             .also { builder -> whenMillis?.let { builder.setWhen(it).setShowWhen(true) } }
-            .also { builder -> (outcome as? ActionOutcome.ReplySent)?.let { builder.setRemoteInputHistory(arrayOf(it.text)) } }
+            .also { builder ->
+                if (sender != null) {
+                    val id = ConversationAlert.shortcutId(accountId)
+                    builder.setShortcutId(id).setLocusId(LocusIdCompat(id))
+                } else {
+                    // A messaging style shows the sent reply as a message instead.
+                    (outcome as? ActionOutcome.ReplySent)?.let { builder.setRemoteInputHistory(arrayOf(it.text)) }
+                }
+            }
             .also { builder ->
                 if (postId != null) {
                     builder.addAction(likeAction())
@@ -187,6 +220,22 @@ class NotificationAnnouncer @Inject constructor(@ApplicationContext private val 
             .setContentIntent(openNotificationsTab(accountId))
             .setAutoCancel(true)
             .build()
+    }
+
+    /**
+     * What happened, in the Notifications tab's words, as a message from the site. What a button did
+     * follows it: a sent reply as the user's own message, a failure as a line from the site.
+     */
+    private fun ItemNotification.messages(outcome: ActionOutcome?, status: String?, sender: Person): NotificationCompat.MessagingStyle {
+        val me = Person.Builder().setName(context.getString(R.string.notification_you)).build()
+        val style = NotificationCompat.MessagingStyle(me)
+        style.addMessage(listOfNotNull(title, body).joinToString("\n"), whenMillis ?: System.currentTimeMillis(), sender)
+        when (outcome) {
+            null -> Unit
+            is ActionOutcome.ReplySent -> style.addMessage(outcome.text, System.currentTimeMillis(), me)
+            is ActionOutcome.ReplyFailed, ActionOutcome.LikeFailed -> status?.let { style.addMessage(it, System.currentTimeMillis(), sender) }
+        }
+        return style
     }
 
     /** Like, or once it was used, Unlike: tapping it again takes the like back. */

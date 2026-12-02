@@ -234,6 +234,7 @@
         <item quantity="other">%1$d nye notifikationer</item>
     </plurals>
     <string name="notification_reply_text">Dit svar: %1$s</string>
+    <string name="notification_you">Dig</string>
 
     <string name="settings_title">Indstillinger</string>
     <string name="settings_notifications">Notifikationer</string>

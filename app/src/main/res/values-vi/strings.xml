@@ -227,6 +227,7 @@
         <item quantity="other">%1$d thông báo mới</item>
     </plurals>
     <string name="notification_reply_text">Câu trả lời của bạn: %1$s</string>
+    <string name="notification_you">Bạn</string>
 
     <string name="settings_title">Cài đặt</string>
     <string name="settings_notifications">Thông báo</string>

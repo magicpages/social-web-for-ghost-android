@@ -35,8 +35,9 @@ class NotificationCheckWorker @AssistedInject constructor(
 ) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         var retry = false
-        for (account in accounts.accounts.first()) {
-            if (check(account) == Outcome.Retry) retry = true
+        val signedIn = accounts.accounts.first()
+        for (account in signedIn) {
+            if (check(account, signedIn.size) == Outcome.Retry) retry = true
         }
         // Accounts that were checked have moved their markers on, so a retry can't announce anything twice.
         return if (retry) Result.retry() else Result.success()
@@ -44,7 +45,7 @@ class NotificationCheckWorker @AssistedInject constructor(
 
     private enum class Outcome { Done, Retry }
 
-    private suspend fun check(account: StoredAccount): Outcome {
+    private suspend fun check(account: StoredAccount, accountCount: Int): Outcome {
         val page = try {
             client.notifications(account.site, account.credential)
         } catch (_: GhostException.Network) {
@@ -59,7 +60,7 @@ class NotificationCheckWorker @AssistedInject constructor(
         // The filter in the settings is the same for every account.
         val outcome = prefs.check(account, page.notifications, settings.announcedTypes.value)
         // In the foreground the list in the app shows them; they must not be announced later either.
-        if (outcome.announce.isNotEmpty() && !isAppInForeground()) announcer.announce(account, outcome.announce)
+        if (outcome.announce.isNotEmpty() && !isAppInForeground()) announcer.announce(account, outcome.announce, accountCount)
         return Outcome.Done
     }
 

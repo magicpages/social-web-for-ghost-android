@@ -54,6 +54,8 @@ internal data class ItemNotification(
     val whenMillis: Long?,
     /** Whether the like button has been used: the button then offers to undo it. */
     val liked: Boolean = false,
+    /** The site's picture when the notification is a message from the site (see [ConversationAlert]); null for a plain one. */
+    val avatarUrl: String? = null,
 ) {
     fun putInto(intent: Intent): Intent = intent
         .putExtra(ExtraAccount, accountId)
@@ -65,6 +67,7 @@ internal data class ItemNotification(
         .putExtra(ExtraSite, site)
         .putExtra(ExtraGroup, group)
         .putExtra(ExtraLiked, liked)
+        .putExtra(ExtraAvatar, avatarUrl)
         .also { if (whenMillis != null) it.putExtra(ExtraWhen, whenMillis) }
 
     companion object {
@@ -78,6 +81,7 @@ internal data class ItemNotification(
         private const val ExtraGroup = "group"
         private const val ExtraWhen = "when"
         private const val ExtraLiked = "liked"
+        private const val ExtraAvatar = "avatar"
 
         /** Null for an intent that isn't one of ours. */
         fun from(intent: Intent): ItemNotification? {
@@ -95,6 +99,7 @@ internal data class ItemNotification(
                 group = intent.getStringExtra(ExtraGroup).orEmpty(),
                 whenMillis = if (intent.hasExtra(ExtraWhen)) intent.getLongExtra(ExtraWhen, 0) else null,
                 liked = intent.getBooleanExtra(ExtraLiked, false),
+                avatarUrl = intent.getStringExtra(ExtraAvatar),
             )
         }
     }

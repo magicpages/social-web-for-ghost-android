@@ -227,6 +227,7 @@
         <item quantity="other">新しい通知が%1$d件あります</item>
     </plurals>
     <string name="notification_reply_text">あなたの返信：%1$s</string>
+    <string name="notification_you">あなた</string>
 
     <string name="settings_title">設定</string>
     <string name="settings_notifications">通知</string>
