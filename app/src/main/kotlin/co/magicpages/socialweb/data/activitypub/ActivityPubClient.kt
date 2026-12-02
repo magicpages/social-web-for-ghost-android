@@ -188,9 +188,20 @@ class ActivityPubClient @Inject constructor(
     suspend fun post(site: GhostSite, credential: Credential, id: String): Post =
         decode(send(site, credential, HttpMethod.Get, "post/${id.encodeURLParameter()}"))
 
-    /** A post with its ancestors and a page of replies; [next] pages through the replies. */
+    /**
+     * A post with its ancestors and a page of replies; [next] pages through the replies.
+     *
+     * Asks for `format=reader`: since TryGhost/ActivityPub#2501 the service strips classes and
+     * styles from content unless asked, and the article reader needs Ghost's `kg-` card classes.
+     * The app draws content natively, so the unstripped HTML is no risk here.
+     */
     suspend fun replies(site: GhostSite, credential: Credential, postId: String, next: String? = null): ReplyChain =
-        decode(send(site, credential, HttpMethod.Get, "replies/${postId.encodeURLParameter()}", params = arrayOf("next" to next)))
+        decode(
+            send(
+                site, credential, HttpMethod.Get, "replies/${postId.encodeURLParameter()}",
+                params = arrayOf("next" to next, "format" to "reader"),
+            ),
+        )
 
     suspend fun follow(site: GhostSite, credential: Credential, handle: String) {
         send(site, credential, HttpMethod.Post, "actions/follow/${handle.encodeURLPathPart()}")

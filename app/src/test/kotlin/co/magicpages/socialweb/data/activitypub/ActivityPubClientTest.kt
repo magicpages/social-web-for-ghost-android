@@ -426,6 +426,8 @@ class ActivityPubClientTest {
             "/.ghost/activitypub/v1/replies/https%3A%2F%2Fexample.com%2Fnotes%2F2",
             requests.last().url.encodedPath,
         )
+        // Without it, the service strips the card classes the article reader draws from.
+        assertEquals("reader", requests.last().url.parameters["format"])
         assertEquals(listOf("https://remote.example/notes/1"), thread.ancestors.chain.map { it.id })
         assertTrue(thread.ancestors.hasMore)
         assertEquals("https://example.com/notes/2", thread.post.id)
