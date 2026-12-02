@@ -48,9 +48,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import co.magicpages.socialweb.R
 import co.magicpages.socialweb.data.activitypub.ActivityPubClient
+import co.magicpages.socialweb.data.activitypub.AltText
 import co.magicpages.socialweb.data.media.LocalImages
 import co.magicpages.socialweb.data.media.LocalImagesEntryPoint
 import coil3.compose.AsyncImage
@@ -246,8 +248,22 @@ fun AltTextDialog(altText: String, onAltTextChange: (String) -> Unit, onDone: ()
         text = {
             OutlinedTextField(
                 value = altText,
-                onValueChange = onAltTextChange,
+                // A paste past the limit keeps its first part, as the iOS field does.
+                onValueChange = { onAltTextChange(AltText.clamp(it)) },
                 placeholder = { Text(stringResource(R.string.note_alt_hint)) },
+                supportingText = if (AltText.showsCounter(altText)) {
+                    {
+                        val left = AltText.left(altText)
+                        val label = stringResource(R.string.note_alt_left, left)
+                        Text(
+                            left.toString(),
+                            textAlign = TextAlign.End,
+                            modifier = Modifier.fillMaxWidth().semantics { contentDescription = label },
+                        )
+                    }
+                } else {
+                    null
+                },
                 minLines = 3,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                 modifier = Modifier.fillMaxWidth().focusRequester(focus),

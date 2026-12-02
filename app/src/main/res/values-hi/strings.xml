@@ -211,6 +211,7 @@
     <string name="note_alt_add">इमेज का विवरण जोड़ें</string>
     <string name="note_alt_edit">इमेज का विवरण बदलें</string>
     <string name="note_alt_done">हो गया</string>
+    <string name="note_alt_left">%1$d वर्ण शेष</string>
     <string name="composer_close">बंद करें</string>
     <string name="note_discard_title">यह नोट छोड़ दें?</string>
     <string name="composer_discard">छोड़ दें</string>

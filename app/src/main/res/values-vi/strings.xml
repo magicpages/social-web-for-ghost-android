@@ -205,6 +205,7 @@
     <string name="note_alt_add">Thêm mô tả ảnh</string>
     <string name="note_alt_edit">Sửa mô tả ảnh</string>
     <string name="note_alt_done">Xong</string>
+    <string name="note_alt_left">Còn %1$d ký tự</string>
     <string name="composer_close">Đóng</string>
     <string name="note_discard_title">Bỏ ghi chú này?</string>
     <string name="composer_discard">Bỏ</string>

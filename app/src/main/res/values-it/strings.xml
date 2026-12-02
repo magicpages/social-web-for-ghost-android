@@ -217,6 +217,7 @@
     <string name="note_alt_add">Aggiungi descrizione dell\'immagine</string>
     <string name="note_alt_edit">Modifica descrizione dell\'immagine</string>
     <string name="note_alt_done">Fine</string>
+    <string name="note_alt_left">%1$d caratteri rimanenti</string>
     <string name="composer_close">Chiudi</string>
     <string name="note_discard_title">Scartare questa nota?</string>
     <string name="composer_discard">Scarta</string>

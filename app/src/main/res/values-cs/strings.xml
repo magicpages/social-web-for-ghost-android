@@ -223,6 +223,7 @@
     <string name="note_alt_add">Přidat popis obrázku</string>
     <string name="note_alt_edit">Upravit popis obrázku</string>
     <string name="note_alt_done">Hotovo</string>
+    <string name="note_alt_left">Zbývá znaků: %1$d</string>
     <string name="composer_close">Zavřít</string>
     <string name="note_discard_title">Zahodit tuto poznámku?</string>
     <string name="composer_discard">Zahodit</string>

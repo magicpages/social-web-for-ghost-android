@@ -235,6 +235,7 @@
     <string name="note_alt_add">إضافة وصف للصورة</string>
     <string name="note_alt_edit">تعديل وصف الصورة</string>
     <string name="note_alt_done">تم</string>
+    <string name="note_alt_left">%1$d حرفًا متبقيًا</string>
     <string name="composer_close">إغلاق</string>
     <string name="note_discard_title">تجاهل هذه الملاحظة؟</string>
     <string name="composer_discard">تجاهل</string>

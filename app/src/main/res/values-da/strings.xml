@@ -211,6 +211,7 @@
     <string name="note_alt_add">Tilføj billedbeskrivelse</string>
     <string name="note_alt_edit">Rediger billedbeskrivelse</string>
     <string name="note_alt_done">Færdig</string>
+    <string name="note_alt_left">%1$d tegn tilbage</string>
     <string name="composer_close">Luk</string>
     <string name="note_discard_title">Kasser denne note?</string>
     <string name="composer_discard">Kasser</string>

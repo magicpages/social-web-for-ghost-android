@@ -205,6 +205,7 @@
     <string name="note_alt_add">이미지 설명 추가</string>
     <string name="note_alt_edit">이미지 설명 수정</string>
     <string name="note_alt_done">완료</string>
+    <string name="note_alt_left">%1$d자 남음</string>
     <string name="composer_close">닫기</string>
     <string name="note_discard_title">이 노트를 삭제할까요?</string>
     <string name="composer_discard">삭제</string>

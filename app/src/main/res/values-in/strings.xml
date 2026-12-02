@@ -205,6 +205,7 @@
     <string name="note_alt_add">Tambahkan deskripsi gambar</string>
     <string name="note_alt_edit">Edit deskripsi gambar</string>
     <string name="note_alt_done">Selesai</string>
+    <string name="note_alt_left">Sisa %1$d karakter</string>
     <string name="composer_close">Tutup</string>
     <string name="note_discard_title">Buang catatan ini?</string>
     <string name="composer_discard">Buang</string>

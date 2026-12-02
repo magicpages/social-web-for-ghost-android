@@ -211,6 +211,7 @@
     <string name="note_alt_add">Lägg till bildbeskrivning</string>
     <string name="note_alt_edit">Redigera bildbeskrivning</string>
     <string name="note_alt_done">Klar</string>
+    <string name="note_alt_left">%1$d tecken kvar</string>
     <string name="composer_close">Stäng</string>
     <string name="note_discard_title">Kassera den här anteckningen?</string>
     <string name="composer_discard">Kassera</string>

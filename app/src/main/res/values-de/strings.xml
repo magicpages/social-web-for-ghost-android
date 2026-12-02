@@ -211,6 +211,7 @@
     <string name="note_alt_add">Bildbeschreibung hinzufügen</string>
     <string name="note_alt_edit">Bildbeschreibung bearbeiten</string>
     <string name="note_alt_done">Fertig</string>
+    <string name="note_alt_left">Noch %1$d Zeichen</string>
     <string name="composer_close">Schließen</string>
     <string name="note_discard_title">Diese Notiz verwerfen?</string>
     <string name="composer_discard">Verwerfen</string>

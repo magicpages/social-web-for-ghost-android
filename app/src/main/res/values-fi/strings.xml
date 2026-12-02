@@ -211,6 +211,7 @@
     <string name="note_alt_add">Lisää kuvaus kuvasta</string>
     <string name="note_alt_edit">Muokkaa kuvausta kuvasta</string>
     <string name="note_alt_done">Valmis</string>
+    <string name="note_alt_left">%1$d merkkiä jäljellä</string>
     <string name="composer_close">Sulje</string>
     <string name="note_discard_title">Hylätäänkö tämä muistiinpano?</string>
     <string name="composer_discard">Hylkää</string>

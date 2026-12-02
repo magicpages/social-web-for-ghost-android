@@ -223,6 +223,7 @@
     <string name="note_alt_add">Додати опис зображення</string>
     <string name="note_alt_edit">Змінити опис зображення</string>
     <string name="note_alt_done">Готово</string>
+    <string name="note_alt_left">Залишилось символів: %1$d</string>
     <string name="composer_close">Закрити</string>
     <string name="note_discard_title">Відкинути цю нотатку?</string>
     <string name="composer_discard">Відкинути</string>

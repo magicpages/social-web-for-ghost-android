@@ -211,6 +211,7 @@
     <string name="note_alt_add">Afbeeldingsbeschrijving toevoegen</string>
     <string name="note_alt_edit">Afbeeldingsbeschrijving bewerken</string>
     <string name="note_alt_done">Klaar</string>
+    <string name="note_alt_left">Nog %1$d tekens</string>
     <string name="composer_close">Sluiten</string>
     <string name="note_discard_title">Deze notitie weggooien?</string>
     <string name="composer_discard">Weggooien</string>

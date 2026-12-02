@@ -211,6 +211,7 @@
     <string name="note_alt_add">Görsel açıklaması ekle</string>
     <string name="note_alt_edit">Görsel açıklamasını düzenle</string>
     <string name="note_alt_done">Bitti</string>
+    <string name="note_alt_left">%1$d karakter kaldı</string>
     <string name="composer_close">Kapat</string>
     <string name="note_discard_title">Bu not silinsin mi?</string>
     <string name="composer_discard">Sil</string>

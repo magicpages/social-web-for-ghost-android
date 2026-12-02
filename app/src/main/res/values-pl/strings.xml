@@ -223,6 +223,7 @@
     <string name="note_alt_add">Dodaj opis obrazu</string>
     <string name="note_alt_edit">Edytuj opis obrazu</string>
     <string name="note_alt_done">Gotowe</string>
+    <string name="note_alt_left">Pozostało znaków: %1$d</string>
     <string name="composer_close">Zamknij</string>
     <string name="note_discard_title">Odrzucić tę notatkę?</string>
     <string name="composer_discard">Odrzuć</string>
