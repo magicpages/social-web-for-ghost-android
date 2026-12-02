@@ -249,6 +249,7 @@
     <string name="settings_open_notification_settings">Öppna aviseringsinställningar</string>
     <string name="settings_autoplay_videos">Spela upp videor automatiskt</string>
     <string name="settings_autoplay_videos_summary">Spela upp videor utan ljud medan de syns på skärmen.</string>
+    <string name="settings_autoplay_videos_saver">I Batterisparläge och Databesparing spelas videor och animerade bilder inte upp av sig själva, och Mastodon-bilder laddas mindre tills du öppnar dem. Att ta bort animationer i systeminställningarna stoppar dem också.</string>
     <string name="settings_colors">Färger</string>
     <string name="settings_colors_explainer">Appens färger medan du är inloggad på %1$s. Varje webbplats behåller sina egna.</string>
     <string name="settings_colors_site">Webbplatsens accentfärg</string>

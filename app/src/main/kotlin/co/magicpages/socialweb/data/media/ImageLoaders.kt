@@ -5,6 +5,7 @@ package co.magicpages.socialweb.data.media
 import android.content.Context
 import co.magicpages.socialweb.data.activitypub.AvatarRefresher
 import co.magicpages.socialweb.data.activitypub.FreshAvatars
+import coil3.Extras
 import coil3.ImageLoader
 import coil3.annotation.ExperimentalCoilApi
 import coil3.disk.DiskCache
@@ -53,7 +54,9 @@ class ImageLoaders @Inject constructor(
     private val memoryCache = MemoryCache.Builder().maxSizePercent(context).build()
 
     val general: ImageLoader by lazy {
-        create("image_cache", GENERAL_CACHE_BYTES, ExpiringCacheStrategy(GENERAL_TTL_MILLIS)) {}
+        create("image_cache", GENERAL_CACHE_BYTES, ExpiringCacheStrategy(GENERAL_TTL_MILLIS)) {
+            add(VariantFallbackInterceptor)
+        }
     }
 
     val avatars: ImageLoader by lazy {
@@ -155,4 +158,21 @@ private class FreshAvatarInterceptor(
     }
 
     private fun ImageRequest.withData(data: Any) = ImageRequest.Builder(this).data(data).build()
+}
+
+/** The address a request's smaller copy stands in for (see [ImageVariants]); [VariantFallbackInterceptor] loads it when the copy fails. */
+internal val OriginalUrl = Extras.Key<String?>(default = null)
+
+/**
+ * Loads the original when the smaller copy a server was expected to make is not there (a server that only
+ * looks like Mastodon or Ghost) or can't be read.
+ */
+internal object VariantFallbackInterceptor : Interceptor {
+    override suspend fun intercept(chain: Interceptor.Chain): ImageResult {
+        val result = chain.proceed()
+        if (result !is ErrorResult) return result
+        val original = chain.request.extras[OriginalUrl] ?: return result
+        val request = ImageRequest.Builder(chain.request).data(original).build()
+        return chain.withRequest(request).proceed()
+    }
 }

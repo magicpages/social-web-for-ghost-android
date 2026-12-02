@@ -249,6 +249,7 @@
     <string name="settings_open_notification_settings">Bildirim ayarlarını aç</string>
     <string name="settings_autoplay_videos">Videoları otomatik oynat</string>
     <string name="settings_autoplay_videos_summary">Videolar ekrandayken sessiz oynatılır.</string>
+    <string name="settings_autoplay_videos_saver">Pil Tasarrufu ve Veri Tasarrufu açıkken videolar ve hareketli görseller kendiliğinden oynamaz, Mastodon görselleri de siz açana kadar küçük yüklenir. Sistem ayarlarında animasyonları kaldırmak da bunları durdurur.</string>
     <string name="settings_colors">Renkler</string>
     <string name="settings_colors_explainer">%1$s sitesinde oturum açıkken uygulamanın renkleri. Her sitenizin renkleri ayrı tutulur.</string>
     <string name="settings_colors_site">Sitenin vurgu rengi</string>

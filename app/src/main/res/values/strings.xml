@@ -328,6 +328,7 @@
     <string name="settings_open_notification_settings">Open notification settings</string>
     <string name="settings_autoplay_videos">Autoplay videos</string>
     <string name="settings_autoplay_videos_summary">Play videos without sound while they\'re on screen.</string>
+    <string name="settings_autoplay_videos_saver">In Battery Saver and Data Saver, videos and animated images don\'t play by themselves, and Mastodon images load smaller until you open them. Removing animations in the system settings stops them too.</string>
     <string name="settings_colors">Colors</string>
     <string name="settings_colors_explainer">The app\'s colors while you\'re signed in to %1$s. Each of your sites keeps its own.</string>
     <string name="settings_colors_site">Site accent color</string>

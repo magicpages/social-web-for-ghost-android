@@ -242,6 +242,7 @@
     <string name="settings_open_notification_settings">開啟通知設定</string>
     <string name="settings_autoplay_videos">自動播放影片</string>
     <string name="settings_autoplay_videos_summary">影片顯示在畫面上時，以靜音方式播放。</string>
+    <string name="settings_autoplay_videos_saver">在省電模式和數據節省模式下，影片和動態圖片不會自動播放，Mastodon 圖片會以較小尺寸載入，直到你開啟它們。在系統設定中移除動畫也會讓它們停止。</string>
     <string name="settings_colors">顏色</string>
     <string name="settings_colors_explainer">登入 %1$s 時應用程式使用的顏色。每個網站各自保存。</string>
     <string name="settings_colors_site">網站強調色</string>

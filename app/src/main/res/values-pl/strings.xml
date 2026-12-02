@@ -263,6 +263,7 @@
     <string name="settings_open_notification_settings">Otwórz ustawienia powiadomień</string>
     <string name="settings_autoplay_videos">Autoodtwarzanie wideo</string>
     <string name="settings_autoplay_videos_summary">Odtwarzaj wideo bez dźwięku, gdy jest widoczne na ekranie.</string>
+    <string name="settings_autoplay_videos_saver">W trybie Oszczędzanie baterii i Oszczędzanie danych filmy i animowane obrazy nie odtwarzają się same, a obrazy z Mastodona wczytują się w mniejszym rozmiarze, dopóki ich nie otworzysz. Usunięcie animacji w ustawieniach systemu też je zatrzymuje.</string>
     <string name="settings_colors">Kolory</string>
     <string name="settings_colors_explainer">Kolory aplikacji, gdy jesteś zalogowany w witrynie %1$s. Każda witryna ma własne.</string>
     <string name="settings_colors_site">Kolor akcentu witryny</string>

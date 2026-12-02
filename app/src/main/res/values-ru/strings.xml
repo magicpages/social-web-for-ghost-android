@@ -263,6 +263,7 @@
     <string name="settings_open_notification_settings">Открыть настройки уведомлений</string>
     <string name="settings_autoplay_videos">Автовоспроизведение видео</string>
     <string name="settings_autoplay_videos_summary">Воспроизводить видео без звука, пока они на экране.</string>
+    <string name="settings_autoplay_videos_saver">В режиме энергосбережения и при экономии трафика видео и анимированные изображения не воспроизводятся сами, а изображения Mastodon загружаются меньшего размера, пока вы их не откроете. Удаление анимации в настройках системы тоже останавливает их.</string>
     <string name="settings_colors">Цвета</string>
     <string name="settings_colors_explainer">Цвета приложения, пока вы вошли на сайт %1$s. У каждого вашего сайта свои цвета.</string>
     <string name="settings_colors_site">Акцентный цвет сайта</string>

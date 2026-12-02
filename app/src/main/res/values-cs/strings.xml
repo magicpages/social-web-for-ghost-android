@@ -263,6 +263,7 @@
     <string name="settings_open_notification_settings">Otevřít nastavení oznámení</string>
     <string name="settings_autoplay_videos">Automatické přehrávání videí</string>
     <string name="settings_autoplay_videos_summary">Přehrávat videa bez zvuku, když jsou na obrazovce.</string>
+    <string name="settings_autoplay_videos_saver">V režimu Spořič baterie a Spořič dat se videa a animované obrázky nepřehrávají samy a obrázky z Mastodonu se načítají menší, dokud je neotevřeš. Zastaví je i odstranění animací v nastavení systému.</string>
     <string name="settings_colors">Barvy</string>
     <string name="settings_colors_explainer">Barvy aplikace, když jste přihlášeni k webu %1$s. Každý z vašich webů si ponechává své vlastní.</string>
     <string name="settings_colors_site">Akcentová barva webu</string>

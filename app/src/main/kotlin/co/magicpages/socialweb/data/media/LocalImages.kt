@@ -4,6 +4,9 @@ import android.content.ContentResolver
 import android.content.Context
 import android.net.Uri
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.ImageDecoder
 import android.provider.OpenableColumns
 import android.webkit.MimeTypeMap
@@ -150,15 +153,28 @@ class LocalImages @Inject constructor(@ApplicationContext private val context: C
     }
 
     /**
-     * Loads [uri] like [load], but a photo over [maxBytes] (a phone camera's full-size shot, say) comes
-     * back scaled down to [MAX_PIXELS] and saved as JPEG, smaller still if it doesn't fit yet. An
-     * animated GIF or WebP stays too large, as re-encoding it would stop it moving.
+     * Loads [uri] like [load], but a picture longer than [MAX_EDGE] pixels (a phone camera's full-size shot,
+     * say) comes back scaled down to it and saved as JPEG, transparency on white, because the service keeps
+     * nothing larger. One over [maxBytes] is also scaled down, and saved smaller still if it doesn't fit yet.
+     * An animated GIF or WebP stays as it is (too large, if over [maxBytes]), as re-encoding it would stop it
+     * moving.
      */
     suspend fun loadFitted(uri: String, maxBytes: Long): Result {
         val loaded = load(uri, maxBytes)
+        if (loaded is Result.Loaded) {
+            if (!exceedsMaxEdge(loaded.image.bytes)) return loaded
+            // One at a time: a decoded photo takes about 16 MB, and a note can carry four.
+            return shrinking.withLock { shrink(uri, maxBytes) }.let { if (it is Result.Loaded) it else loaded }
+        }
         if (loaded != Result.TooLarge) return loaded
-        // One at a time: a decoded photo takes about 33 MB, and a note can carry four.
         return shrinking.withLock { shrink(uri, maxBytes) }
+    }
+
+    /** Whether the encoded picture is longer than [MAX_EDGE] on a side; read from its header, so it is never decoded. */
+    private fun exceedsMaxEdge(bytes: ByteArray): Boolean {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+        return maxOf(bounds.outWidth, bounds.outHeight) > MAX_EDGE
     }
 
     private val shrinking = Mutex()
@@ -179,17 +195,19 @@ class LocalImages @Inject constructor(@ApplicationContext private val context: C
                     if (info.isAnimated) throw Animated()
                     // Software, as a hardware bitmap can't be compressed without a copy.
                     decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-                    val (width, height) = fittedSize(info.size.width, info.size.height, maxPixels)
+                    val (width, height) = fittedSize(info.size.width, info.size.height, maxPixels, MAX_EDGE)
                     decoder.setTargetSize(width, height)
                 }
+                // JPEG has no transparency; left alone, the transparent parts would turn black.
+                val opaque = if (bitmap.hasAlpha()) bitmap.onWhite().also { bitmap.recycle() } else bitmap
                 try {
                     for (quality in JPEG_QUALITIES) {
                         val out = ByteArrayOutputStream()
-                        if (!bitmap.compress(Bitmap.CompressFormat.JPEG, quality, out)) return@withContext Result.Unreadable
+                        if (!opaque.compress(Bitmap.CompressFormat.JPEG, quality, out)) return@withContext Result.Unreadable
                         if (out.size() <= maxBytes) return@withContext Result.Loaded(LocalImage(out.toByteArray(), "image/jpeg", "$name.jpg"))
                     }
                 } finally {
-                    bitmap.recycle()
+                    opaque.recycle()
                 }
                 maxPixels /= 2
             }
@@ -233,8 +251,14 @@ class LocalImages @Inject constructor(@ApplicationContext private val context: C
         const val CAPTURE_DIR = "camera-captures"
         const val STAGING_MAX_AGE_MS = 24L * 60 * 60 * 1000
 
-        /** 3840 by 2160: what Mastodon scales a picture down to, so remote servers keep it as sent. */
-        const val MAX_PIXELS = 3840L * 2160
+        /**
+         * The longest side the service keeps: it fits every upload in 2000 by 2000 itself (Ghost's ActivityPub
+         * image processor), so nothing larger is sent. The same as iOS.
+         */
+        const val MAX_EDGE = 2000
+
+        /** The area a picture is scaled to first when [MAX_EDGE] alone leaves it over the byte limit; each retry halves it. */
+        const val MAX_PIXELS = MAX_EDGE.toLong() * MAX_EDGE
         const val SHRINK_STEPS = 3
         val JPEG_QUALITIES = intArrayOf(90, 80, 70)
 
@@ -253,17 +277,34 @@ class LocalImages @Inject constructor(@ApplicationContext private val context: C
 }
 
 /**
- * [width] by [height] scaled down, keeping its shape, to at most [maxPixels]; unchanged when it already
- * fits. A side can't go below one pixel, so a very thin picture gives up its shape on the long side
- * instead of going over [maxPixels].
+ * [width] by [height] scaled down, keeping its shape, to at most [maxPixels] and no more than [maxEdge] on
+ * its longer side; unchanged when it already fits. A side can't go below one pixel, so a very thin picture
+ * gives up its shape on the long side instead of going over [maxPixels].
  */
-fun fittedSize(width: Int, height: Int, maxPixels: Long): Pair<Int, Int> {
-    val pixels = width.toLong() * height
-    if (pixels <= maxPixels) return width to height
+fun fittedSize(width: Int, height: Int, maxPixels: Long, maxEdge: Int = Int.MAX_VALUE): Pair<Int, Int> {
+    val edge = maxOf(width, height)
+    // Whole numbers, so the long side lands on [maxEdge] exactly rather than a pixel short.
+    val (edgeWidth, edgeHeight) = when {
+        edge <= maxEdge -> width to height
+        width >= height -> maxEdge to (height.toLong() * maxEdge / width).toInt().coerceAtLeast(1)
+        else -> (width.toLong() * maxEdge / height).toInt().coerceAtLeast(1) to maxEdge
+    }
+    val pixels = edgeWidth.toLong() * edgeHeight
+    if (pixels <= maxPixels) return edgeWidth to edgeHeight
     val scale = sqrt(maxPixels.toDouble() / pixels)
-    val fittedWidth = (width * scale).toLong().coerceIn(1, maxPixels)
-    val fittedHeight = (height * scale).toLong().coerceIn(1, maxPixels / fittedWidth)
+    val fittedWidth = (edgeWidth * scale).toLong().coerceIn(1, maxPixels)
+    val fittedHeight = (edgeHeight * scale).toLong().coerceIn(1, maxPixels / fittedWidth)
     return fittedWidth.toInt() to fittedHeight.toInt()
+}
+
+/** This bitmap drawn over white: JPEG has no transparency, and its transparent parts would otherwise turn black. */
+private fun Bitmap.onWhite(): Bitmap {
+    val flat = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+    Canvas(flat).apply {
+        drawColor(Color.WHITE)
+        drawBitmap(this@onWhite, 0f, 0f, null)
+    }
+    return flat
 }
 
 /** Lets composables, which can't be injected, reach [LocalImages]. */

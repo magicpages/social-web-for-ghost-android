@@ -88,6 +88,7 @@ import co.magicpages.socialweb.R
 import co.magicpages.socialweb.data.activitypub.Author
 import co.magicpages.socialweb.data.activitypub.Post
 import co.magicpages.socialweb.data.activitypub.GhostAuthor
+import co.magicpages.socialweb.data.media.ImageRole
 import co.magicpages.socialweb.ui.browser.PortalPage
 import co.magicpages.socialweb.ui.browser.openPortal
 import co.magicpages.socialweb.ui.browser.portalUrl
@@ -98,6 +99,7 @@ import co.magicpages.socialweb.ui.components.emojiSourceId
 import co.magicpages.socialweb.ui.components.HtmlText
 import co.magicpages.socialweb.ui.components.LocalImageViewer
 import co.magicpages.socialweb.ui.components.ViewerImage
+import co.magicpages.socialweb.ui.media.rememberFeedImageRequest
 import co.magicpages.socialweb.ui.posts.MaxContentWidth
 import co.magicpages.socialweb.ui.posts.articleWriters
 import co.magicpages.socialweb.ui.posts.displayName
@@ -180,7 +182,7 @@ private fun ArticleHeader(post: Post, dek: String?, onOpenProfile: (Author) -> U
         post.featureImageUrl?.takeIf { it.isNotBlank() }?.let { url ->
             val viewer = LocalImageViewer.current
             AsyncImage(
-                model = url,
+                model = rememberFeedImageRequest(url, ImageRole.Cover),
                 contentDescription = stringResource(R.string.image_cover),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier

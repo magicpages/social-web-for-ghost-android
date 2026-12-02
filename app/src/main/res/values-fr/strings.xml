@@ -256,6 +256,7 @@
     <string name="settings_open_notification_settings">Ouvrir les paramètres de notification</string>
     <string name="settings_autoplay_videos">Lecture automatique des vidéos</string>
     <string name="settings_autoplay_videos_summary">Lire les vidéos sans le son lorsqu\'elles sont à l\'écran.</string>
+    <string name="settings_autoplay_videos_saver">Avec l\'Économiseur de batterie et l\'Économiseur de données, les vidéos et les images animées ne se lancent pas toutes seules, et les images Mastodon se chargent en plus petit jusqu\'à ce que tu les ouvres. Supprimer les animations dans les réglages du système les arrête aussi.</string>
     <string name="settings_colors">Couleurs</string>
     <string name="settings_colors_explainer">Les couleurs de l\'application lorsque vous êtes connecté à %1$s. Chacun de vos sites garde les siennes.</string>
     <string name="settings_colors_site">Couleur d\'accentuation du site</string>

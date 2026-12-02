@@ -256,6 +256,7 @@
     <string name="settings_open_notification_settings">Abrir configurações de notificação</string>
     <string name="settings_autoplay_videos">Reprodução automática de vídeos</string>
     <string name="settings_autoplay_videos_summary">Reproduz os vídeos sem som enquanto estão na tela.</string>
+    <string name="settings_autoplay_videos_saver">Com a Economia de bateria e a Economia de dados, os vídeos e as imagens animadas não tocam sozinhos, e as imagens do Mastodon carregam menores até você abri-las. Remover as animações nas configurações do sistema também os para.</string>
     <string name="settings_colors">Cores</string>
     <string name="settings_colors_explainer">As cores do app enquanto você está conectado a %1$s. Cada um dos seus sites mantém as suas.</string>
     <string name="settings_colors_site">Cor de destaque do site</string>

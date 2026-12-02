@@ -242,6 +242,7 @@
     <string name="settings_open_notification_settings">Buka setelan notifikasi</string>
     <string name="settings_autoplay_videos">Putar video otomatis</string>
     <string name="settings_autoplay_videos_summary">Putar video tanpa suara saat tampil di layar.</string>
+    <string name="settings_autoplay_videos_saver">Dengan Penghemat Baterai dan Penghemat Kuota, video dan gambar animasi tidak diputar sendiri, dan gambar Mastodon dimuat lebih kecil sampai kamu membukanya. Menghapus animasi di pengaturan sistem juga menghentikannya.</string>
     <string name="settings_colors">Warna</string>
     <string name="settings_colors_explainer">Warna aplikasi saat Anda masuk ke %1$s. Setiap situs Anda menyimpan warnanya sendiri.</string>
     <string name="settings_colors_site">Warna aksen situs</string>

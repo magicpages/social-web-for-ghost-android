@@ -277,6 +277,7 @@
     <string name="settings_open_notification_settings">فتح إعدادات الإشعارات</string>
     <string name="settings_autoplay_videos">تشغيل الفيديو تلقائيًا</string>
     <string name="settings_autoplay_videos_summary">تشغيل الفيديوهات بدون صوت أثناء ظهورها على الشاشة.</string>
+    <string name="settings_autoplay_videos_saver">في وضع توفير الطاقة ووضع توفير البيانات، لا تُشغَّل مقاطع الفيديو والصور المتحركة من تلقاء نفسها، وتُحمَّل صور Mastodon بحجم أصغر حتى تفتحها. وإزالة الرسوم المتحركة من إعدادات النظام توقفها أيضًا.</string>
     <string name="settings_colors">الألوان</string>
     <string name="settings_colors_explainer">ألوان التطبيق أثناء تسجيل دخولك إلى %1$s. يحتفظ كل موقع من مواقعك بألوانه الخاصة.</string>
     <string name="settings_colors_site">لون التمييز للموقع</string>

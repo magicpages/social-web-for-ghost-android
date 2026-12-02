@@ -54,9 +54,11 @@ import androidx.compose.ui.unit.min
 import androidx.paging.compose.LazyPagingItems
 import co.magicpages.socialweb.R
 import co.magicpages.socialweb.data.activitypub.Post
+import co.magicpages.socialweb.data.media.ImageRole
 import co.magicpages.socialweb.ui.components.Avatar
 import co.magicpages.socialweb.ui.components.EmojiText
 import co.magicpages.socialweb.ui.components.emojiSourceId
+import co.magicpages.socialweb.ui.media.rememberFeedImageRequest
 import co.magicpages.socialweb.ui.theme.Gutter
 import coil3.compose.AsyncImage
 
@@ -308,7 +310,7 @@ internal fun Cover(post: Post, modifier: Modifier) {
     Box(modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest)) {
         if (hidden && Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return@Box
         AsyncImage(
-            model = post.featureImageUrl,
+            model = rememberFeedImageRequest(post.featureImageUrl, ImageRole.Cover),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize().then(if (hidden) Modifier.blur(32.dp) else Modifier),

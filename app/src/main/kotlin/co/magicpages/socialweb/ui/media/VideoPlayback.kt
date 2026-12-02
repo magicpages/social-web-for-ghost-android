@@ -13,11 +13,17 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.Tracks
 import androidx.media3.exoplayer.ExoPlayer
+import co.magicpages.socialweb.data.media.MediaSaver
 import co.magicpages.socialweb.data.settings.AppSettings
+import co.magicpages.socialweb.di.ApplicationScope
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 
 /** The app's [VideoPlayback], provided at the top of the UI; `null` outside it, where videos stay still. */
 val LocalVideoPlayback = staticCompositionLocalOf<VideoPlayback?> { null }
@@ -38,9 +44,17 @@ val LocalVideoPlayback = staticCompositionLocalOf<VideoPlayback?> { null }
 class VideoPlayback @Inject constructor(
     @ApplicationContext private val context: Context,
     settings: AppSettings,
+    saver: MediaSaver,
+    @ApplicationScope scope: CoroutineScope,
 ) {
-    /** Whether list videos start on their own; they report no visibility to [report] while it is off. */
-    val autoplay: StateFlow<Boolean> = settings.autoplayVideos
+    /**
+     * Whether list videos start on their own; they report no visibility to [report] while it is off.
+     * It is off with the Autoplay videos setting, in Battery Saver, under Data Saver on a metered
+     * network, and with animations removed (see [co.magicpages.socialweb.data.media.SaverState]).
+     */
+    val autoplay: StateFlow<Boolean> = combine(settings.autoplayVideos, saver.state) { enabled, state ->
+        enabled && state.playsVideo
+    }.stateIn(scope, SharingStarted.Eagerly, settings.autoplayVideos.value && saver.state.value.playsVideo)
 
     private class Candidate(val source: VideoSource, var fraction: Float)
 

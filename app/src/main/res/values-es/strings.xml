@@ -256,6 +256,7 @@
     <string name="settings_open_notification_settings">Abrir ajustes de notificaciones</string>
     <string name="settings_autoplay_videos">Reproducir vídeos automáticamente</string>
     <string name="settings_autoplay_videos_summary">Reproduce los vídeos sin sonido mientras están en pantalla.</string>
+    <string name="settings_autoplay_videos_saver">Con Ahorro de batería y Ahorro de datos, los vídeos y las imágenes animadas no se reproducen solos, y las imágenes de Mastodon se cargan más pequeñas hasta que las abres. Quitar las animaciones en los ajustes del sistema también los detiene.</string>
     <string name="settings_colors">Colores</string>
     <string name="settings_colors_explainer">Los colores de la aplicación mientras tienes la sesión iniciada en %1$s. Cada uno de tus sitios conserva los suyos.</string>
     <string name="settings_colors_site">Color de acento del sitio</string>

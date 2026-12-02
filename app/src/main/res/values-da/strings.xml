@@ -249,6 +249,7 @@
     <string name="settings_open_notification_settings">Åbn notifikationsindstillinger</string>
     <string name="settings_autoplay_videos">Afspil videoer automatisk</string>
     <string name="settings_autoplay_videos_summary">Afspil videoer uden lyd, mens de er på skærmen.</string>
+    <string name="settings_autoplay_videos_saver">Med Batterisparer og Datasparer afspilles videoer og animerede billeder ikke af sig selv, og Mastodon-billeder indlæses mindre, indtil du åbner dem. Hvis du fjerner animationer i systemindstillingerne, står de også stille.</string>
     <string name="settings_colors">Farver</string>
     <string name="settings_colors_explainer">Appens farver, mens du er logget ind på %1$s. Hvert af dine websites beholder sine egne.</string>
     <string name="settings_colors_site">Websitets accentfarve</string>
