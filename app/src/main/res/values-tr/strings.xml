@@ -83,6 +83,9 @@
     <string name="profile_no_posts">Henüz gönderi yok.</string>
     <string name="profile_no_likes">Henüz hiçbir şeyi beğenmediniz.</string>
     <string name="profile_no_replies">Gösterilecek yanıt yok. Bazı sunucular yanıtları gizli tutar.</string>
+    <string name="profile_no_posts_latest">Bu hesabın son etkinliklerinde gönderi yok.</string>
+    <string name="profile_no_replies_latest">Bu hesabın son etkinliklerinde yanıt yok.</string>
+    <string name="look_further_back">Daha eskilere bak</string>
     <string name="profile_not_found">Bu profil bulunamadı.</string>
     <string name="follow_failed">Takip durumu güncellenemedi. Tekrar deneyin.</string>
     <plurals name="profile_post_count">

@@ -83,6 +83,9 @@
     <string name="profile_no_posts">Ei vielä julkaisuja.</string>
     <string name="profile_no_likes">Et ole vielä tykännyt mistään.</string>
     <string name="profile_no_replies">Ei näytettäviä vastauksia. Jotkin palvelimet pitävät ne yksityisinä.</string>
+    <string name="profile_no_posts_latest">Tämän tilin viimeisimmässä toiminnassa ei ole julkaisuja.</string>
+    <string name="profile_no_replies_latest">Tämän tilin viimeisimmässä toiminnassa ei ole vastauksia.</string>
+    <string name="look_further_back">Katso kauemmas taaksepäin</string>
     <string name="profile_not_found">Profiilia ei löytynyt.</string>
     <string name="follow_failed">Seuraamista ei voitu päivittää. Yritä uudelleen.</string>
     <plurals name="profile_post_count">

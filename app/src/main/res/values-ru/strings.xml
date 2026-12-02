@@ -85,6 +85,9 @@
     <string name="profile_no_posts">Пока ничего не опубликовано.</string>
     <string name="profile_no_likes">Вы пока ничего не лайкнули.</string>
     <string name="profile_no_replies">Нет ответов для показа. Некоторые серверы скрывают их.</string>
+    <string name="profile_no_posts_latest">В последней активности этого аккаунта нет публикаций.</string>
+    <string name="profile_no_replies_latest">В последней активности этого аккаунта нет ответов.</string>
+    <string name="look_further_back">Искать глубже</string>
     <string name="profile_not_found">Не удалось найти этот профиль.</string>
     <string name="follow_failed">Не удалось обновить подписку. Повторите попытку.</string>
     <plurals name="profile_post_count" tools:ignore="ImpliedQuantity">

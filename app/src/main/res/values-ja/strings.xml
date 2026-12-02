@@ -82,6 +82,9 @@
     <string name="profile_no_posts">投稿はまだありません。</string>
     <string name="profile_no_likes">まだ「いいね」したものはありません。</string>
     <string name="profile_no_replies">表示できる返信はありません。サーバーによっては非公開になっています。</string>
+    <string name="profile_no_posts_latest">このアカウントの最近のアクティビティに投稿はありません。</string>
+    <string name="profile_no_replies_latest">このアカウントの最近のアクティビティに返信はありません。</string>
+    <string name="look_further_back">さらに過去をさかのぼる</string>
     <string name="profile_not_found">このプロフィールが見つかりません。</string>
     <string name="follow_failed">フォローを更新できませんでした。もう一度お試しください。</string>
     <plurals name="profile_post_count">

@@ -144,7 +144,8 @@ class ProfileViewModel @AssistedInject constructor(
 
     // Another server's outbox comes through the service with like counts fixed at 0, so it must not
     // overwrite what the rest of the app knows about those posts.
-    private val postsPages = pages(authoritative = handle == "me") { account, next ->
+    // An account on another server also gives empty pages with more after them (`EmptyPageReader`).
+    private val postsPages = pages(authoritative = handle == "me", skipsEmptyPages = true) { account, next ->
         activityPub.postsBy(account.site, account.credential, target, next)
     }
     private val likesPages = pages { account, next -> activityPub.likedPosts(account.site, account.credential, next) }
@@ -440,9 +441,13 @@ class ProfileViewModel @AssistedInject constructor(
         }
     }
 
-    private fun pages(authoritative: Boolean = true, load: suspend (StoredAccount, String?) -> PostsPage): Flow<PagingData<FeedItem>> =
+    private fun pages(
+        authoritative: Boolean = true,
+        skipsEmptyPages: Boolean = false,
+        load: suspend (StoredAccount, String?) -> PostsPage,
+    ): Flow<PagingData<FeedItem>> =
         Pager(PagingConfig(pageSize = 20, enablePlaceholders = false)) {
-            PostsPagingSource(interactions, authoritative) { next ->
+            PostsPagingSource(interactions, authoritative, skipsEmptyPages = skipsEmptyPages) { next ->
                 val account = accounts.account.first() ?: throw GhostException.Unauthorized(null)
                 load(account, next)
             }

@@ -84,6 +84,9 @@
     <string name="profile_no_posts">Ancora nessun post.</string>
     <string name="profile_no_likes">Non hai ancora messo Mi piace a nulla.</string>
     <string name="profile_no_replies">Nessuna risposta da mostrare. Alcuni server le tengono private.</string>
+    <string name="profile_no_posts_latest">Nessun post nell\'attività più recente di questo account.</string>
+    <string name="profile_no_replies_latest">Nessuna risposta nell\'attività più recente di questo account.</string>
+    <string name="look_further_back">Cerca più indietro</string>
     <string name="profile_not_found">Impossibile trovare questo profilo.</string>
     <string name="follow_failed">Impossibile aggiornare il follow. Riprova.</string>
     <plurals name="profile_post_count" tools:ignore="ImpliedQuantity">

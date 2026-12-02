@@ -82,6 +82,9 @@
     <string name="profile_no_posts">還沒有發布任何內容。</string>
     <string name="profile_no_likes">你還沒有對任何內容按讚。</string>
     <string name="profile_no_replies">沒有可顯示的回覆。部分伺服器會將回覆設為私人。</string>
+    <string name="profile_no_posts_latest">此帳號最近的動態中沒有貼文。</string>
+    <string name="profile_no_replies_latest">此帳號最近的動態中沒有回覆。</string>
+    <string name="look_further_back">查看更早的內容</string>
     <string name="profile_not_found">找不到此個人檔案。</string>
     <string name="follow_failed">無法更新追蹤狀態。請再試一次。</string>
     <plurals name="profile_post_count">

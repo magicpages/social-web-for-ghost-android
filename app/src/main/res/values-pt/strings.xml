@@ -84,6 +84,9 @@
     <string name="profile_no_posts">Nada postado ainda.</string>
     <string name="profile_no_likes">Você ainda não curtiu nada.</string>
     <string name="profile_no_replies">Nenhuma resposta para mostrar. Alguns servidores as mantêm privadas.</string>
+    <string name="profile_no_posts_latest">Nenhuma publicação na atividade mais recente desta conta.</string>
+    <string name="profile_no_replies_latest">Nenhuma resposta na atividade mais recente desta conta.</string>
+    <string name="look_further_back">Procurar mais atrás</string>
     <string name="profile_not_found">Não foi possível encontrar este perfil.</string>
     <string name="follow_failed">Não foi possível atualizar o seguimento. Tente de novo.</string>
     <plurals name="profile_post_count" tools:ignore="ImpliedQuantity">

@@ -85,6 +85,9 @@
     <string name="profile_no_posts">Ще нічого не опубліковано.</string>
     <string name="profile_no_likes">Ви ще нічого не вподобали.</string>
     <string name="profile_no_replies">Немає відповідей для показу. Деякі сервери приховують їх.</string>
+    <string name="profile_no_posts_latest">В останній активності цього облікового запису немає дописів.</string>
+    <string name="profile_no_replies_latest">В останній активності цього облікового запису немає відповідей.</string>
+    <string name="look_further_back">Шукати глибше</string>
     <string name="profile_not_found">Не вдалося знайти цей профіль.</string>
     <string name="follow_failed">Не вдалося оновити підписку. Спробуйте ще раз.</string>
     <plurals name="profile_post_count" tools:ignore="ImpliedQuantity">

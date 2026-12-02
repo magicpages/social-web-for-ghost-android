@@ -84,6 +84,9 @@
     <string name="profile_no_posts">Aún no hay publicaciones.</string>
     <string name="profile_no_likes">Aún no has marcado nada como Me gusta.</string>
     <string name="profile_no_replies">No hay respuestas que mostrar. Algunos servidores las mantienen privadas.</string>
+    <string name="profile_no_posts_latest">No hay publicaciones en la actividad más reciente de esta cuenta.</string>
+    <string name="profile_no_replies_latest">No hay respuestas en la actividad más reciente de esta cuenta.</string>
+    <string name="look_further_back">Buscar más atrás</string>
     <string name="profile_not_found">No se pudo encontrar este perfil.</string>
     <string name="follow_failed">No se pudo actualizar el seguimiento. Inténtalo de nuevo.</string>
     <plurals name="profile_post_count" tools:ignore="ImpliedQuantity">

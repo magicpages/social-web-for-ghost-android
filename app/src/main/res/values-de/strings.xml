@@ -83,6 +83,9 @@
     <string name="profile_no_posts">Noch nichts gepostet.</string>
     <string name="profile_no_likes">Du hast noch nichts mit „Gefällt mir“ markiert.</string>
     <string name="profile_no_replies">Keine Antworten zum Anzeigen. Manche Server halten sie privat.</string>
+    <string name="profile_no_posts_latest">Keine Beiträge in den neuesten Aktivitäten dieses Kontos.</string>
+    <string name="profile_no_replies_latest">Keine Antworten in den neuesten Aktivitäten dieses Kontos.</string>
+    <string name="look_further_back">Weiter zurückschauen</string>
     <string name="profile_not_found">Dieses Profil wurde nicht gefunden.</string>
     <string name="follow_failed">Das Folgen konnte nicht aktualisiert werden. Versuche es erneut.</string>
     <plurals name="profile_post_count" tools:ignore="ImpliedQuantity">

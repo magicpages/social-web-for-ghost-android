@@ -84,6 +84,9 @@
     <string name="profile_no_posts">Rien n\'a encore été publié.</string>
     <string name="profile_no_likes">Vous n\'avez encore rien aimé.</string>
     <string name="profile_no_replies">Aucune réponse à afficher. Certains serveurs les gardent privées.</string>
+    <string name="profile_no_posts_latest">Aucune publication dans l\'activité récente de ce compte.</string>
+    <string name="profile_no_replies_latest">Aucune réponse dans l\'activité récente de ce compte.</string>
+    <string name="look_further_back">Chercher plus loin</string>
     <string name="profile_not_found">Ce profil est introuvable.</string>
     <string name="follow_failed">Impossible de mettre à jour l\'abonnement. Réessayez.</string>
     <plurals name="profile_post_count" tools:ignore="ImpliedQuantity">

@@ -85,6 +85,9 @@
     <string name="profile_no_posts">Zatím nic nepublikováno.</string>
     <string name="profile_no_likes">Zatím se vám nic nelíbilo.</string>
     <string name="profile_no_replies">Žádné odpovědi k zobrazení. Některé servery je drží v soukromí.</string>
+    <string name="profile_no_posts_latest">V nejnovější aktivitě tohoto účtu nejsou žádné příspěvky.</string>
+    <string name="profile_no_replies_latest">V nejnovější aktivitě tohoto účtu nejsou žádné odpovědi.</string>
+    <string name="look_further_back">Hledat dál do minulosti</string>
     <string name="profile_not_found">Tento profil se nepodařilo najít.</string>
     <string name="follow_failed">Sledování se nepodařilo aktualizovat. Zkuste to znovu.</string>
     <plurals name="profile_post_count">

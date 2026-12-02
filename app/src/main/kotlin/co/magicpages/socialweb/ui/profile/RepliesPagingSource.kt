@@ -9,6 +9,7 @@ import co.magicpages.socialweb.data.activitypub.PostInteractions
 import co.magicpages.socialweb.data.activitypub.RemoteObjects
 import co.magicpages.socialweb.data.activitypub.SocialWebException
 import co.magicpages.socialweb.data.ghost.GhostException
+import co.magicpages.socialweb.ui.posts.EmptyPageReader
 import co.magicpages.socialweb.ui.posts.FeedItem
 import co.magicpages.socialweb.ui.posts.LinkedPosts
 import co.magicpages.socialweb.ui.posts.replyContext
@@ -25,6 +26,10 @@ import kotlinx.coroutines.withContext
  * its replies in its own outbox, so those come from there then, each looked up through the service,
  * which knows whether the site liked or reposted it. Ghost sites list replies in their outbox since
  * December 2026 (TryGhost/ActivityPub#2497); on older ones the list stays empty.
+ *
+ * Either way a page can hold no reply at all (the service's page of another server's outbox, or an
+ * outbox page of posts and reposts). [EmptyPageReader] reads on through those, and ends in
+ * `StoppedOnEmptyPages` when that takes too long.
  */
 class RepliesPagingSource(
     private val remote: RemoteObjects,
@@ -44,25 +49,29 @@ class RepliesPagingSource(
     /** Set once the service turned out to have no list; the outbox's cursors only work there. */
     private var fromOutbox = false
 
-    override suspend fun load(params: LoadParams<String>): LoadResult<String, FeedItem> {
-        return try {
-            if (!fromOutbox) {
-                try {
-                    return servicePage(params.key)
-                } catch (e: SocialWebException) {
-                    if (e.status != 404 || params.key != null) throw e
-                    fromOutbox = true
-                }
-            }
-            outboxPage(params.key)
-        } catch (e: GhostException) {
-            LoadResult.Error(e)
-        } catch (e: SocialWebException) {
-            LoadResult.Error(e)
-        }
+    private val emptyPages = EmptyPageReader<FeedItem>()
+
+    override suspend fun load(params: LoadParams<String>): LoadResult<String, FeedItem> = try {
+        emptyPages.load(params.key, ::readPage)
+    } catch (e: GhostException) {
+        LoadResult.Error(e)
+    } catch (e: SocialWebException) {
+        LoadResult.Error(e)
     }
 
-    private suspend fun servicePage(cursor: String?): LoadResult<String, FeedItem> {
+    private suspend fun readPage(cursor: String?): LoadResult.Page<String, FeedItem> {
+        if (!fromOutbox) {
+            try {
+                return servicePage(cursor)
+            } catch (e: SocialWebException) {
+                if (e.status != 404 || cursor != null) throw e
+                fromOutbox = true
+            }
+        }
+        return outboxPage(cursor)
+    }
+
+    private suspend fun servicePage(cursor: String?): LoadResult.Page<String, FeedItem> {
         val current = account()
         val page = activityPub.repliesBy(current.site, current.credential, handle(), cursor)
         if (authoritative) interactions.reconcile(page.posts)
@@ -72,22 +81,13 @@ class RepliesPagingSource(
         return LoadResult.Page(data = items, prevKey = null, nextKey = page.next)
     }
 
-    private suspend fun outboxPage(start: String?): LoadResult<String, FeedItem> {
-        val actor = actorId()
-        var cursor = start
-        var pagesRead = 0
-        var items: List<FeedItem>
-        // Outbox pages count posts and reposts too, so one can hold no reply at all. Read on a little
-        // so the list doesn't end up looking empty, but stop before it turns into a long wait.
-        do {
-            val page = remote.outboxReplies(actor, cursor)
-            items = coroutineScope { page.replies.map { async { outboxItem(it) } }.awaitAll() }
-                .filterNotNull()
-                .filter { seen.add(it.post.id) }
-            cursor = page.next
-            pagesRead++
-        } while (items.isEmpty() && cursor != null && pagesRead < MaxOutboxPagesPerLoad)
-        return LoadResult.Page(data = items, prevKey = null, nextKey = cursor)
+    // One outbox page per call: pages of posts and reposts only are read past by `emptyPages`.
+    private suspend fun outboxPage(cursor: String?): LoadResult.Page<String, FeedItem> {
+        val page = remote.outboxReplies(actorId(), cursor)
+        val items = coroutineScope { page.replies.map { async { outboxItem(it) } }.awaitAll() }
+            .filterNotNull()
+            .filter { seen.add(it.post.id) }
+        return LoadResult.Page(data = items, prevKey = null, nextKey = page.next)
     }
 
     /** Null when the service can't show the reply: deleted since, or not public. */
@@ -110,8 +110,4 @@ class RepliesPagingSource(
 
     // Cursor lists can't resume mid-way; refreshes start from the newest reply.
     override fun getRefreshKey(state: PagingState<String, FeedItem>): String? = null
-
-    private companion object {
-        const val MaxOutboxPagesPerLoad = 5
-    }
 }

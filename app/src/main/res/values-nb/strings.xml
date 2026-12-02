@@ -83,6 +83,9 @@
     <string name="profile_no_posts">Ingenting publisert ennå.</string>
     <string name="profile_no_likes">Du har ikke likt noe ennå.</string>
     <string name="profile_no_replies">Ingen svar å vise. Noen tjenere holder dem private.</string>
+    <string name="profile_no_posts_latest">Ingen innlegg i denne kontoens siste aktivitet.</string>
+    <string name="profile_no_replies_latest">Ingen svar i denne kontoens siste aktivitet.</string>
+    <string name="look_further_back">Se lenger tilbake</string>
     <string name="profile_not_found">Fant ikke denne profilen.</string>
     <string name="follow_failed">Kunne ikke oppdatere følgingen. Prøv igjen.</string>
     <plurals name="profile_post_count">

@@ -83,6 +83,9 @@
     <string name="profile_no_posts">अभी कुछ पोस्ट नहीं किया गया।</string>
     <string name="profile_no_likes">आपने अभी तक कुछ पसंद नहीं किया है।</string>
     <string name="profile_no_replies">दिखाने के लिए कोई जवाब नहीं। कुछ सर्वर इन्हें निजी रखते हैं।</string>
+    <string name="profile_no_posts_latest">इस खाते की हाल की गतिविधि में कोई पोस्ट नहीं है।</string>
+    <string name="profile_no_replies_latest">इस खाते की हाल की गतिविधि में कोई जवाब नहीं है।</string>
+    <string name="look_further_back">और पीछे देखें</string>
     <string name="profile_not_found">यह प्रोफ़ाइल नहीं मिल सकी।</string>
     <string name="follow_failed">फ़ॉलो अपडेट नहीं हो सका। दोबारा कोशिश करें।</string>
     <plurals name="profile_post_count" tools:ignore="ImpliedQuantity">

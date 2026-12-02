@@ -82,6 +82,9 @@
     <string name="profile_no_posts">Belum ada postingan.</string>
     <string name="profile_no_likes">Anda belum menyukai apa pun.</string>
     <string name="profile_no_replies">Tidak ada balasan untuk ditampilkan. Beberapa server menjaga balasan tetap privat.</string>
+    <string name="profile_no_posts_latest">Tidak ada kiriman dalam aktivitas terbaru akun ini.</string>
+    <string name="profile_no_replies_latest">Tidak ada balasan dalam aktivitas terbaru akun ini.</string>
+    <string name="look_further_back">Cari lebih jauh ke belakang</string>
     <string name="profile_not_found">Profil ini tidak ditemukan.</string>
     <string name="follow_failed">Gagal memperbarui status ikuti. Coba lagi.</string>
     <plurals name="profile_post_count">

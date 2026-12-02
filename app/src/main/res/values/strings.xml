@@ -101,6 +101,9 @@
     <string name="profile_no_posts">Nothing posted yet.</string>
     <string name="profile_no_likes">You haven\'t liked anything yet.</string>
     <string name="profile_no_replies">No replies to show. Some servers keep them private.</string>
+    <string name="profile_no_posts_latest">No posts in this account\'s latest activity.</string>
+    <string name="profile_no_replies_latest">No replies in this account\'s latest activity.</string>
+    <string name="look_further_back">Look further back</string>
     <string name="profile_not_found">Couldn\'t find this profile.</string>
     <string name="follow_failed">Couldn\'t update the follow. Try again.</string>
     <plurals name="profile_post_count">

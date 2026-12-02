@@ -85,6 +85,9 @@
     <string name="profile_no_posts">Nic jeszcze nie opublikowano.</string>
     <string name="profile_no_likes">Nic jeszcze nie polubiono.</string>
     <string name="profile_no_replies">Brak odpowiedzi do wyświetlenia. Niektóre serwery ukrywają je przed innymi.</string>
+    <string name="profile_no_posts_latest">Brak wpisów w najnowszej aktywności tego konta.</string>
+    <string name="profile_no_replies_latest">Brak odpowiedzi w najnowszej aktywności tego konta.</string>
+    <string name="look_further_back">Szukaj dalej wstecz</string>
     <string name="profile_not_found">Nie znaleziono tego profilu.</string>
     <string name="follow_failed">Nie udało się zaktualizować obserwowania. Spróbuj ponownie.</string>
     <plurals name="profile_post_count">

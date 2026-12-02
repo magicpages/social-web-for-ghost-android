@@ -29,20 +29,35 @@ import kotlinx.coroutines.withContext
 /**
  * Pages through a post list with the server's opaque `next` cursor. Pages [authoritative] for
  * interaction state replace optimistic overrides; others leave them alone. With [groups], the
- * several entries of a post that was reposted by several accounts become one item.
+ * several entries of a post that was reposted by several accounts become one item. With
+ * [skipsEmptyPages], a page with nothing in it and more after it is read past, within the budget of
+ * [EmptyPageReader], which ends in [StoppedOnEmptyPages].
  */
 class PostsPagingSource(
     private val interactions: PostInteractions,
     private val authoritative: Boolean = true,
     private val groups: RepostGroups? = null,
+    skipsEmptyPages: Boolean = false,
     private val loadPage: suspend (next: String?) -> PostsPage,
 ) : PagingSource<String, FeedItem>() {
     // Lists are newest-first, so a post can slide into the next page while the user scrolls.
     // Paging and LazyColumn keys both need each post once per generation.
     private val seen = HashSet<String>()
 
+    private val emptyPages = if (skipsEmptyPages) EmptyPageReader<FeedItem>() else null
+
     override suspend fun load(params: LoadParams<String>): LoadResult<String, FeedItem> = try {
-        val page = loadPage(params.key)
+        emptyPages?.load(params.key, ::readPage) ?: readPage(params.key)
+    } catch (e: GhostException) {
+        LoadResult.Error(e)
+    } catch (e: SocialWebException) {
+        LoadResult.Error(e)
+    } catch (e: PublicServerException) {
+        LoadResult.Error(e)
+    }
+
+    private suspend fun readPage(key: String?): LoadResult.Page<String, FeedItem> {
+        val page = loadPage(key)
         if (authoritative) interactions.reconcile(page.posts)
         val items = withContext(Dispatchers.Default) {
             if (groups != null) {
@@ -51,13 +66,7 @@ class PostsPagingSource(
                 page.posts.filter { seen.add(it.id) }.map { it.toFeedItem() }
             }
         }
-        LoadResult.Page(data = items, prevKey = null, nextKey = page.next)
-    } catch (e: GhostException) {
-        LoadResult.Error(e)
-    } catch (e: SocialWebException) {
-        LoadResult.Error(e)
-    } catch (e: PublicServerException) {
-        LoadResult.Error(e)
+        return LoadResult.Page(data = items, prevKey = null, nextKey = page.next)
     }
 
     // Cursor lists can't resume mid-way; refreshes start from the newest post.

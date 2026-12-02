@@ -83,6 +83,9 @@
     <string name="profile_no_posts">Ikke postet noget endnu.</string>
     <string name="profile_no_likes">Du har ikke liket noget endnu.</string>
     <string name="profile_no_replies">Ingen svar at vise. Nogle servere holder dem private.</string>
+    <string name="profile_no_posts_latest">Ingen opslag i denne kontos seneste aktivitet.</string>
+    <string name="profile_no_replies_latest">Ingen svar i denne kontos seneste aktivitet.</string>
+    <string name="look_further_back">Se længere tilbage</string>
     <string name="profile_not_found">Kunne ikke finde denne profil.</string>
     <string name="follow_failed">Kunne ikke opdatere følgningen. Prøv igen.</string>
     <plurals name="profile_post_count">

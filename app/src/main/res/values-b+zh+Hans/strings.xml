@@ -82,6 +82,9 @@
     <string name="profile_no_posts">还没有发布任何内容。</string>
     <string name="profile_no_likes">你还没有赞过任何内容。</string>
     <string name="profile_no_replies">没有可显示的回复。部分服务器会将回复设为私密。</string>
+    <string name="profile_no_posts_latest">该账号最近的动态中没有帖子。</string>
+    <string name="profile_no_replies_latest">该账号最近的动态中没有回复。</string>
+    <string name="look_further_back">查看更早的内容</string>
     <string name="profile_not_found">找不到此资料。</string>
     <string name="follow_failed">无法更新关注状态。请重试。</string>
     <plurals name="profile_post_count">

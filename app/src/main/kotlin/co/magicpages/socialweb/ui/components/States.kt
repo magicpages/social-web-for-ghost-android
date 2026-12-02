@@ -24,6 +24,7 @@ import co.magicpages.socialweb.R
 import co.magicpages.socialweb.data.activitypub.SocialWebException
 import co.magicpages.socialweb.data.fediverse.PublicServerException
 import co.magicpages.socialweb.data.ghost.GhostException
+import co.magicpages.socialweb.ui.posts.StoppedOnEmptyPages
 import co.magicpages.socialweb.ui.theme.Gutter
 
 @Composable
@@ -77,14 +78,19 @@ fun CenteredLoading(modifier: Modifier = Modifier) {
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) { LoadingIndicator() }
 }
 
-/** The footer of a paged list: a loading indicator while the next page loads, retry when it failed. */
+/**
+ * The footer of a paged list: a loading indicator while the next page loads, retry when it failed. Pages with
+ * nothing to show (see `EmptyPageReader`) end in a button that reads on instead of a failure.
+ */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AppendState(state: LoadState, onRetry: () -> Unit) {
     Box(Modifier.fillMaxWidth().padding(horizontal = Gutter, vertical = 16.dp), contentAlignment = Alignment.Center) {
         when (state) {
             is LoadState.Loading -> LoadingIndicator()
-            is LoadState.Error -> TextButton(onClick = onRetry) { Text(stringResource(R.string.load_more_failed)) }
+            is LoadState.Error -> TextButton(onClick = onRetry) {
+                Text(stringResource(if (state.error is StoppedOnEmptyPages) R.string.look_further_back else R.string.load_more_failed))
+            }
             is LoadState.NotLoading -> Unit
         }
     }

@@ -87,6 +87,9 @@
     <string name="profile_no_posts">لم يُنشر شيء بعد.</string>
     <string name="profile_no_likes">لم تُعجب بأي شيء بعد.</string>
     <string name="profile_no_replies">لا توجد ردود لعرضها. بعض الخوادم تبقيها خاصة.</string>
+    <string name="profile_no_posts_latest">لا توجد منشورات في أحدث نشاط لهذا الحساب.</string>
+    <string name="profile_no_replies_latest">لا توجد ردود في أحدث نشاط لهذا الحساب.</string>
+    <string name="look_further_back">ابحث في الأقدم</string>
     <string name="profile_not_found">تعذّر العثور على هذا الملف الشخصي.</string>
     <string name="follow_failed">تعذّر تحديث المتابعة. حاول مرة أخرى.</string>
     <plurals name="profile_post_count" tools:ignore="ImpliedQuantity">

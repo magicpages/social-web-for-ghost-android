@@ -83,6 +83,9 @@
     <string name="profile_no_posts">Inget publicerat än.</string>
     <string name="profile_no_likes">Du har inte gillat något än.</string>
     <string name="profile_no_replies">Inga svar att visa. Vissa servrar håller dem privata.</string>
+    <string name="profile_no_posts_latest">Inga inlägg i det här kontots senaste aktivitet.</string>
+    <string name="profile_no_replies_latest">Inga svar i det här kontots senaste aktivitet.</string>
+    <string name="look_further_back">Leta längre bakåt</string>
     <string name="profile_not_found">Det gick inte att hitta den här profilen.</string>
     <string name="follow_failed">Det gick inte att uppdatera följandet. Försök igen.</string>
     <plurals name="profile_post_count">

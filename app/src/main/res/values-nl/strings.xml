@@ -83,6 +83,9 @@
     <string name="profile_no_posts">Nog niets geplaatst.</string>
     <string name="profile_no_likes">Je hebt nog niets geliket.</string>
     <string name="profile_no_replies">Geen reacties om te tonen. Sommige servers houden ze privé.</string>
+    <string name="profile_no_posts_latest">Geen berichten in de recentste activiteit van dit account.</string>
+    <string name="profile_no_replies_latest">Geen reacties in de recentste activiteit van dit account.</string>
+    <string name="look_further_back">Verder terugkijken</string>
     <string name="profile_not_found">Dit profiel is niet gevonden.</string>
     <string name="follow_failed">Bijwerken van het volgen is mislukt. Probeer het opnieuw.</string>
     <plurals name="profile_post_count">

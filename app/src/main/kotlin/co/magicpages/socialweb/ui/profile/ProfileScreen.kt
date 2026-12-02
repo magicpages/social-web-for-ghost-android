@@ -86,6 +86,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -123,6 +124,7 @@ import co.magicpages.socialweb.ui.posts.FeedItem
 import co.magicpages.socialweb.ui.posts.MaxContentWidth
 import co.magicpages.socialweb.ui.posts.PostCallbacks
 import co.magicpages.socialweb.ui.posts.ReplyEditorHost
+import co.magicpages.socialweb.ui.posts.StoppedOnEmptyPages
 import co.magicpages.socialweb.ui.posts.feedItems
 import co.magicpages.socialweb.ui.posts.rememberCopyLink
 import co.magicpages.socialweb.ui.moderation.BlockDialog
@@ -757,15 +759,42 @@ private val ProfileTab.emptyMessage: Int
         ProfileTab.Recommendations -> R.string.profile_no_recommendations
     }
 
+/** What the tab says when its latest pages had nothing and more are available (`StoppedOnEmptyPages`). */
+private val ProfileTab.stoppedMessage: Int
+    get() = if (this == ProfileTab.Replies) R.string.profile_no_replies_latest else R.string.profile_no_posts_latest
+
 private fun androidx.compose.foundation.lazy.LazyListScope.postsOrMessage(
     posts: LazyPagingItems<FeedItem>,
     callbacks: PostCallbacks,
     tab: ProfileTab,
 ) {
     val refresh = posts.loadState.refresh
+    val append = posts.loadState.append
+    // Stopped before anything was loaded, or after pages the blocked-account filter emptied: no row is
+    // left to hang the footer's "Look further back" on, so the list shows it under the message.
+    val stopped = posts.itemCount == 0 &&
+        ((refresh as? LoadState.Error)?.error is StoppedOnEmptyPages ||
+            (refresh is LoadState.NotLoading && (append as? LoadState.Error)?.error is StoppedOnEmptyPages))
     when {
         refresh is LoadState.Loading && posts.itemCount == 0 -> item(key = "loading", contentType = "loading") {
             CenteredLoading(Modifier.height(160.dp))
+        }
+        stopped -> item(key = "stopped", contentType = "stopped") {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .widthIn(max = MaxContentWidth)
+                    .fillMaxWidth()
+                    .padding(horizontal = Gutter, vertical = 24.dp),
+            ) {
+                Text(
+                    stringResource(tab.stoppedMessage),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
+                TextButton(onClick = posts::retry) { Text(stringResource(R.string.look_further_back)) }
+            }
         }
         refresh is LoadState.Error && posts.itemCount == 0 -> item(key = "error", contentType = "error") {
             FullScreenError(errorMessage(refresh.error), onRetry = posts::retry, modifier = Modifier.height(240.dp))
