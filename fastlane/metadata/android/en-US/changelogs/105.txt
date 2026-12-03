@@ -1,0 +1,4 @@
+• Pin hashtags to Notes, and choose and order the categories in the Reader and Explore.
+• In Battery Saver and Data Saver, images load smaller and videos don't play by themselves.
+• More profile and post links open in the app, and profiles look past empty pages.
+• Alt text has a counter, alerts show your site's avatar, and smart image cropping is in Experimental.

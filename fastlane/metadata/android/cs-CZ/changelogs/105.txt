@@ -1,0 +1,4 @@
+• Připněte hashtagy do Poznámek a vyberte a seřaďte kategorie ve Čtečce a Objevování.
+• V režimu Spořič baterie a Spořič dat se obrázky načítají menší a videa se nespouštějí sama.
+• Víc odkazů na profily a příspěvky se otevře v aplikaci a profily přeskočí prázdné stránky.
+• Alternativní text má počítadlo, upozornění ukazují avatar vašeho webu a chytré oříznutí je v Experimentálních.

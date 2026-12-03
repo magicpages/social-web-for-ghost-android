@@ -1,0 +1,4 @@
+• Fija hashtags en Notas y elige y ordena las categorías del Lector y Explorar.
+• Con Ahorro de batería o Ahorro de datos, las imágenes cargan más ligeras y los vídeos no se reproducen solos.
+• Más enlaces de perfiles y publicaciones se abren en la app, y los perfiles saltan las páginas vacías.
+• El texto alternativo tiene un contador, los avisos muestran el avatar de tu sitio y el recorte inteligente está en Experimental.

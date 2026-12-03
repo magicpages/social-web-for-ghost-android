@@ -1,0 +1,4 @@
+• Hashtags lassen sich an Notizen anheften, und du wählst und ordnest die Kategorien im Reader und in Entdecken.
+• Im Energiesparmodus und mit Datensparmodus laden Bilder kleiner und Videos starten nicht von selbst.
+• Mehr Profil- und Beitragslinks öffnen sich in der App, und Profile schauen über leere Seiten hinweg.
+• Alt-Text hat einen Zähler, Mitteilungen zeigen das Bild deiner Seite, und intelligenter Bildzuschnitt ist unter Experimentell.

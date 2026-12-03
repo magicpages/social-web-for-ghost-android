@@ -1,0 +1,4 @@
+• Przypinaj hashtagi do Notatek oraz wybieraj i układaj kategorie w Czytniku i Odkrywaj.
+• W Oszczędzaniu baterii i Oszczędzaniu danych obrazy ładują się mniejsze, a filmy nie startują same.
+• Więcej linków do profili i postów otwiera się w aplikacji, a profile pomijają puste strony.
+• Tekst alternatywny ma licznik, powiadomienia pokazują awatar Twojej strony, a inteligentne kadrowanie jest w Eksperymentalnych.

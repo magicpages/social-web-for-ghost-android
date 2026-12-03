@@ -1,0 +1,4 @@
+• Épinglez des hashtags dans Notes, et choisissez et ordonnez les catégories du Lecteur et d'Explorer.
+• En mode Économiseur de batterie ou de données, les images sont plus légères et les vidéos ne se lancent pas seules.
+• Plus de liens de profils et de posts s'ouvrent dans l'app, et les profils passent les pages vides.
+• Le texte alternatif a un compteur, les alertes montrent l'avatar de votre site, et le recadrage intelligent est dans Expérimental.

@@ -1,0 +1,4 @@
+• Fäst hashtaggar i Anteckningar, och välj och ordna kategorierna i Läsaren och Utforska.
+• Med Batterisparläge eller Datasparläge laddas bilder mindre och videor startar inte av sig själva.
+• Fler profil- och inläggslänkar öppnas i appen, och profiler tittar förbi tomma sidor.
+• Alt-text har en räknare, aviseringar visar din webbplats avatar, och smart beskärning finns under Experimentellt.

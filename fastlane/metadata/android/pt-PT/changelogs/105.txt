@@ -1,0 +1,4 @@
+• Afixe hashtags em Notas e escolha e ordene as categorias do Leitor e do Explorar.
+• Com Poupança de bateria ou de dados, as imagens carregam mais pequenas e os vídeos não começam sozinhos.
+• Mais ligações de perfis e publicações abrem na app, e os perfis passam por páginas vazias.
+• O texto alternativo tem um contador, os alertas mostram o avatar do seu site e o recorte inteligente está em Experimental.

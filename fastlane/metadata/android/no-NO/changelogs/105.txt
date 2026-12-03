@@ -1,0 +1,4 @@
+• Fest emneknagger til Notater, og velg og sorter kategoriene i Leseren og Utforsk.
+• Med Batterisparing eller Datasparing lastes bilder mindre, og videoer starter ikke av seg selv.
+• Flere profil- og innleggslenker åpnes i appen, og profiler ser forbi tomme sider.
+• Alt-tekst har en teller, varsler viser nettstedets avatar, og smart beskjæring finnes under Eksperimentelt.

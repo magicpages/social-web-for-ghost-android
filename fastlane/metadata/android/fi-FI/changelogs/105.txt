@@ -1,0 +1,4 @@
+• Kiinnitä aihetunnisteita Muistiinpanoihin, ja valitse ja järjestä Lukijan ja Tutki-näkymän kategoriat.
+• Virransäästössä ja Datan säästössä kuvat latautuvat pienempinä eivätkä videot käynnisty itsestään.
+• Useampi profiili- ja julkaisulinkki avautuu sovelluksessa, ja profiilit katsovat tyhjien sivujen ohi.
+• Vaihtoehtoisella tekstillä on laskuri, ilmoitukset näyttävät sivustosi kuvan, ja älykäs rajaus löytyy Kokeellisista.
