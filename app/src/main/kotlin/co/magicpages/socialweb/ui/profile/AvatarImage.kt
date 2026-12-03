@@ -6,6 +6,7 @@ import android.graphics.Matrix
 import androidx.core.graphics.scale
 import androidx.exifinterface.media.ExifInterface
 import co.magicpages.socialweb.data.activitypub.ActivityPubClient
+import co.magicpages.socialweb.data.media.ImageMetadata
 import co.magicpages.socialweb.data.media.LocalImage
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
@@ -46,7 +47,10 @@ class AvatarImage @Inject constructor() {
         val width = bounds.outWidth
         val height = bounds.outHeight
         if (width <= 0 || height <= 0) return null
-        if (width == height && width <= MaxSide && image.bytes.size <= ActivityPubClient.MAX_IMAGE_BYTES) return image
+        if (width == height && width <= MaxSide && image.bytes.size <= ActivityPubClient.MAX_IMAGE_BYTES) {
+            // Sent as it is, so its metadata comes out here; a HEIC, which can't lose it that way, is encoded again below.
+            ImageMetadata.stripped(image.bytes, image.mimeType)?.let { return LocalImage(it, image.mimeType, image.fileName) }
+        }
 
         // Decode at most about twice the size needed.
         var sample = 1

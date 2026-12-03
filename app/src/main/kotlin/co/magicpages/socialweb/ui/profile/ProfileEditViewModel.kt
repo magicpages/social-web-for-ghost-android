@@ -188,9 +188,10 @@ class ProfileEditViewModel @Inject constructor(
 
     private suspend fun upload(slot: ProfileImageSlot, uri: String): Upload {
         val account = accounts.account.first() ?: return Upload.Failed(ProfileEditFailure.ImageFailed)
-        // A phone photo is far over what the site takes; the avatar is cut down to a square before it goes.
-        val limit = if (slot == ProfileImageSlot.Avatar) AvatarSourceMaxBytes else ActivityPubClient.MAX_IMAGE_BYTES
-        val loaded = when (val result = images.load(uri, limit)) {
+        // A phone photo is far over what the site takes; the avatar is cut down to a square (and encoded again,
+        // so it loses its metadata) before it goes. A banner is fitted like a note's image, metadata removed.
+        val result = if (slot == ProfileImageSlot.Avatar) images.load(uri, AvatarSourceMaxBytes) else images.loadFitted(uri, ActivityPubClient.MAX_IMAGE_BYTES)
+        val loaded = when (result) {
             is LocalImages.Result.Loaded -> result.image
             LocalImages.Result.TooLarge -> return Upload.Failed(ProfileEditFailure.ImageTooLarge)
             LocalImages.Result.UnsupportedType -> return Upload.Failed(ProfileEditFailure.ImageUnsupported)

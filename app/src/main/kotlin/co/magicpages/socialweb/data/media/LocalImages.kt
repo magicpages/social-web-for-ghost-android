@@ -153,18 +153,23 @@ class LocalImages @Inject constructor(@ApplicationContext private val context: C
     }
 
     /**
-     * Loads [uri] like [load], but a picture longer than [MAX_EDGE] pixels (a phone camera's full-size shot,
-     * say) comes back scaled down to it and saved as JPEG, transparency on white, because the service keeps
-     * nothing larger. One over [maxBytes] is also scaled down, and saved smaller still if it doesn't fit yet.
-     * An animated GIF or WebP stays as it is (too large, if over [maxBytes]), as re-encoding it would stop it
-     * moving.
+     * Loads [uri] like [load], ready to upload: without its metadata (see [ImageMetadata]), and no longer
+     * than [MAX_EDGE] pixels, because the service keeps nothing larger. A longer picture (a phone camera's
+     * full-size shot, say), one over [maxBytes], and a HEIC or HEIF, which can't lose its metadata any other
+     * way, come back encoded again as JPEG, transparency on white. If that doesn't fit, it's scaled down and
+     * saved smaller still. An animated GIF or WebP isn't encoded again, as that would stop it moving: it goes
+     * as it is, minus its metadata (too large, if over [maxBytes]).
      */
     suspend fun loadFitted(uri: String, maxBytes: Long): Result {
         val loaded = load(uri, maxBytes)
         if (loaded is Result.Loaded) {
-            if (!exceedsMaxEdge(loaded.image.bytes)) return loaded
+            val image = loaded.image
+            val clean = ImageMetadata.stripped(image.bytes, image.mimeType)?.let { LocalImage(it, image.mimeType, image.fileName) }
+            if (clean != null && !exceedsMaxEdge(clean.bytes)) return Result.Loaded(clean)
             // One at a time: a decoded photo takes about 16 MB, and a note can carry four.
-            return shrinking.withLock { shrink(uri, maxBytes) }.let { if (it is Result.Loaded) it else loaded }
+            val shrunk = shrinking.withLock { shrink(uri, maxBytes) }
+            // Never the original: without [clean], it would still carry its location and the like.
+            return if (shrunk is Result.Loaded || clean == null) shrunk else Result.Loaded(clean)
         }
         if (loaded != Result.TooLarge) return loaded
         return shrinking.withLock { shrink(uri, maxBytes) }
