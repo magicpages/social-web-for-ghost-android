@@ -161,6 +161,7 @@
     <string name="post_continuing_thread">A continuar uma conversa</string>
     <string name="post_replying_to_post">Em resposta a uma publicação</string>
     <string name="post_deleted">Este post foi excluído.</string>
+    <string name="post_kind_article">Artigo</string>
     <string name="post_sensitive">Conteúdo sensível</string>
     <string name="post_show">Mostrar</string>
     <string name="post_hide">Ocultar</string>

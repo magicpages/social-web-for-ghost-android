@@ -156,6 +156,7 @@
     <string name="post_continuing_thread">Fortsætter en tråd</string>
     <string name="post_replying_to_post">Svarer på et opslag</string>
     <string name="post_deleted">Dette opslag blev slettet.</string>
+    <string name="post_kind_article">Artikel</string>
     <string name="post_sensitive">Følsomt indhold</string>
     <string name="post_show">Vis</string>
     <string name="post_hide">Skjul</string>

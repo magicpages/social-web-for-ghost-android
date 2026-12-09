@@ -166,6 +166,7 @@
     <string name="post_continuing_thread">Продолжение ветки</string>
     <string name="post_replying_to_post">В ответ на публикацию</string>
     <string name="post_deleted">Этот пост удалён.</string>
+    <string name="post_kind_article">Статья</string>
     <string name="post_sensitive">Чувствительное содержимое</string>
     <string name="post_show">Показать</string>
     <string name="post_hide">Скрыть</string>

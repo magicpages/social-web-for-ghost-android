@@ -176,6 +176,7 @@
     <string name="post_continuing_thread">متابعة سلسلة</string>
     <string name="post_replying_to_post">ردًا على منشور</string>
     <string name="post_deleted">تم حذف هذا المنشور.</string>
+    <string name="post_kind_article">مقال</string>
     <string name="post_sensitive">محتوى حساس</string>
     <string name="post_show">عرض</string>
     <string name="post_hide">إخفاء</string>

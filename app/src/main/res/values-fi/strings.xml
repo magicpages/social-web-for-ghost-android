@@ -156,6 +156,7 @@
     <string name="post_continuing_thread">Jatkaa ketjua</string>
     <string name="post_replying_to_post">Vastauksena julkaisuun</string>
     <string name="post_deleted">Tämä julkaisu on poistettu.</string>
+    <string name="post_kind_article">Artikkeli</string>
     <string name="post_sensitive">Arkaluonteista sisältöä</string>
     <string name="post_show">Näytä</string>
     <string name="post_hide">Piilota</string>

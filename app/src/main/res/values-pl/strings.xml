@@ -166,6 +166,7 @@
     <string name="post_continuing_thread">Kontynuacja wątku</string>
     <string name="post_replying_to_post">Odpowiedź na wpis</string>
     <string name="post_deleted">Ten wpis został usunięty.</string>
+    <string name="post_kind_article">Artykuł</string>
     <string name="post_sensitive">Treść wrażliwa</string>
     <string name="post_show">Pokaż</string>
     <string name="post_hide">Ukryj</string>

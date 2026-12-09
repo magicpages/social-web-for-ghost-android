@@ -518,6 +518,7 @@ private fun QuoteCard(item: FeedItem, callbacks: PostCallbacks) {
                 else -> SensitiveGate(post) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (post.isArticle) {
+                            ArticleLabel()
                             Text(post.title, style = MaterialTheme.typography.titleMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
                             if (post.excerpt.isNotBlank()) {
                                 Text(post.excerpt, style = MaterialTheme.typography.bodyMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
@@ -590,6 +591,7 @@ private fun ArticleBodyContent(post: Post) {
         Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 12.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
+        ArticleLabel()
         Text(post.title, style = MaterialTheme.typography.titleMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
         val excerpt = post.summary?.takeIf { it.isNotBlank() } ?: post.excerpt
         if (excerpt.isNotBlank()) {
@@ -617,6 +619,18 @@ private fun ArticleBodyContent(post: Post) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+    }
+}
+
+/**
+ * Marks a card as an article. Quotes and link previews are outlined cards too, so a border alone
+ * doesn't tell an article from a note; the Reader's icon ties it to where articles live.
+ */
+@Composable
+private fun ArticleLabel() {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Icon(AppIcons.Reader, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
+        Text(stringResource(R.string.post_kind_article), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
     }
 }
 

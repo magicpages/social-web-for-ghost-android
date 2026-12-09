@@ -151,6 +151,7 @@
     <string name="post_continuing_thread">Melanjutkan utas</string>
     <string name="post_replying_to_post">Membalas sebuah postingan</string>
     <string name="post_deleted">Postingan ini telah dihapus.</string>
+    <string name="post_kind_article">Artikel</string>
     <string name="post_sensitive">Konten sensitif</string>
     <string name="post_show">Tampilkan</string>
     <string name="post_hide">Sembunyikan</string>

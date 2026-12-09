@@ -166,6 +166,7 @@
     <string name="post_continuing_thread">Pokračování vlákna</string>
     <string name="post_replying_to_post">Odpověď na příspěvek</string>
     <string name="post_deleted">Tento příspěvek byl smazán.</string>
+    <string name="post_kind_article">Článek</string>
     <string name="post_sensitive">Citlivý obsah</string>
     <string name="post_show">Zobrazit</string>
     <string name="post_hide">Skrýt</string>

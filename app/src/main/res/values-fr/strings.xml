@@ -161,6 +161,7 @@
     <string name="post_continuing_thread">Suite d\'un fil</string>
     <string name="post_replying_to_post">En réponse à une publication</string>
     <string name="post_deleted">Cette publication a été supprimée.</string>
+    <string name="post_kind_article">Article</string>
     <string name="post_sensitive">Contenu sensible</string>
     <string name="post_show">Afficher</string>
     <string name="post_hide">Masquer</string>
