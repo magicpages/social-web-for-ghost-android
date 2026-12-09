@@ -2,6 +2,7 @@ package co.magicpages.socialweb.data.ghost
 
 import co.magicpages.socialweb.data.account.Credential
 import co.magicpages.socialweb.data.account.GhostSite
+import co.magicpages.socialweb.di.socialWebDefaults
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandleScope
@@ -27,7 +28,7 @@ class GhostAdminClientTest {
 
     private fun client(handler: suspend MockRequestHandleScope.(HttpRequestData) -> HttpResponseData) =
         GhostAdminClient(
-            HttpClient(MockEngine { request -> requests += request; handler(request) }) { expectSuccess = false },
+            HttpClient(MockEngine { request -> requests += request; handler(request) }) { socialWebDefaults() },
             json,
         )
 
@@ -55,6 +56,17 @@ class GhostAdminClientTest {
         assertEquals("https://example.com/", found.siteUrl)
         assertEquals("https://admin.example.com/ghost/api/admin/", found.adminApiUrl)
         assertEquals("https://admin.example.com", found.adminOrigin)
+    }
+
+    @Test
+    fun `a site that redirects to itself is a network error`() = runTest {
+        val ghost = client { request -> respond("", HttpStatusCode.Found, headersOf(HttpHeaders.Location, request.url.toString())) }
+
+        try {
+            ghost.lookUpSite("loop.example")
+            fail("Expected Network")
+        } catch (_: GhostException.Network) {
+        }
     }
 
     @Test
