@@ -1,0 +1,4 @@
+• Photos lose their location and camera details on your phone before they're uploaded.
+• Articles carry an "Article" label, so they stand apart from notes that share a link.
+• Your notes say "Delete note", and your articles "Remove from the social web". The post on your site stays.
+• Better Vietnamese wording.
