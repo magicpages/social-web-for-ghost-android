@@ -3,7 +3,7 @@ Trang Ghost của bạn trên fediverse, ngay trên điện thoại.
 Ghost 6 kết nối trang của bạn với web xã hội mở (ActivityPub): mọi người trên Mastodon, WordPress, các trang Ghost khác và phần còn lại của fediverse có thể theo dõi bạn, và bạn cũng có thể theo dõi họ. Social Web là cách nhanh chóng, gốc để theo kịp và tham gia.
 
 • Tút: bài đăng ngắn từ mọi người bạn theo dõi. Thích, đăng lại, trích dẫn và trả lời.
-• Trình đọc: bài viết dài từ các ấn phẩm bạn theo dõi, trong giao diện đọc gọn gàng với âm thanh và video.
+• Đọc: bài viết dài từ các ấn phẩm bạn theo dõi, trong giao diện đọc gọn gàng với âm thanh và video.
 • Đăng tút kèm ảnh và văn bản thay thế từ hồ sơ riêng của trang bạn.
 • Thông báo: lượt thích, đăng lại, trả lời, lượt nhắc và người theo dõi mới, được nhóm gọn gàng. Chọn loại nào được báo khi ứng dụng chạy nền.
 • Dịch tút và bài viết sang ngôn ngữ của bạn ngay trên thiết bị.
@@ -18,6 +18,6 @@ Ghost 6 kết nối trang của bạn với web xã hội mở (ActivityPub): m�
 • Chặn tài khoản hoặc cả máy chủ, và báo cáo bài đăng cùng người dùng.
 • Màu sắc theo màu nhấn của trang, hình nền của bạn hoặc màu bạn tự chọn.
 
-Yêu cầu: một trang Ghost 6 đã bật web xã hội và tài khoản Chủ sở hữu hoặc Quản trị viên trên trang đó. Bạn đăng nhập vào trang của chính mình; không cần tạo tài khoản mới.
+Yêu cầu: một trang Ghost 6 đã bật Social Web và tài khoản Chủ sở hữu hoặc Quản trị viên trên trang đó. Bạn đăng nhập vào trang của chính mình; không cần tạo tài khoản mới.
 
 Social Web là ứng dụng độc lập, không do Ghost Foundation tạo ra và không liên kết với tổ chức này. Ghost là nhãn hiệu của Ghost Foundation.

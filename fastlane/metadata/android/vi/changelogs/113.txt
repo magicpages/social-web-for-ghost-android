@@ -1,0 +1,4 @@
+• Ảnh được xóa vị trí và thông tin máy ảnh ngay trên điện thoại trước khi tải lên.
+• Bài viết có nhãn "Bài viết", nên dễ phân biệt với tút chia sẻ liên kết.
+• Tút của bạn hiện "Xóa tút", còn bài viết hiện "Gỡ khỏi Social Web". Bài trên trang của bạn vẫn giữ nguyên.
+• Bản tiếng Việt tự nhiên hơn, cảm ơn Duy.
