@@ -189,7 +189,8 @@ fun postMessages(
     composer.posted.map { R.string.reply_posted },
     moderation.outcomes(takesReport).map {
         when (it) {
-            Moderation.Outcome.Deleted -> R.string.post_delete_done
+            Moderation.Outcome.NoteDeleted -> R.string.note_deleted
+            Moderation.Outcome.ArticleRemoved -> R.string.article_removed
             Moderation.Outcome.DeleteFailed -> R.string.delete_failed
             Moderation.Outcome.Blocked -> R.string.account_blocked
             Moderation.Outcome.BlockFailed -> R.string.block_failed

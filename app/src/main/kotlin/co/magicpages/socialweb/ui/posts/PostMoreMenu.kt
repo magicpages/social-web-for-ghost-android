@@ -176,7 +176,9 @@ private fun PostMenu(
                     SheetAction(stringResource(R.string.action_remind_share_again), AppIcons.Notifications) { dialog = PostMenuDialog.ShareAgain }
                 }
                 if (moderation != null) {
-                    SheetAction(stringResource(R.string.action_delete_post), AppIcons.Delete) { dialog = PostMenuDialog.Delete }
+                    // An article only leaves the fediverse: the post on the site stays, so the menu says so.
+                    val label = if (post.isArticle) R.string.action_remove_article else R.string.action_delete_note
+                    SheetAction(stringResource(label), AppIcons.Delete) { dialog = PostMenuDialog.Delete }
                 }
                 return@ActionSheet
             }
@@ -201,9 +203,11 @@ private fun PostMenu(
     when (val shown = dialog) {
         null -> Unit
         PostMenuDialog.Delete -> DeletePostDialog(
+            article = post.isArticle,
             onConfirm = {
                 dismiss()
-                moderation?.launch({ delete(post) }, Outcome.Deleted, Outcome.DeleteFailed, Hidden(posts = setOf(post.id)))
+                val done = if (post.isArticle) Outcome.ArticleRemoved else Outcome.NoteDeleted
+                moderation?.launch({ delete(post) }, done, Outcome.DeleteFailed, Hidden(posts = setOf(post.id)))
             },
             onDismiss = dismiss,
         )
@@ -235,15 +239,20 @@ private fun co.magicpages.socialweb.data.activitypub.Moderation.block(target: Bl
     )
 }
 
-/** Asks before deleting one of the site's own posts, which can't be undone. */
+/**
+ * Asks before deleting one of the site's own posts, which can't be undone. For an [article] it says the
+ * post on the site stays, because removing it from the fediverse doesn't touch Ghost.
+ */
 @Composable
-private fun DeletePostDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+private fun DeletePostDialog(article: Boolean, onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(AppIcons.Delete, contentDescription = null) },
-        title = { Text(stringResource(R.string.delete_post_title)) },
-        text = { Text(stringResource(R.string.delete_post_text)) },
-        confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(R.string.action_delete)) } },
+        title = { Text(stringResource(if (article) R.string.remove_article_title else R.string.delete_note_title)) },
+        text = { Text(stringResource(if (article) R.string.remove_article_text else R.string.delete_note_text)) },
+        confirmButton = {
+            TextButton(onClick = onConfirm) { Text(stringResource(if (article) R.string.action_remove else R.string.action_delete)) }
+        },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.dialog_cancel)) } },
     )
 }

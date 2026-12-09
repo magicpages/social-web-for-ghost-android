@@ -65,7 +65,7 @@ class Moderation @Inject constructor(
     val hidden: StateFlow<Hidden> = _hidden.asStateFlow()
 
     /** How the [launch]ed actions went, for the screen on top to tell. */
-    enum class Outcome { Deleted, DeleteFailed, Blocked, BlockFailed, ServerBlocked, ServerBlockFailed }
+    enum class Outcome { NoteDeleted, ArticleRemoved, DeleteFailed, Blocked, BlockFailed, ServerBlocked, ServerBlockFailed }
 
     /**
      * An [outcome] waiting for a screen to tell it. [affects] is what the action hid, so a thread

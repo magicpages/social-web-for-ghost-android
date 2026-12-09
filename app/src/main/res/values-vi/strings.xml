@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="login_site_label">Địa chỉ trang Ghost</string>
-    <string name="shortcut_new_note_short">Ghi chú mới</string>
-    <string name="shortcut_new_note_long">Viết ghi chú mới</string>
+    <string name="shortcut_new_note_short">Tút mới</string>
+    <string name="shortcut_new_note_long">Viết tút mới</string>
     <string name="shortcut_notifications_short">Thông báo</string>
     <string name="shortcut_notifications_long">Mở thông báo</string>
     <string name="login_continue">Tiếp tục</string>
@@ -26,8 +26,8 @@
     <string name="login_error_too_many">Quá nhiều lần thử. Hãy đợi vài phút rồi thử lại.</string>
     <string name="login_error_social_web_off">Đã đăng nhập, nhưng mạng xã hội web không phản hồi (HTTP %1$d). Hãy kiểm tra xem mạng xã hội web đã được bật trong phần cài đặt Ghost Admin chưa.</string>
 
-    <string name="notes_title">Ghi chú</string>
-    <string name="notes_empty">Chưa có ghi chú nào. Ghi chú từ những người bạn theo dõi sẽ hiện ở đây.</string>
+    <string name="notes_title">Tút</string>
+    <string name="notes_empty">Chưa có tút nào. Tút từ những người bạn theo dõi sẽ hiện ở đây.</string>
     <string name="reader_title">Trình đọc</string>
     <string name="reader_empty">Chưa có bài viết nào. Bài viết dài từ những người bạn theo dõi sẽ hiện ở đây.</string>
     <string name="reader_following">Đang theo dõi</string>
@@ -36,7 +36,7 @@
     <string name="reader_topics_note">Mỗi chủ đề bạn chọn sẽ có trang riêng ở đây, bên cạnh Đang theo dõi. Bạn cũng có thể ghim chủ đề trong Khám phá.</string>
     <string name="reader_topic_empty">Chưa có bài viết nào trong chủ đề này. Kéo xuống để thử lại.</string>
     <string name="nav_reader">Trình đọc</string>
-    <string name="nav_notes">Ghi chú</string>
+    <string name="nav_notes">Tút</string>
     <string name="nav_notifications">Thông báo</string>
     <plurals name="nav_unread">
         <item quantity="other">%1$d thông báo chưa đọc</item>
@@ -184,11 +184,11 @@
     <string name="error_network">Không thể kết nối đến trang. Hãy kiểm tra kết nối và thử lại.</string>
     <string name="error_unexpected">Đã xảy ra lỗi (HTTP %1$d).</string>
 
-    <string name="note_new">Ghi chú mới</string>
+    <string name="note_new">Tút mới</string>
     <string name="note_hint">Có gì mới?</string>
     <string name="composer_post">Đăng</string>
-    <string name="note_posted">Đã đăng ghi chú</string>
-    <string name="note_failed">Không thể đăng ghi chú của bạn.</string>
+    <string name="note_posted">Đã đăng tút</string>
+    <string name="note_failed">Không thể đăng tút của bạn.</string>
     <string name="note_add_image">Thêm ảnh</string>
     <string name="gif_add">Thêm GIF</string>
     <string name="gif_picker_title">GIF</string>
@@ -207,7 +207,7 @@
     <string name="note_alt_done">Xong</string>
     <string name="note_alt_left">Còn %1$d ký tự</string>
     <string name="composer_close">Đóng</string>
-    <string name="note_discard_title">Bỏ ghi chú này?</string>
+    <string name="note_discard_title">Bỏ tút này?</string>
     <string name="composer_discard">Bỏ</string>
     <string name="composer_keep_editing">Tiếp tục chỉnh sửa</string>
     <string name="note_image_too_large">Ảnh lớn hơn 5 MB.</string>
@@ -320,7 +320,7 @@
     <string name="translation_download">Tải xuống</string>
     <string name="translation_info_title">Cách dịch hoạt động</string>
     <string name="translation_info_device_title">Trên thiết bị của bạn</string>
-    <string name="translation_info_device">Ghi chú và bài viết được dịch ngay trên điện thoại của bạn, và Android nhận biết ngôn ngữ của chúng tại đó. Nội dung bạn dịch không bao giờ rời khỏi thiết bị: không dịch vụ dịch nào thấy nó, kể cả chúng tôi.</string>
+    <string name="translation_info_device">Tút và bài viết được dịch ngay trên điện thoại của bạn, và Android nhận biết ngôn ngữ của chúng tại đó. Nội dung bạn dịch không bao giờ rời khỏi thiết bị: không dịch vụ dịch nào thấy nó, kể cả chúng tôi.</string>
     <string name="translation_info_download_title">Một lần tải xuống cho mỗi ngôn ngữ</string>
     <string name="translation_info_download">Lần đầu bạn dịch từ một ngôn ngữ, ứng dụng sẽ hỏi trước khi tải công cụ dịch và mô hình của ngôn ngữ đó từ Mozilla, thường từ 30 đến 60 MB. Mozilla chỉ thấy tệp nào được tải xuống, không thấy bạn dịch gì. Sau đó, việc dịch hoạt động ngoại tuyến.</string>
     <string name="translation_info_open_source_title">Mã nguồn mở</string>
@@ -351,7 +351,7 @@
     <string name="translation_settings_delete_all_summary">%1$d MB trên thiết bị này</string>
     <string name="translation_settings_delete_all_title">Xóa tất cả tệp dịch đã tải?</string>
     <string name="translation_settings_delete_all_text">Khi dịch, ứng dụng sẽ hỏi lại để tải từng ngôn ngữ.</string>
-    <string name="translation_failed_note">Không thể dịch ghi chú này. Hãy kiểm tra kết nối và thử lại.</string>
+    <string name="translation_failed_note">Không thể dịch tút này. Hãy kiểm tra kết nối và thử lại.</string>
     <string name="translation_failed_article">Không thể dịch bài viết này. Hãy kiểm tra kết nối và thử lại.</string>
     <string name="explore_search_placeholder">Tìm người hoặc @user@domain</string>
     <string name="explore_search_hint">Tìm người theo tên, hoặc nhập đầy đủ @user@domain để tìm ai đó trên máy chủ khác.</string>
@@ -373,11 +373,16 @@
     <string name="action_copy_text">Sao chép văn bản</string>
     <string name="text_copied">Đã sao chép văn bản</string>
     <string name="link_copied">Đã sao chép liên kết</string>
-    <string name="action_delete_post">Xóa bài đăng</string>
-    <string name="delete_post_title">Xóa bài đăng này?</string>
-    <string name="delete_post_text">Bài đăng sẽ biến mất khỏi hồ sơ của bạn và khỏi bảng tin của những người theo dõi bạn. Các máy chủ đã có bản sao sẽ được yêu cầu xóa nó.</string>
+    <string name="action_delete_note">Xóa tút</string>
+    <string name="delete_note_title">Xóa tút này?</string>
+    <string name="delete_note_text">Tút sẽ biến mất khỏi hồ sơ của bạn và khỏi bảng tin của những người theo dõi bạn. Các máy chủ đã có bản sao sẽ được yêu cầu xóa nó.</string>
     <string name="action_delete">Xóa</string>
-    <string name="post_delete_done">Đã xóa bài đăng</string>
+    <string name="action_remove">Gỡ</string>
+    <string name="note_deleted">Đã xóa tút</string>
+    <string name="action_remove_article">Gỡ khỏi fediverse</string>
+    <string name="remove_article_title">Gỡ bài viết này khỏi fediverse?</string>
+    <string name="remove_article_text">Bài viết sẽ biến mất khỏi hồ sơ của bạn và khỏi bảng tin của những người theo dõi bạn, và các máy chủ đã có bản sao sẽ được yêu cầu xóa nó. Bài trên trang của bạn vẫn giữ nguyên.</string>
+    <string name="article_removed">Đã gỡ bài viết khỏi fediverse</string>
     <string name="delete_failed">Không thể xóa bài đăng. Hãy thử lại.</string>
     <string name="action_report_post">Báo cáo bài đăng</string>
     <string name="action_report_account">Báo cáo %1$s</string>
@@ -519,7 +524,7 @@
     <string name="login_open_ghost_admin">Mở Ghost Admin</string>
     <string name="onboarding_tagline">Mạng xã hội web của trang Ghost, trong túi bạn.</string>
     <string name="onboarding_connected">Mạng xã hội web của Ghost kết nối trang của bạn với web mở. Người trên Mastodon, WordPress và các trang Ghost khác có thể theo dõi bạn, và bạn có thể theo dõi họ.</string>
-    <string name="onboarding_notes">Đăng ghi chú ngắn, thích, đăng lại và trả lời ở bất cứ đâu.</string>
+    <string name="onboarding_notes">Đăng tút ngắn, thích, đăng lại và trả lời ở bất cứ đâu.</string>
     <string name="onboarding_reader">Đọc các bài dài của những người bạn theo dõi.</string>
     <string name="onboarding_explore">Tìm người để theo dõi trên Ghost, Mastodon và web mở.</string>
     <string name="onboarding_notifications">Xem lượt thích, câu trả lời, lượt đăng lại, lượt nhắc và người theo dõi mới.</string>
@@ -607,12 +612,12 @@
     <string name="feed_filters_explainer">Các bộ lọc chỉ thay đổi những gì bạn thấy trong ứng dụng này. Không có gì được gửi đến trang web của bạn hay bất kỳ ai khác.</string>
     <string name="feed_filters_hide_reposts">Ẩn bài đăng lại</string>
     <string name="feed_filters_hide_reposts_summary">Chỉ hiện bài của các tài khoản bạn theo dõi, không hiện những gì họ chia sẻ lại</string>
-    <string name="feed_filters_muted_words">Từ đã tắt tiếng</string>
+    <string name="feed_filters_muted_words">Từ đã phớt lờ</string>
     <string name="feed_filters_muted_explainer">Bài có những từ này trong nội dung, tiêu đề, tóm tắt hoặc hashtag sẽ bị ẩn. Chỉ khớp từ nguyên vẹn, không phân biệt hoa thường.</string>
-    <string name="feed_filters_word_label">Từ cần tắt tiếng</string>
+    <string name="feed_filters_word_label">Từ cần phớt lờ</string>
     <string name="feed_filters_add">Thêm</string>
     <string name="feed_filters_remove_word">Xóa %1$s</string>
-    <string name="feed_filters_none">Chưa có từ nào bị tắt tiếng.</string>
+    <string name="feed_filters_none">Chưa có từ nào bị phớt lờ.</string>
     <string name="feed_filtered_empty">Mọi thứ ở đây đều bị bộ lọc bảng tin ẩn đi.</string>
     <plurals name="feed_new_posts">
         <item quantity="other">%1$d bài mới</item>
@@ -645,10 +650,10 @@
     <string name="hashtag_fallback_note">%1$s không chia sẻ bài viết có hashtag này. Các bài viết này đến từ %2$s.</string>
     <string name="hashtag_unavailable">Không tải được bài viết có hashtag này từ %1$s hoặc %2$s.</string>
     <string name="pinned_hashtags_title">Hashtag đã ghim</string>
-    <string name="pinned_hashtags_footer">Sắp xếp các hashtag đã ghim vào Ghi chú hoặc bỏ ghim chúng.</string>
+    <string name="pinned_hashtags_footer">Sắp xếp các hashtag đã ghim vào Tút hoặc bỏ ghim chúng.</string>
     <string name="pinned_hashtags_drag_hint">Nhấn giữ một hashtag rồi kéo vào vị trí.</string>
     <string name="pinned_hashtags_empty_title">Chưa ghim hashtag nào</string>
-    <string name="pinned_hashtags_empty_note">Ghim một hashtag ngay trên màn hình của nó để xem bài viết của nó trong Ghi chú.</string>
+    <string name="pinned_hashtags_empty_note">Ghim một hashtag ngay trên màn hình của nó để xem bài viết của nó trong Tút.</string>
     <string name="pinned_hashtags_move_up">Chuyển #%1$s lên</string>
     <string name="pinned_hashtags_move_down">Chuyển #%1$s xuống</string>
     <string name="pinned_hashtags_unpin">Bỏ ghim #%1$s</string>
