@@ -1,0 +1,5 @@
+• Billeder mister placering og kameraoplysninger på telefonen, før de uploades.
+• Artikler har mærket "Artikel", så de skiller sig ud fra noter, der deler et link.
+• Dine noter siger "Slet note", og dine artikler "Fjern fra det sociale web". Indlægget på dit website bliver.
+• Bedre vietnamesiske formuleringer.
+• Appen går ikke længere ned på et websted, der omdirigerer til sig selv.

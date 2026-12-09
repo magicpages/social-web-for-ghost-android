@@ -1,0 +1,5 @@
+• Le foto perdono posizione e dati della fotocamera sul telefono, prima del caricamento.
+• Gli articoli hanno l'etichetta «Articolo» e si distinguono dalle note che condividono un link.
+• Le tue note dicono «Elimina nota», i tuoi articoli «Rimuovi dal social web». Il post sul tuo sito resta.
+• Testi in vietnamita migliorati.
+• L'app non si chiude più con un sito che reindirizza a sé stesso.

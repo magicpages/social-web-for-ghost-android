@@ -1,0 +1,5 @@
+• Zdjęcia tracą lokalizację i dane aparatu jeszcze na telefonie, przed wysłaniem.
+• Artykuły mają etykietę „Artykuł”, więc łatwo odróżnić je od notatek z linkiem.
+• Przy notatkach widać „Usuń notatkę”, a przy artykułach „Usuń z sieci społecznościowej”. Wpis na twojej stronie zostaje.
+• Lepsze teksty po wietnamsku.
+• Aplikacja nie zawiesza się już na stronie, która przekierowuje sama na siebie.

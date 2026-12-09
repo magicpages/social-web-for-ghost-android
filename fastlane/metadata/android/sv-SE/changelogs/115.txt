@@ -1,0 +1,5 @@
+• Bilder förlorar plats- och kamerauppgifter redan i telefonen, innan de laddas upp.
+• Artiklar har etiketten ”Artikel”, så de skiljer sig från anteckningar som delar en länk.
+• Dina anteckningar visar ”Ta bort anteckning” och dina artiklar ”Ta bort från den sociala webben”. Inlägget på din webbplats ligger kvar.
+• Bättre vietnamesiska texter.
+• Appen kraschar inte längre på en webbplats som omdirigerar till sig själv.

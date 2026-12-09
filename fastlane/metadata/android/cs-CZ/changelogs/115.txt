@@ -1,0 +1,5 @@
+• Fotky přijdou o polohu a údaje o fotoaparátu už v telefonu, ještě před nahráním.
+• Články mají štítek „Článek“, takže se odliší od poznámek, které sdílejí odkaz.
+• U vašich poznámek je „Smazat poznámku“, u článků „Odebrat ze sociálního webu“. Příspěvek na vašem webu zůstane.
+• Lepší vietnamské texty.
+• Aplikace už nespadne na webu, který přesměrovává sám na sebe.

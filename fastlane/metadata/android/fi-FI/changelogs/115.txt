@@ -1,0 +1,5 @@
+• Kuvista poistetaan sijainti ja kameran tiedot puhelimessa ennen lähettämistä.
+• Artikkeleissa on merkintä ”Artikkeli”, joten ne erottuvat muistiinpanoista, jotka jakavat linkin.
+• Muistiinpanoissasi lukee ”Poista muistiinpano” ja artikkeleissasi ”Poista sosiaalisesta verkosta”. Sivustosi julkaisu säilyy.
+• Parempi vietnaminkielinen sanasto.
+• Sovellus ei enää kaadu sivustolla, joka ohjaa itseensä.

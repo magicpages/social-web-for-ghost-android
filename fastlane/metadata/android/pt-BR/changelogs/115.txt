@@ -1,0 +1,5 @@
+• As fotos perdem a localização e os dados da câmera no seu celular antes do envio.
+• Os artigos têm o rótulo "Artigo" e se destacam das notas que compartilham um link.
+• Suas notas mostram "Excluir nota", e seus artigos "Remover da web social". O post no seu site continua lá.
+• Textos em vietnamita melhores.
+• O app não fecha mais com um site que redireciona para ele mesmo.
