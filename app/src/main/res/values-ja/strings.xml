@@ -379,10 +379,10 @@
     <string name="action_delete">削除</string>
     <string name="action_remove">削除</string>
     <string name="note_deleted">ノートを削除しました</string>
-    <string name="action_remove_article">Fediverseから削除</string>
-    <string name="remove_article_title">この記事をFediverseから削除しますか?</string>
+    <string name="action_remove_article">ソーシャルウェブから削除</string>
+    <string name="remove_article_title">この記事をソーシャルウェブから削除しますか?</string>
     <string name="remove_article_text">プロフィールとフォロワーのフィードから消え、コピーを持っているサーバーにも削除が依頼されます。サイト上の投稿はそのまま残ります。</string>
-    <string name="article_removed">記事をFediverseから削除しました</string>
+    <string name="article_removed">記事をソーシャルウェブから削除しました</string>
     <string name="delete_failed">投稿を削除できませんでした。もう一度お試しください。</string>
     <string name="action_report_post">投稿を報告</string>
     <string name="action_report_account">%1$s を報告</string>

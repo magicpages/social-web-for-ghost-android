@@ -386,10 +386,10 @@
     <string name="action_delete">Ta bort</string>
     <string name="action_remove">Ta bort</string>
     <string name="note_deleted">Anteckningen har tagits bort</string>
-    <string name="action_remove_article">Ta bort från fediverse</string>
-    <string name="remove_article_title">Ta bort den här artikeln från fediverse?</string>
+    <string name="action_remove_article">Ta bort från den sociala webben</string>
+    <string name="remove_article_title">Ta bort den här artikeln från den sociala webben?</string>
     <string name="remove_article_text">Den försvinner från din profil och från dina följares flöden, och servrar som redan har en kopia ombeds ta bort den. Inlägget på din webbplats ligger kvar som det är.</string>
-    <string name="article_removed">Artikeln har tagits bort från fediverse</string>
+    <string name="article_removed">Artikeln har tagits bort från den sociala webben</string>
     <string name="delete_failed">Det gick inte att ta bort inlägget. Försök igen.</string>
     <string name="action_report_post">Rapportera inlägg</string>
     <string name="action_report_account">Rapportera %1$s</string>

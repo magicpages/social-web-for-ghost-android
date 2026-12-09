@@ -393,10 +393,10 @@
     <string name="action_delete">Elimina</string>
     <string name="action_remove">Rimuovi</string>
     <string name="note_deleted">Nota eliminata</string>
-    <string name="action_remove_article">Rimuovi dal fediverso</string>
-    <string name="remove_article_title">Rimuovere questo articolo dal fediverso?</string>
+    <string name="action_remove_article">Rimuovi dal social web</string>
+    <string name="remove_article_title">Rimuovere questo articolo dal social web?</string>
     <string name="remove_article_text">Sparisce dal tuo profilo e dai feed di chi ti segue, e ai server che ne hanno già una copia viene chiesto di rimuoverla. Il post sul tuo sito resta com\'è.</string>
-    <string name="article_removed">Articolo rimosso dal fediverso</string>
+    <string name="article_removed">Articolo rimosso dal social web</string>
     <string name="delete_failed">Impossibile eliminare il post. Riprova.</string>
     <string name="action_report_post">Segnala post</string>
     <string name="action_report_account">Segnala %1$s</string>

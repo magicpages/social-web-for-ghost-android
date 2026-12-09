@@ -393,10 +393,10 @@
     <string name="action_delete">Eliminar</string>
     <string name="action_remove">Quitar</string>
     <string name="note_deleted">Nota eliminada</string>
-    <string name="action_remove_article">Quitar del fediverso</string>
-    <string name="remove_article_title">¿Quitar este artículo del fediverso?</string>
+    <string name="action_remove_article">Quitar de la web social</string>
+    <string name="remove_article_title">¿Quitar este artículo de la web social?</string>
     <string name="remove_article_text">Desaparece de tu perfil y de los feeds de quienes te siguen, y se pide a los servidores que ya tienen una copia que la eliminen. La publicación de tu sitio se queda como está.</string>
-    <string name="article_removed">Artículo quitado del fediverso</string>
+    <string name="article_removed">Artículo quitado de la web social</string>
     <string name="delete_failed">No se pudo eliminar la publicación. Inténtalo de nuevo.</string>
     <string name="action_report_post">Denunciar publicación</string>
     <string name="action_report_account">Denunciar a %1$s</string>

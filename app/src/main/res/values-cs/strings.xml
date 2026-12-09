@@ -400,10 +400,10 @@
     <string name="action_delete">Smazat</string>
     <string name="action_remove">Odebrat</string>
     <string name="note_deleted">Poznámka smazána</string>
-    <string name="action_remove_article">Odebrat z fediverza</string>
-    <string name="remove_article_title">Odebrat tento článek z fediverza?</string>
+    <string name="action_remove_article">Odebrat ze sociálního webu</string>
+    <string name="remove_article_title">Odebrat tento článek ze sociálního webu?</string>
     <string name="remove_article_text">Zmizí z vašeho profilu i z kanálů vašich sledujících a servery, které už mají kopii, dostanou pokyn ji odstranit. Příspěvek na vašem webu zůstane beze změny.</string>
-    <string name="article_removed">Článek odebrán z fediverza</string>
+    <string name="article_removed">Článek odebrán ze sociálního webu</string>
     <string name="delete_failed">Příspěvek se nepodařilo smazat. Zkuste to znovu.</string>
     <string name="action_report_post">Nahlásit příspěvek</string>
     <string name="action_report_account">Nahlásit %1$s</string>

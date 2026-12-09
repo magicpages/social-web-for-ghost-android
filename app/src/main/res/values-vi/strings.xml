@@ -379,10 +379,10 @@
     <string name="action_delete">Xóa</string>
     <string name="action_remove">Gỡ</string>
     <string name="note_deleted">Đã xóa tút</string>
-    <string name="action_remove_article">Gỡ khỏi fediverse</string>
-    <string name="remove_article_title">Gỡ bài viết này khỏi fediverse?</string>
+    <string name="action_remove_article">Gỡ khỏi mạng xã hội web</string>
+    <string name="remove_article_title">Gỡ bài viết này khỏi mạng xã hội web?</string>
     <string name="remove_article_text">Bài viết sẽ biến mất khỏi hồ sơ của bạn và khỏi bảng tin của những người theo dõi bạn, và các máy chủ đã có bản sao sẽ được yêu cầu xóa nó. Bài trên trang của bạn vẫn giữ nguyên.</string>
-    <string name="article_removed">Đã gỡ bài viết khỏi fediverse</string>
+    <string name="article_removed">Đã gỡ bài viết khỏi mạng xã hội web</string>
     <string name="delete_failed">Không thể xóa bài đăng. Hãy thử lại.</string>
     <string name="action_report_post">Báo cáo bài đăng</string>
     <string name="action_report_account">Báo cáo %1$s</string>

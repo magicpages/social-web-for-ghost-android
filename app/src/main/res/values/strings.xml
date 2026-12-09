@@ -212,10 +212,10 @@
     <string name="action_delete">Delete</string>
     <string name="action_remove">Remove</string>
     <string name="note_deleted">Note deleted</string>
-    <string name="action_remove_article">Remove from the fediverse</string>
-    <string name="remove_article_title">Remove this article from the fediverse?</string>
+    <string name="action_remove_article">Remove from the social web</string>
+    <string name="remove_article_title">Remove this article from the social web?</string>
     <string name="remove_article_text">It leaves your profile and your followers\' feeds, and servers that already have a copy are told to remove it. The post on your site stays as it is.</string>
-    <string name="article_removed">Article removed from the fediverse</string>
+    <string name="article_removed">Article removed from the social web</string>
     <string name="delete_failed">Couldn\'t delete the post. Try again.</string>
     <string name="action_report_post">Report post</string>
     <string name="action_report_account">Report %1$s</string>

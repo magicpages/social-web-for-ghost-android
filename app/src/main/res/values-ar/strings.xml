@@ -414,10 +414,10 @@
     <string name="action_delete">حذف</string>
     <string name="action_remove">إزالة</string>
     <string name="note_deleted">تم حذف الملاحظة</string>
-    <string name="action_remove_article">إزالة من الفيديفيرس</string>
-    <string name="remove_article_title">إزالة هذا المقال من الفيديفيرس؟</string>
+    <string name="action_remove_article">إزالة من الويب الاجتماعي</string>
+    <string name="remove_article_title">إزالة هذا المقال من الويب الاجتماعي؟</string>
     <string name="remove_article_text">يختفي من ملفك الشخصي ومن خلاصات متابعيك، ويُطلب من الخوادم التي لديها نسخة منه إزالتها. أما المنشور على موقعك فيبقى كما هو.</string>
-    <string name="article_removed">تمت إزالة المقال من الفيديفيرس</string>
+    <string name="article_removed">تمت إزالة المقال من الويب الاجتماعي</string>
     <string name="delete_failed">تعذّر حذف المنشور. حاول مرة أخرى.</string>
     <string name="action_report_post">الإبلاغ عن المنشور</string>
     <string name="action_report_account">الإبلاغ عن %1$s</string>

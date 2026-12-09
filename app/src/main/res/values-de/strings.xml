@@ -386,10 +386,10 @@
     <string name="action_delete">Löschen</string>
     <string name="action_remove">Entfernen</string>
     <string name="note_deleted">Notiz gelöscht</string>
-    <string name="action_remove_article">Aus dem Fediverse entfernen</string>
-    <string name="remove_article_title">Diesen Artikel aus dem Fediverse entfernen?</string>
+    <string name="action_remove_article">Aus dem Social Web entfernen</string>
+    <string name="remove_article_title">Diesen Artikel aus dem Social Web entfernen?</string>
     <string name="remove_article_text">Er verschwindet aus deinem Profil und aus den Feeds deiner Follower, und Server, die schon eine Kopie haben, werden gebeten, sie zu entfernen. Der Beitrag auf deiner Website bleibt, wie er ist.</string>
-    <string name="article_removed">Artikel aus dem Fediverse entfernt</string>
+    <string name="article_removed">Artikel aus dem Social Web entfernt</string>
     <string name="delete_failed">Der Beitrag konnte nicht gelöscht werden. Versuche es erneut.</string>
     <string name="action_report_post">Beitrag melden</string>
     <string name="action_report_account">%1$s melden</string>

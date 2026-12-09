@@ -400,10 +400,10 @@
     <string name="action_delete">Usuń</string>
     <string name="action_remove">Usuń</string>
     <string name="note_deleted">Notatka usunięta</string>
-    <string name="action_remove_article">Usuń z fediwersum</string>
-    <string name="remove_article_title">Usunąć ten artykuł z fediwersum?</string>
+    <string name="action_remove_article">Usuń z sieci społecznościowej</string>
+    <string name="remove_article_title">Usunąć ten artykuł z sieci społecznościowej?</string>
     <string name="remove_article_text">Zniknie z twojego profilu i z kanałów obserwujących, a serwery, które mają już kopię, zostaną poproszone o jej usunięcie. Wpis na twojej stronie zostanie bez zmian.</string>
-    <string name="article_removed">Artykuł usunięty z fediwersum</string>
+    <string name="article_removed">Artykuł usunięty z sieci społecznościowej</string>
     <string name="delete_failed">Nie udało się usunąć wpisu. Spróbuj ponownie.</string>
     <string name="action_report_post">Zgłoś wpis</string>
     <string name="action_report_account">Zgłoś %1$s</string>

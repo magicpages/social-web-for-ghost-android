@@ -386,10 +386,10 @@
     <string name="action_delete">Verwijderen</string>
     <string name="action_remove">Weghalen</string>
     <string name="note_deleted">Notitie verwijderd</string>
-    <string name="action_remove_article">Uit de fediverse halen</string>
-    <string name="remove_article_title">Dit artikel uit de fediverse halen?</string>
+    <string name="action_remove_article">Van het sociale web halen</string>
+    <string name="remove_article_title">Dit artikel van het sociale web halen?</string>
     <string name="remove_article_text">Het verdwijnt van je profiel en uit de feeds van je volgers, en servers die al een kopie hebben, krijgen het verzoek die te verwijderen. Het bericht op je site blijft zoals het is.</string>
-    <string name="article_removed">Artikel uit de fediverse gehaald</string>
+    <string name="article_removed">Artikel van het sociale web gehaald</string>
     <string name="delete_failed">Verwijderen van het bericht is mislukt. Probeer het opnieuw.</string>
     <string name="action_report_post">Bericht rapporteren</string>
     <string name="action_report_account">%1$s rapporteren</string>

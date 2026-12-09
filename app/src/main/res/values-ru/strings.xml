@@ -400,10 +400,10 @@
     <string name="action_delete">Удалить</string>
     <string name="action_remove">Убрать</string>
     <string name="note_deleted">Заметка удалена</string>
-    <string name="action_remove_article">Убрать из федиверса</string>
-    <string name="remove_article_title">Убрать эту статью из федиверса?</string>
+    <string name="action_remove_article">Убрать из социального веба</string>
+    <string name="remove_article_title">Убрать эту статью из социального веба?</string>
     <string name="remove_article_text">Она исчезнет из вашего профиля и из лент ваших подписчиков, а серверы, у которых уже есть копия, получат просьбу удалить её. Пост на вашем сайте останется как есть.</string>
-    <string name="article_removed">Статья убрана из федиверса</string>
+    <string name="article_removed">Статья убрана из социального веба</string>
     <string name="delete_failed">Не удалось удалить пост. Повторите попытку.</string>
     <string name="action_report_post">Пожаловаться на пост</string>
     <string name="action_report_account">Пожаловаться на %1$s</string>

@@ -386,10 +386,10 @@
     <string name="action_delete">Poista</string>
     <string name="action_remove">Poista</string>
     <string name="note_deleted">Muistiinpano poistettu</string>
-    <string name="action_remove_article">Poista fediversestä</string>
-    <string name="remove_article_title">Poistetaanko tämä artikkeli fediversestä?</string>
+    <string name="action_remove_article">Poista sosiaalisesta verkosta</string>
+    <string name="remove_article_title">Poistetaanko tämä artikkeli sosiaalisesta verkosta?</string>
     <string name="remove_article_text">Se katoaa profiilistasi ja seuraajiesi syötteistä, ja palvelimia, joilla on jo kopio, pyydetään poistamaan se. Sivustosi julkaisu pysyy ennallaan.</string>
-    <string name="article_removed">Artikkeli poistettu fediversestä</string>
+    <string name="article_removed">Artikkeli poistettu sosiaalisesta verkosta</string>
     <string name="delete_failed">Julkaisun poistaminen epäonnistui. Yritä uudelleen.</string>
     <string name="action_report_post">Ilmoita julkaisu</string>
     <string name="action_report_account">Ilmoita käyttäjä %1$s</string>

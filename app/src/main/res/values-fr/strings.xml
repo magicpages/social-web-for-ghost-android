@@ -393,10 +393,10 @@
     <string name="action_delete">Supprimer</string>
     <string name="action_remove">Retirer</string>
     <string name="note_deleted">Note supprimée</string>
-    <string name="action_remove_article">Retirer du fédivers</string>
-    <string name="remove_article_title">Retirer cet article du fédivers\u00A0?</string>
+    <string name="action_remove_article">Retirer du web social</string>
+    <string name="remove_article_title">Retirer cet article du web social\u00A0?</string>
     <string name="remove_article_text">Il disparaît de votre profil et des fils de vos abonnés, et les serveurs qui en ont déjà une copie sont invités à la retirer. La publication sur votre site reste telle quelle.</string>
-    <string name="article_removed">Article retiré du fédivers</string>
+    <string name="article_removed">Article retiré du web social</string>
     <string name="delete_failed">Impossible de supprimer la publication. Réessayez.</string>
     <string name="action_report_post">Signaler la publication</string>
     <string name="action_report_account">Signaler %1$s</string>

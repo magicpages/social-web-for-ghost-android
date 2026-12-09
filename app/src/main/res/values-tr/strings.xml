@@ -386,10 +386,10 @@
     <string name="action_delete">Sil</string>
     <string name="action_remove">Kaldır</string>
     <string name="note_deleted">Not silindi</string>
-    <string name="action_remove_article">Fediverse\'ten kaldır</string>
-    <string name="remove_article_title">Bu makale Fediverse\'ten kaldırılsın mı?</string>
+    <string name="action_remove_article">Sosyal webden kaldır</string>
+    <string name="remove_article_title">Bu makale sosyal webden kaldırılsın mı?</string>
     <string name="remove_article_text">Profilinizden ve takipçilerinizin akışlarından kaybolur; kopyası olan sunuculardan da onu kaldırmaları istenir. Sitenizdeki gönderi olduğu gibi kalır.</string>
-    <string name="article_removed">Makale Fediverse\'ten kaldırıldı</string>
+    <string name="article_removed">Makale sosyal webden kaldırıldı</string>
     <string name="delete_failed">Gönderi silinemedi. Tekrar deneyin.</string>
     <string name="action_report_post">Gönderiyi şikayet et</string>
     <string name="action_report_account">%1$s hesabını şikayet et</string>

@@ -379,10 +379,10 @@
     <string name="action_delete">删除</string>
     <string name="action_remove">移除</string>
     <string name="note_deleted">笔记已删除</string>
-    <string name="action_remove_article">从联邦宇宙移除</string>
-    <string name="remove_article_title">要从联邦宇宙移除这篇文章吗？</string>
+    <string name="action_remove_article">从社交网络移除</string>
+    <string name="remove_article_title">要从社交网络移除这篇文章吗？</string>
     <string name="remove_article_text">它会从你的个人资料和关注者的时间线中消失，已有副本的服务器会被要求移除它。你网站上的文章保持不变。</string>
-    <string name="article_removed">文章已从联邦宇宙移除</string>
+    <string name="article_removed">文章已从社交网络移除</string>
     <string name="delete_failed">无法删除帖子。请重试。</string>
     <string name="action_report_post">举报帖子</string>
     <string name="action_report_account">举报 %1$s</string>

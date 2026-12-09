@@ -386,10 +386,10 @@
     <string name="action_delete">Slett</string>
     <string name="action_remove">Fjern</string>
     <string name="note_deleted">Notatet er slettet</string>
-    <string name="action_remove_article">Fjern fra fediverset</string>
-    <string name="remove_article_title">Fjerne denne artikkelen fra fediverset?</string>
+    <string name="action_remove_article">Fjern fra det sosiale nettet</string>
+    <string name="remove_article_title">Fjerne denne artikkelen fra det sosiale nettet?</string>
     <string name="remove_article_text">Den forsvinner fra profilen din og fra feedene til følgerne dine, og servere som allerede har en kopi, blir bedt om å fjerne den. Innlegget på nettstedet ditt blir værende som det er.</string>
-    <string name="article_removed">Artikkelen er fjernet fra fediverset</string>
+    <string name="article_removed">Artikkelen er fjernet fra det sosiale nettet</string>
     <string name="delete_failed">Kunne ikke slette innlegget. Prøv igjen.</string>
     <string name="action_report_post">Rapporter innlegg</string>
     <string name="action_report_account">Rapporter %1$s</string>

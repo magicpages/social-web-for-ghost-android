@@ -393,10 +393,10 @@
     <string name="action_delete">Excluir</string>
     <string name="action_remove">Remover</string>
     <string name="note_deleted">Nota excluída</string>
-    <string name="action_remove_article">Remover do fediverso</string>
-    <string name="remove_article_title">Remover este artigo do fediverso?</string>
+    <string name="action_remove_article">Remover da web social</string>
+    <string name="remove_article_title">Remover este artigo da web social?</string>
     <string name="remove_article_text">Ele some do seu perfil e dos feeds de quem segue você, e os servidores que já têm uma cópia recebem o pedido de removê-la. O post no seu site continua como está.</string>
-    <string name="article_removed">Artigo removido do fediverso</string>
+    <string name="article_removed">Artigo removido da web social</string>
     <string name="delete_failed">Não foi possível excluir o post. Tente de novo.</string>
     <string name="action_report_post">Denunciar post</string>
     <string name="action_report_account">Denunciar %1$s</string>

@@ -400,10 +400,10 @@
     <string name="action_delete">Видалити</string>
     <string name="action_remove">Прибрати</string>
     <string name="note_deleted">Нотатку видалено</string>
-    <string name="action_remove_article">Прибрати з федиверсу</string>
-    <string name="remove_article_title">Прибрати цю статтю з федиверсу?</string>
+    <string name="action_remove_article">Прибрати із соціального вебу</string>
+    <string name="remove_article_title">Прибрати цю статтю із соціального вебу?</string>
     <string name="remove_article_text">Вона зникне з вашого профілю та зі стрічок ваших підписників, а сервери, що вже мають копію, отримають прохання її видалити. Допис на вашому сайті залишиться як є.</string>
-    <string name="article_removed">Статтю прибрано з федиверсу</string>
+    <string name="article_removed">Статтю прибрано із соціального вебу</string>
     <string name="delete_failed">Не вдалося видалити допис. Спробуйте ще раз.</string>
     <string name="action_report_post">Поскаржитися на допис</string>
     <string name="action_report_account">Поскаржитися на %1$s</string>
