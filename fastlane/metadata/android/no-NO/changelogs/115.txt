@@ -1,5 +1,1 @@
-• Bilder mister posisjon og kameradetaljer på telefonen før de lastes opp.
-• Artikler har merket «Artikkel», så de skiller seg ut fra notater som deler en lenke.
-• Notatene dine viser «Slett notat», og artiklene dine «Fjern fra det sosiale nettet». Innlegget på nettstedet ditt blir værende.
-• Bedre vietnamesiske formuleringer.
 • Appen krasjer ikke lenger på et nettsted som videresender til seg selv.

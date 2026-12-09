@@ -1,5 +1,1 @@
-• Foto kehilangan lokasi dan detail kamera di ponsel Anda sebelum diunggah.
-• Artikel diberi label "Artikel", sehingga mudah dibedakan dari catatan yang membagikan tautan.
-• Catatan Anda menampilkan "Hapus catatan", dan artikel Anda "Hapus dari web sosial". Postingan di situs Anda tetap ada.
-• Kata-kata bahasa Vietnam yang lebih baik.
 • Aplikasi tidak lagi mogok pada situs yang mengalihkan ke dirinya sendiri.

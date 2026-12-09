@@ -1,5 +1,1 @@
-• Foto's verliezen hun locatie en cameragegevens al op je telefoon, voordat ze worden geüpload.
-• Artikelen hebben het label 'Artikel', zodat ze opvallen tussen notities die een link delen.
-• Bij je notities staat 'Notitie verwijderen', bij je artikelen 'Van het sociale web halen'. Het bericht op je site blijft staan.
-• Betere Vietnamese teksten.
 • De app crasht niet meer bij een site die naar zichzelf doorverwijst.
