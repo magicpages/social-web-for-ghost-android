@@ -8,7 +8,7 @@
     <string name="login_continue">Tiếp tục</string>
     <string name="login_change_site">Dùng trang khác</string>
     <string name="login_method_password">Email và mật khẩu</string>
-    <string name="login_method_token">Mã thông báo nhân viên</string>
+    <string name="login_method_token">Mã token nhân viên</string>
     <string name="login_email_label">Email</string>
     <string name="login_password_label">Mật khẩu</string>
     <string name="login_token_label">Mã token nhân viên</string>
@@ -553,9 +553,9 @@
     <string name="settings_network_rate_limited">Quá nhiều yêu cầu. Hãy đợi một lát rồi thử lại.</string>
     <string name="settings_bluesky">Bluesky</string>
     <string name="settings_bluesky_share">Chia sẻ lên Bluesky</string>
-    <string name="settings_bluesky_explainer">Kết nối %1$s với Bridgy Fed để chia sẻ bài viết lên một hồ sơ Bluesky riêng và tiếp cận nhiều người hơn trên mạng xã hội web.</string>
-    <string name="settings_bluesky_needs_avatar">Hãy thêm ảnh hồ sơ vào hồ sơ mạng xã hội web của bạn để kết nối với Bluesky. Ảnh hồ sơ giúp ngăn thư rác.</string>
-    <string name="settings_bluesky_handle_warning">Bạn không thể đổi tên người dùng Bluesky, nên hãy chắc chắn bạn ưng handle mạng xã hội web của mình, %1$s, trước khi kết nối.</string>
+    <string name="settings_bluesky_explainer">Kết nối %1$s với Bridgy Fed để chia sẻ bài viết lên một hồ sơ Bluesky riêng và tiếp cận nhiều người hơn trên Social Web.</string>
+    <string name="settings_bluesky_needs_avatar">Hãy thêm ảnh hồ sơ vào hồ sơ Social Web của bạn để kết nối với Bluesky. Ảnh hồ sơ giúp ngăn thư rác.</string>
+    <string name="settings_bluesky_handle_warning">Bạn không thể đổi tên người dùng Bluesky, nên hãy chắc chắn bạn ưng handle Social Web của mình, %1$s, trước khi kết nối.</string>
     <string name="settings_bluesky_connecting">Đang kết nối với Bluesky… Bạn có thể rời màn hình này và quay lại kiểm tra sau.</string>
     <string name="settings_bluesky_connected">%1$s đã được kết nối với Bluesky qua Bridgy Fed. Bài viết sẽ đồng bộ sau một khoảng trễ ngắn để hoàn tất kích hoạt.</string>
     <string name="settings_bluesky_timed_out">Bluesky không phản hồi kịp nên tính năng chia sẻ đã được tắt. Hãy thử lại.</string>
@@ -769,13 +769,13 @@
     <string name="settings_identity">Mã định danh và tên miền</string>
     <string name="settings_identity_summary">Mã định danh, tên miền của nó, bí danh và việc chuyển người theo dõi</string>
     <string name="identity_title">Mã định danh và tên miền</string>
-    <string name="identity_handle">Mã định danh Socail Web của bạn</string>
+    <string name="identity_handle">Mã định danh Social Web của bạn</string>
     <string name="identity_handle_explainer">Giống như địa chỉ email, mã định danh là cách mọi người tìm thấy và tương tác với bạn. Tên người dùng đổi trong Chỉnh sửa hồ sơ, còn tên miền đổi ở đây.</string>
     <string name="identity_handle_username">Tên người dùng</string>
     <string name="identity_handle_domain">Tên miền</string>
     <string name="identity_domain_section">Tên miền</string>
     <string name="identity_domain_field">Tên miền Social Web</string>
-    <string name="identity_domain_explainer">Tên miền riêng giúp mã định danh của bạn ngắn hơn, hoặc khớp với tên mà độc giả đã biết. Ghost phải phản hồi trên tên miền đó trước khi lưu thay đổi. Nếu tên miền không còn trỏ tới trang này, hoặc mạng xã hội web bị tắt, mã định danh của bạn chuyển sang tên miền khác, và người theo dõi trên các máy chủ khác có thể mất dấu bài đăng của bạn.</string>
+    <string name="identity_domain_explainer">Tên miền riêng giúp mã định danh của bạn ngắn hơn, hoặc khớp với tên mà độc giả đã biết. Ghost phải phản hồi trên tên miền đó trước khi lưu thay đổi. Nếu tên miền không còn trỏ tới trang này, hoặc Social Web bị tắt, mã định danh của bạn chuyển sang tên miền khác, và người theo dõi trên các máy chủ khác có thể mất dấu bài đăng của bạn.</string>
     <string name="identity_domain_change">Đổi tên miền</string>
     <string name="identity_domain_activate">Kích hoạt</string>
     <string name="identity_domain_validate">Kiểm tra</string>
@@ -799,7 +799,7 @@
     <string name="identity_redirect_to">Chuyển hướng tới</string>
     <string name="identity_copy_value">Sao chép giá trị</string>
     <string name="identity_aliases">Bí danh</string>
-    <string name="identity_aliases_explainer">Chuyển người theo dõi từ một tài khoản mạng xã hội web khác, như Mastodon, bắt đầu bằng một bí danh ở đây. Việc chuyển thực sự bắt đầu trên tài khoản cũ, và không phải máy chủ nào cũng hoàn tác được.</string>
+    <string name="identity_aliases_explainer">Chuyển người theo dõi từ một tài khoản Social Web khác, như Mastodon, bắt đầu bằng một bí danh ở đây. Việc chuyển thực sự bắt đầu trên tài khoản cũ, và không phải máy chủ nào cũng hoàn tác được.</string>
     <string name="identity_aliases_forbidden">Chỉ chủ trang và quản trị viên mới có thể xem và đổi bí danh.</string>
     <string name="identity_alias_field">Mã định danh tài khoản cũ</string>
     <string name="identity_alias_hint">người dùng@tên miền của tài khoản bạn rời đi</string>
